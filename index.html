@@ -271,10 +271,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <section id="faq"><div class="wrap rv">
  <div class="head"><span class="label">dúvidas frequentes</span><h2>Perguntas <span class="it">frequentes</span></h2></div>
  <div class="faq">
-  <details class="glass"><summary>Vocês escrevem o projeto ou o trabalho por mim?</summary><p>Não. A autoria é sempre sua. Orientamos, organizamos, revisamos e acompanhamos cada etapa, para você chegar à seleção seguro do que escreveu.</p></details>
+  <details class="glass"><summary>Vocês escrevem o projeto ou o trabalho por mim?</summary><p>Não. A autoria é sempre sua. Orientamos, organizamos, revisamos e acompanhamos cada etapa, para você chegar à seleção, ou à revista, seguro do que escreveu.</p></details>
   <details class="glass"><summary>Vocês garantem a aprovação?</summary><p>Nenhuma assessoria séria pode garantir aprovação. O que garantimos é método, organização e acompanhamento para você chegar no seu melhor.</p></details>
   <details class="glass"><summary>O atendimento é online?</summary><p>Sim. Atendemos estudantes e profissionais de todo o Brasil por videochamada e WhatsApp.</p></details>
-  <details class="glass"><summary>Posso contratar só um serviço?</summary><p>Sim. Você pode contratar só o Lattes, só o pôster do evento, só um site ou o acompanhamento completo.</p></details>
+  <details class="glass"><summary>Posso contratar só um serviço?</summary><p>Sim. Você pode contratar só o Lattes, só a submissão de um artigo, só o pôster do evento, só um site ou o acompanhamento completo.</p></details>
   <details class="glass"><summary>Com quanto tempo de antecedência devo começar?</summary><p>Quanto antes, melhor. Para mestrado e doutorado, o ideal é começar alguns meses antes do edital. Mas chame mesmo em cima da hora que dizemos o que dá para fazer.</p></details>
   <details class="glass"><summary>Como funciona o orçamento das soluções digitais?</summary><p>Você nos chama no WhatsApp, conta o que precisa e recebe uma proposta personalizada, com escopo e prazo, sem compromisso.</p></details>
  </div>
@@ -305,6 +305,8 @@ const A=[['Cursos técnicos gratuitos','Encontrar e conquistar vagas em institut
 ['Mestrado e doutorado','Programa e orientador, leitura do edital, orientação do pré-projeto e preparação para prova e entrevista.'],
 ['Currículo Lattes','Criação, atualização e organização do Lattes, com tudo no lugar certo para pontuar.'],
 ['Eventos científicos','Resumo nas normas do evento, pôster e apresentação com design profissional.'],
+['Submissão de artigos','Escolha da revista, adequação às normas, carta ao editor, cadastro no sistema e resposta aos revisores.'],
+['Cursos livres','Indicação de cursos livres e de extensão alinhados ao seu objetivo, com certificados que somam no Lattes.'],
 ['Formatação e revisão','Normas ABNT, revisão de texto e organização de trabalhos, artigos e TCC.'],
 ['Acompanhamento completo','Do primeiro edital ao resultado, com cronograma e encontros online.']];
 document.getElementById('acad').innerHTML=A.map((s,i)=>`<article class="svc glass"><span class="n">${String(i+1).padStart(2,'0')} /</span><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
@@ -325,7 +327,7 @@ const S=[['Sites e landing pages','Sites elegantes, prontos para o celular e par
 ['Catálogos para pacientes','Catálogo de procedimentos, e-books e orientações de cuidados, prontos para o WhatsApp.'],
 ['Experiências e fidelização','Jogos com ranking no site, grupo VIP e campanhas que fazem a cliente voltar.']];
 document.getElementById('svcs').innerHTML=S.map((s,i)=>`<article class="svc glass"><span class="n">${String(i+1).padStart(2,'0')} /</span><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
-const C=[['Curso técnico','cursos técnicos gratuitos'],['ENEM / SISU / ProUni','ENEM, SISU e ProUni'],['Graduação','graduação'],['Mestrado','mestrado'],['Doutorado','doutorado'],['Lattes','Currículo Lattes'],['Evento científico','eventos científicos'],['Site','um site'],['Identidade visual','identidade visual'],['Cartões','cartões'],['Posts e stories','posts e stories'],['Reels','reels'],['Convite ou evento','um convite ou evento'],['Apresentação','uma apresentação'],['Outro projeto','outro projeto']];
+const C=[['Curso técnico','cursos técnicos gratuitos'],['ENEM / SISU / ProUni','ENEM, SISU e ProUni'],['Graduação','graduação'],['Mestrado','mestrado'],['Doutorado','doutorado'],['Lattes','Currículo Lattes'],['Evento científico','eventos científicos'],['Submissão de artigo','submissão de artigos'],['Cursos livres','cursos livres'],['Site','um site'],['Identidade visual','identidade visual'],['Cartões','cartões'],['Posts e stories','posts e stories'],['Reels','reels'],['Convite ou evento','um convite ou evento'],['Apresentação','uma apresentação'],['Outro projeto','outro projeto']];
 document.getElementById('chips').innerHTML=C.map(c=>`<a class="chip" target="_blank" rel="noopener" href="${wa('quero saber sobre '+c[1]+'.')}">${c[0]} →</a>`).join('');
 const P=[
 ['id','img/studio/id-ora.jpg','ORA Coworking de Saúde','identidade completa'],
