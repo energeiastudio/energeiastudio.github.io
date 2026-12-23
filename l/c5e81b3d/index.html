@@ -323,6 +323,12 @@ if(!(typeof QV!=='undefined'&&QV)){const put=(after,list)=>{const st=P.length;li
  put('pais',[['conheceram','Antes de você chegar','Como a mamãe e o papai se conheceram','','a mamãe e o papai',['Onde','Quando'],'Nossa história']]);
  const D8=[];for(let n=1;n<=8;n++)D8.push(['dedicat'+n,'Dedicatórias','Dedicatórias',n===1?'recados para você ler quando crescer':'','foto da dedicatória',['De','Data'],n===1?'Peça a amigos e familiares próximos que escrevam um recado para você ler quando tiver mais idade. Registre e adicione aqui':'O recado']);
  const k=P.findIndex(p=>p.id==='livre1');const st=P.length;D8.forEach(a=>A(...a));const nw=P.splice(st);P.splice(k<0?P.length:k,0,...nw)}
+/* ===== nascimento: mais fotos e medidas ===== */
+if(!(typeof QV!=='undefined'&&QV)){const ins=(after,list)=>{const st=P.length;list.forEach(a=>A(...a));const nw=P.splice(st);const k=P.findIndex(p=>p.id===after);P.splice(k<0?P.length:k+1,0,...nw)};
+ ins('nasci',[['nasci2','Olá, mundo!','O grande dia chegou!','mais fotos do grande dia','o grande dia',[],''],['nasci3','Olá, mundo!','O grande dia chegou!','mais fotos do grande dia','o grande dia',[],'']]);
+ ins('ola',[['medidas','Olá, mundo!','Minhas medidas ao nascer','','eu pequenininho(a)',['Peso','Altura','Perímetro da cabeça','Apgar'],'Curiosidades do nascimento']]);
+ {const s=P.find(p=>p.id==='saida');if(s&&!s.f.includes('Peso na saída'))s.f=[...s.f,'Peso na saída']}
+ ins('saida',[['saida2','Olá, mundo!','Saída da maternidade','mais fotos','indo para casa',[],'']])}
 /* ===== mamãe e papai: uma página para cada ===== */
 if(!(typeof QV!=='undefined'&&QV)){[['dedic','Dedicatória da mamãe','Dedicatória do papai'],['cartaantes','Carta da mamãe antes de você nascer','Carta do papai antes de você nascer'],['amor','Escrito com amor pela mamãe','Escrito com amor pelo papai']].forEach(([id,tm,tp])=>{const k=P.findIndex(p=>p.id===id);if(k<0)return;P[k].t=tm;P.splice(k+1,0,{...P[k],id:id+'p',t:tp,f:[...P[k].f]})})}
 const ILLN={
