@@ -229,7 +229,7 @@ A('gravidos','Antes de você chegar','Estamos grávidos!','','a notícia',['Data
 A('barriga','Antes de você chegar','Dentro da barriga da mamãe','','meu ultrassom',['Data','Com semanas'],'Os primeiros movimentos');
 A('menina','Antes de você chegar','Menina ou menino?','','a revelação',['Data','Com semanas','Palpites'],'Como foi a revelação');
 A('nome','Antes de você chegar','A escolha do meu nome','','',['Outros nomes pensados','Quem escolheu'],'Por que escolheram o meu nome',null);P[P.length-1].cap=null;P[P.length-1].ty='big';
-A('cha','Antes de você chegar','Um lindo presente','chá de bebê','meu chá de bebê',['Data','Onde'],'Presentes e pessoas especiais');
+A('cha','Antes de você chegar','Um lindo presente','chá de bebê','meu chá de bebê',['Data','Onde','Tema','Quem estava'],'Presentes e pessoas especiais');
 A('ola','Olá, mundo!','Olá, mundo!','uma nova vida maravilhosa começa','minha primeira foto',['Data','Hora','Peso','Altura','Maternidade'],'');
 A('nasci','Olá, mundo!','O grande dia chegou!','quando eu nasci','o grande dia',['Cidade','Médico(a)','Signo'],'Como foi o dia em que eu nasci');
 A('pareco','Olá, mundo!','Me pareço com…','','olha eu aqui',['Olhos','Cabelo','Nariz','Sorriso'],'');
@@ -243,7 +243,7 @@ A('lar','Olá, mundo!','Meu lar, minha casa','','meu cantinho',['Data','Cidade']
 A('msgmae','Olá, mundo!','Mensagem da mamãe','','',null,'Escreva aqui','big');P[P.length-1].cap=null;
 A('msgpai','Olá, mundo!','Mensagem do papai','','',null,'Escreva aqui','big');P[P.length-1].cap=null;
 A('familia','Olá, mundo!','Minha família','','quem me ama',['Mamãe','Papai','Irmã(o)','Avós'],'Recados da família');
-A('avos','Olá, mundo!','Meus avós','','com os vovôs e as vovós',['Avó materna','Avô materno','Avó paterna','Avô paterno'],'O que eles dizem de mim');
+A('avos','Olá, mundo!','Meus avós por parte de mãe','','com o vovô e a vovó',['Avó materna','Avô materno'],'O que eles dizem de mim');A('avosp','Olá, mundo!','Meus avós por parte de pai','','com o vovô e a vovó',['Avó paterna','Avô paterno'],'O que eles dizem de mim');
 A('arvore','Olá, mundo!','Árvore genealógica','','',[],'','tree');P[P.length-1].cap=null;
 A('momentos','Primeiros momentos','Primeiros momentos','','',[],'Tudo o que vivemos nas primeiras semanas','big');P[P.length-1].cap=null;
 A('curios','Primeiros momentos','Curiosidades e primeiras vezes','','',null,'Manias, apelidos, coisas engraçadas e primeiras vezes','big');P[P.length-1].cap=null;
@@ -474,7 +474,7 @@ render();
  const cor=(()=>{try{return localStorage.getItem('livro-cor-avo-f')||'rosa'}catch(e){return 'rosa'}})();document.querySelectorAll('[data-cor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cor===cor));
  st('abrindo…');
  try{await loadFotos();const [a,q]=await Promise.all([db.doc('album/info').get(),db.collection('paginas').get()]);
-  if(a.exists)info={...info,...a.data()};sty(info.estilo);fonte(info.fonte);marcaBebe();q.docs.forEach(s=>{D[s.id]=JSON.parse(JSON.stringify(s.data()))});{const m=D.mundo&&D.mundo.f;if(m&&m['Presidente do Brasil']&&!m['Presidente ou governante']){m['Presidente ou governante']=m['Presidente do Brasil'];if(!m['País'])m['País']='Brasil'}}loaded=true;const i=cur();render();$('deck').scrollLeft=i*$('deck').clientWidth;st('')}catch(e){loaded=true;st('erro ao abrir')}})();
+  if(a.exists)info={...info,...a.data()};sty(info.estilo);fonte(info.fonte);marcaBebe();q.docs.forEach(s=>{D[s.id]=JSON.parse(JSON.stringify(s.data()))});{const v=D.avos&&D.avos.f;if(v&&(v['Avó paterna']||v['Avô paterno'])&&!D.avosp){D.avosp={f:{'Avó paterna':v['Avó paterna']||'','Avô paterno':v['Avô paterno']||''}};dirty.avosp=1;setTimeout(()=>save('avosp'),2000)}}{const m=D.mundo&&D.mundo.f;if(m&&m['Presidente do Brasil']&&!m['Presidente ou governante']){m['Presidente ou governante']=m['Presidente do Brasil'];if(!m['País'])m['País']='Brasil'}}loaded=true;const i=cur();render();$('deck').scrollLeft=i*$('deck').clientWidth;st('')}catch(e){loaded=true;st('erro ao abrir')}})();
 }
 
 /* pedir recados aos amigos */
