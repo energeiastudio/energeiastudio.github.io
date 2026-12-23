@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livro do bebê digital · Energeia Digital</title>
+<meta name="description" content="O livro do bebê mais fácil do mundo: preencha pelo celular, com foto, data e lembranças, e baixe pronto para imprimir. 57 páginas, da gestação aos 5 anos, em tons pastel.">
+<link rel="icon" href="../img/studio/energeia-simbolo.svg">
+<link rel="canonical" href="https://energeiastudio.github.io/digital/livro-do-bebe.html">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Livro do bebê digital · Energeia">
+<meta property="og:description" content="Preencha pelo celular e imprima quando quiser. 57 páginas, da gestação aos 5 anos.">
+<meta property="og:url" content="https://energeiastudio.github.io/digital/livro-do-bebe.html">
+<meta property="og:image" content="https://energeiastudio.github.io/img/digital/livro-og.jpg">
+<meta name="theme-color" content="#fbf6f2">
+<!-- TRÁFEGO PAGO: cole aqui o código do Pixel da Meta e/ou da tag do Google Ads quando tiver o ID -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f2;--ink:#5b4048;--mute:#93777f;--rose:#f2c6cf;--mint:#c6e3d4;--blue:#cddff0;--butter:#f3e3b0;--peach:#f6d4c1;--lil:#dccfec;--line:rgba(91,64,72,.14);
+--cv:"Great Vibes",cursive;--sf:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,246,242,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.back{font-size:.88rem;color:var(--mute)}
+.back b{font-weight:500;letter-spacing:.2em;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:400;font-size:.98rem;transition:.25s;border:1px solid var(--ink)}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(91,64,72,.7)}
+.btn.gh:hover{background:#fff}
+.btn svg{width:18px;height:18px}
+.top .btn{min-height:42px;padding:0 18px;font-size:.88rem}
+.k{font-family:var(--sf);font-weight:600;font-size:.82rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+h1,h2{font-family:var(--cv);font-weight:400;line-height:1.02;color:var(--ink)}
+h1{font-size:clamp(3.4rem,9vw,6.4rem);margin:10px 0 18px}
+h2{font-size:clamp(2.6rem,6vw,4rem);margin:8px 0 14px}
+h3{font-family:var(--sf);font-weight:600;font-size:1.45rem;line-height:1.2}
+.lede{font-size:1.16rem;color:var(--mute);max-width:520px}
+section{padding:90px 0}
+.hero{padding:50px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.note{margin-top:16px;font-family:var(--sf);font-style:italic;font-size:1.08rem;color:var(--mute)}
+.swatch{display:flex;gap:8px;margin-top:22px;align-items:center;font-size:.86rem;color:var(--mute)}
+.swatch i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:-1}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.step{background:#fff;border-radius:24px;padding:30px 28px;border:1px solid var(--line);position:relative;overflow:hidden}
+.step:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:-50px;bottom:-50px;background:var(--c);opacity:.55}
+.step .n{font-family:var(--cv);font-size:3.4rem;line-height:1;color:var(--ink)}
+.step h3{margin:8px 0 6px}
+.step p{color:var(--mute);position:relative;z-index:1}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.center{text-align:center}
+.center .lede{margin:0 auto}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 20px 20px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(300px,72vw);scroll-snap-align:center}
+.gal img{border-radius:10px;box-shadow:0 22px 40px -22px rgba(91,64,72,.5)}
+.gal figcaption{text-align:center;font-family:var(--sf);font-style:italic;color:var(--mute);margin-top:10px}
+.chap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.ch{background:#fff;border-radius:20px;padding:24px;border:1px solid var(--line);border-top:5px solid var(--c)}
+.ch h3{font-size:1.3rem;margin-bottom:6px}
+.ch p{color:var(--mute);font-size:.95rem}
+@media(max-width:860px){.chap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.chap{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 40px;margin-top:36px;max-width:900px}
+.feat li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.feat li:before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c,var(--rose));margin-top:8px}
+.feat b{font-weight:500}
+@media(max-width:700px){.feat{grid-template-columns:1fr}}
+.gift{background:linear-gradient(135deg,#fbe7ec,#eaf5ef 55%,#e8f0fa);border-radius:32px;padding:clamp(34px,6vw,70px);display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.gift img{max-width:320px;margin:auto;transform:rotate(3deg);border-radius:10px;box-shadow:0 26px 50px -24px rgba(91,64,72,.6)}
+@media(max-width:860px){.gift{grid-template-columns:1fr}}
+.faq{max-width:780px;margin:36px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:400;font-size:1.05rem;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:1.4rem;line-height:1;color:var(--mute)}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--mute);padding-bottom:20px}
+.final{text-align:center;padding-bottom:110px}
+footer{border-top:1px solid var(--line);padding:30px 0 90px;font-size:.86rem;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;min-height:54px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px -12px rgba(91,64,72,.7);font-size:.95rem}
+.fab svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="back" href="./">← <b>ENERGEIA</b> digital</a>
+ <a class="btn pri" data-ig href="#">Quero o meu</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="k">livro do bebê digital</span>
+  <h1>O livro do bebê mais fácil do mundo.</h1>
+  <p class="lede">Abra no celular, toque na página e escreva. A foto sai da sua galeria, tudo fica salvo sozinho e, quando você quiser, o livro inteiro vira um PDF pronto para imprimir.</p>
+  <div class="ctas"><a class="btn pri" data-ig href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/></svg>Quero o meu livro</a><a class="btn gh" href="#por-dentro">Ver por dentro</a></div>
+  <div class="swatch"><i style="background:var(--rose)"></i><i style="background:var(--mint)"></i><span>em rosa ou em verde, sempre com tons pastel</span></div>
+ </div>
+ <div class="pic"><img src="../img/digital/livro-hero.webp" alt="Capas do livro do bebê digital, uma rosa e uma verde, com o nome do bebê em letra cursiva" width="1400" height="1050"></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap center">
+ <span class="k">como funciona</span>
+ <h2>Três passos, e pronto</h2>
+ <div class="steps" style="text-align:left">
+  <div class="step" style="--c:var(--rose)"><span class="n">1</span><h3>Escolha o seu livro</h3><p>Rosa ou verde, no estilo elegante, com letra cursiva, ou no estilo divertido, com bolinhas e listras.</p></div>
+  <div class="step" style="--c:var(--mint)"><span class="n">2</span><h3>Preencha pelo celular</h3><p>Toque na página, escolha a foto da galeria e escreva a data, o peso, o que ele já sabe. Leva um minutinho.</p></div>
+  <div class="step" style="--c:var(--blue)"><span class="n">3</span><h3>Imprima quando quiser</h3><p>Baixe o livro em PDF, com todas as páginas do mesmo tamanho (15 × 20 cm), pronto para levar à gráfica.</p></div>
+ </div>
+</div></section>
+
+<section id="por-dentro" style="padding-top:20px;padding-bottom:40px"><div class="wrap center">
+ <span class="k">por dentro</span>
+ <h2>Cada página, uma lembrança</h2>
+ <p class="lede">Arraste para o lado para ver algumas páginas.</p>
+</div>
+<div class="gal" tabindex="0" aria-label="Páginas do livro do bebê">
+ <figure><img src="../img/digital/livro-nahla-capa.jpg" alt="Capa: o livro da Alice, nasci em 12 de março de 2026" loading="lazy" width="720" height="960"><figcaption>a capa com o nome</figcaption></figure>
+ <figure><img src="../img/digital/livro-nahla-ola.jpg" alt="Página Olá, mundo! com hora, peso, altura e maternidade" loading="lazy" width="720" height="960"><figcaption>olá, mundo!</figcaption></figure>
+ <figure><img src="../img/digital/livro-nahla-pais.jpg" alt="Página Sobre os seus pais" loading="lazy" width="720" height="960"><figcaption>sobre os seus pais</figcaption></figure>
+ <figure><img src="../img/digital/livro-jade-mes1.jpg" alt="Página do primeiro mesversário com peso, medida, gosto de e não gosto de" loading="lazy" width="720" height="960"><figcaption>mesversários de 1 a 11 meses</figcaption></figure>
+ <figure><img src="../img/digital/livro-jade-sorriso.jpg" alt="Página Meu primeiro sorriso" loading="lazy" width="720" height="960"><figcaption>as primeiras vezes</figcaption></figure>
+ <figure><img src="../img/digital/livro-nahla-arvore.jpg" alt="Página da árvore genealógica" loading="lazy" width="720" height="960"><figcaption>árvore genealógica</figcaption></figure>
+ <figure><img src="../img/digital/livro-jade-msgmae.jpg" alt="Página Mensagem da mamãe" loading="lazy" width="720" height="960"><figcaption>mensagem da mamãe</figcaption></figure>
+ <figure><img src="../img/digital/livro-jade-capa.jpg" alt="Capa verde do livro do bebê" loading="lazy" width="720" height="960"><figcaption>também em verde</figcaption></figure>
+</div></section>
+
+<section style="padding-top:50px"><div class="wrap center">
+ <span class="k">o que tem dentro</span>
+ <h2>57 páginas de amor</h2>
+ <p class="lede">Da descoberta da gravidez até o aniversário de 5 anos.</p>
+ <div class="chap" style="text-align:left">
+  <div class="ch" style="--c:var(--rose)"><h3>Antes de você chegar</h3><p>Dedicatória, sobre os pais, a descoberta, o ultrassom, menina ou menino, a escolha do nome e o chá de bebê.</p></div>
+  <div class="ch" style="--c:var(--peach)"><h3>Olá, mundo!</h3><p>Quando eu nasci, me pareço com, mãozinhas, pezinhos, pulseirinha e mechinha, primeiras visitas e lar, doce lar.</p></div>
+  <div class="ch" style="--c:var(--mint)"><h3>Família</h3><p>Mensagem da mamãe, mensagem do papai, minha família e a árvore genealógica.</p></div>
+  <div class="ch" style="--c:var(--blue)"><h3>Primeiros momentos</h3><p>Primeiro banho, sorriso, passeio, viagem, frutinha, palavrinha, passinhos, dentinho, corte de cabelo e Natal.</p></div>
+  <div class="ch" style="--c:var(--butter)"><h3>Mesversários</h3><p>De 1 a 11 meses, com peso, medida, gosto de, não gosto de e o que já sei.</p></div>
+  <div class="ch" style="--c:var(--lil)"><h3>Aniversários</h3><p>De 1 a 5 anos, com um breve relato de cada festa, e a carta final, escrito com amor.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+ <span class="k">pensado para a rotina de mãe</span>
+ <h2>Simples assim</h2>
+ <ul class="feat">
+  <li style="--c:var(--rose)"><span><b>Salva sozinho.</b> Escreveu, ficou guardado.</span></li>
+  <li style="--c:var(--mint)"><span><b>Foto direto da galeria</b> do celular, sem complicação.</span></li>
+  <li style="--c:var(--blue)"><span><b>Sem aplicativo.</b> Abre no navegador do celular, tablet ou computador.</span></li>
+  <li style="--c:var(--butter)"><span><b>Exclua o que não usar.</b> Não quer alguma página? Ela sai do livro e do PDF.</span></li>
+  <li style="--c:var(--peach)"><span><b>Sumário com marcação</b> do que você já preencheu.</span></li>
+  <li style="--c:var(--lil)"><span><b>Pronto para a gráfica:</b> PDF em 15 × 20 cm, todas as páginas iguais.</span></li>
+ </ul>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap"><div class="gift">
+ <div><span class="k">um presente que fica</span><h2>Para o chá de bebê</h2><p class="lede">Um presente diferente, que a mamãe vai usar todos os dias e guardar para sempre. Podemos entregar o livro já com o nome do bebê na capa.</p><div class="ctas"><a class="btn pri" data-ig href="#">Quero dar de presente</a></div></div>
+ <img src="../img/digital/livro-nahla-pareco.jpg" alt="Página Me pareço com…" loading="lazy" width="720" height="960">
+</div></div></section>
+
+<section style="padding-top:30px"><div class="wrap center">
+ <span class="k">dúvidas</span>
+ <h2>Perguntas frequentes</h2>
+ <div class="faq" style="text-align:left">
+  <details><summary>Como eu recebo o livro?</summary><p>Depois da compra pelo Direct do Instagram, você recebe o seu acesso com um passo a passo simples. Em poucos minutos você já está preenchendo.</p></details>
+  <details><summary>Precisa saber mexer em programa de edição?</summary><p>Não. É só tocar na página e escrever, como num caderno.</p></details>
+  <details><summary>Posso imprimir?</summary><p>Sim. Quando quiser, você baixa o livro inteiro em PDF, já no tamanho 15 × 20 cm, e leva à gráfica de sua preferência.</p></details>
+  <details><summary>Tem para menino?</summary><p>O livro verde, com tons pastel, combina com qualquer bebê. Outras cores podem ser feitas por encomenda.</p></details>
+  <details><summary>E se eu não quiser usar alguma página?</summary><p>Você exclui. O livro pede confirmação duas vezes, para não excluir por engano, e dá para restaurar depois.</p></details>
+ </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+ <span class="k">vamos começar?</span>
+ <h2>Guarde cada primeira vez</h2>
+ <p class="lede" style="margin:0 auto 26px">Chame a gente no Direct do Instagram e garanta o livro do seu bebê.</p>
+ <a class="btn pri" data-ig href="#">Chamar no Direct</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span><b style="letter-spacing:.2em;font-weight:500;color:var(--ink)">ENERGEIA</b> digital · produtos digitais e soluções para a sua marca</span><a href="https://www.instagram.com/energeiastudio" target="_blank" rel="noopener">@energeiastudio</a></div></footer>
+<a class="fab" data-ig href="#" aria-label="Chamar no Direct do Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/></svg>Quero o meu</a>
+<script>document.querySelectorAll('[data-ig]').forEach(a=>{a.href='https://ig.me/m/energeiastudio';a.target='_blank';a.rel='noopener'});</script>
+</body>
+</html>

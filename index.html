@@ -3,371 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Energeia · Assessoria acadêmica e soluções digitais</title>
-<meta name="description" content="Energeia: assessoria acadêmica do curso técnico ao doutorado (ENEM, SISU, ProUni, mestrado, Lattes, eventos científicos) e soluções digitais. Online em todo o Brasil.">
+<title>Energeia · Acadêmico e Digital</title>
+<meta name="description" content="Energeia: uma empresa, dois departamentos. Energeia Acadêmico, assessoria do técnico ao doutorado, e Energeia Digital, sites, identidade e produtos digitais.">
 <link rel="icon" href="img/studio/energeia-simbolo.svg">
 <link rel="canonical" href="https://energeiastudio.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Energeia · Do edital à aprovação">
-<meta property="og:description" content="Assessoria acadêmica do técnico ao doutorado e soluções digitais. Online em todo o Brasil.">
+<meta property="og:title" content="Energeia · Acadêmico e Digital">
+<meta property="og:description" content="Energeia: uma empresa, dois departamentos. Energeia Acadêmico, assessoria do técnico ao doutorado, e Energeia Digital, sites, identidade e produtos digitais.">
 <meta property="og:url" content="https://energeiastudio.github.io/">
 <meta property="og:image" content="https://energeiastudio.github.io/img/studio/og-studio.jpg">
 <meta name="theme-color" content="#0c0b0d">
 <!-- TRÁFEGO PAGO: cole aqui o código do Pixel da Meta e/ou da tag do Google Ads quando tiver o ID -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/energeia.css">
 <style>
-:root{--bg:#0c0b0d;--bg2:#121115;--ink:#f3f1ec;--mute:#9a97a2;--line:rgba(255,255,255,.09);--gold:#d6b070;--gold2:#f1d9a6;--glass:rgba(255,255,255,.045);--gb:rgba(255,255,255,.12);
---sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--serif:"Cormorant Garamond",Georgia,serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
- background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.45;
- mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%)}
-a{color:inherit;text-decoration:none}
-img,video{display:block;max-width:100%}
-.wrap{width:min(1180px,100% - 40px);margin:0 auto;position:relative;z-index:1}
-.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--mute)}
-.label{font-family:var(--mono);font-size:.78rem;color:var(--gold);letter-spacing:.06em;display:inline-flex;align-items:center;gap:10px}
-.label:before{content:"//"}
-.it{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold2);letter-spacing:0}
-h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.05}
-h2{font-size:clamp(2rem,4.6vw,3.4rem);margin:14px 0 18px}
-h3{font-size:1.15rem;letter-spacing:-.01em;line-height:1.25}
-section{padding:110px 0;position:relative}
-.head{max-width:760px;margin-bottom:48px}
-.head p{color:var(--mute);font-size:1.05rem}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:500;font-size:.95rem;transition:.25s;border:1px solid transparent;cursor:pointer}
-.btn svg{width:18px;height:18px}
-.btn.pri{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#a87c38);color:#17130d;box-shadow:0 10px 40px -12px rgba(214,176,112,.6)}
-.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 50px -12px rgba(214,176,112,.75)}
-.btn.ghost{border-color:var(--gb);background:var(--glass);backdrop-filter:blur(10px)}
-.btn.ghost:hover{border-color:var(--gold)}
-.glass{background:var(--glass);border:1px solid var(--gb);border-radius:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.orbs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38}
-/* header */
-.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
-.top.s{background:rgba(12,11,13,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:52px}
-.brand b{display:block;font-weight:500;letter-spacing:.22em;font-size:.95rem}
-.brand i{font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--gold)}
-.nav{display:flex;gap:30px;font-size:.9rem;color:var(--mute)}
-.nav a:hover{color:var(--ink)}
-.top .btn{padding:11px 18px;font-size:.85rem}
-@media(max-width:860px){.nav{display:none}}
-/* hero */
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(2.9rem,7.4vw,6rem);margin:22px 0 26px}
-.hero p.lede{font-size:1.15rem;color:var(--mute);max-width:520px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 14px}
-.term{font-family:var(--mono);font-size:.8rem;color:var(--mute)}
-.term b{color:var(--gold);font-weight:400}
-.cur{display:inline-block;width:8px;height:1em;background:var(--gold);vertical-align:-2px;animation:bl 1s steps(1) infinite;margin-left:2px}
-@keyframes bl{50%{opacity:0}}
-.orbit{position:relative;aspect-ratio:1;width:100%;max-width:470px;margin:auto}
-.orbit .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
-.orbit .ring.r2{inset:12%;border-style:dashed;animation:spin 60s linear infinite}
-.orbit .ring.r3{inset:26%}
-.orbit svg.sym{position:absolute;inset:6% 0;width:100%;filter:drop-shadow(0 0 40px rgba(214,176,112,.35));animation:float 7s ease-in-out infinite}
-.orbit .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold2);box-shadow:0 0 18px var(--gold);top:50%;left:50%;margin:-5px;animation:orb 9s linear infinite}
-.orbit .tagf{position:absolute;font-family:var(--mono);font-size:.72rem;padding:8px 12px;border-radius:999px;background:rgba(18,17,21,.8);border:1px solid var(--gb);color:var(--ink);white-space:nowrap}
-.orbit .tagf b{color:var(--gold);font-weight:400}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-12px)}}
-@keyframes orb{from{transform:rotate(0) translateX(min(220px,44vw)) rotate(0)}to{transform:rotate(360deg) translateX(min(220px,44vw)) rotate(-360deg)}}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.orbit{max-width:340px;order:-1;margin-top:10px}.hero{min-height:auto}}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats div{padding:34px 24px;border-right:1px solid var(--line)}
-.stats div:last-child{border-right:0}
-.stats b{display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.03em}
-.stats b em{font-style:normal;color:var(--gold)}
-@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-/* why */
-.why{text-align:center;padding:120px 0}
-.why q{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(1.8rem,4vw,3rem);line-height:1.2;max-width:880px;margin:22px auto;quotes:none;color:var(--ink)}
-.why q em{color:var(--gold2)}
-/* video */
-.vid{border-radius:24px;overflow:hidden;border:1px solid var(--gb);background:#000}
-.vid video{width:100%;aspect-ratio:16/9;object-fit:cover}
-/* pain */
-.pain{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.pain li{list-style:none;padding:26px 28px;display:flex;gap:18px;align-items:flex-start;font-size:1.05rem}
-.pain li span{font-family:var(--mono);color:var(--gold);font-size:.8rem;padding-top:5px}
-.painend{margin-top:34px;font-size:1.25rem;max-width:720px}
-@media(max-width:760px){.pain{grid-template-columns:1fr}}
-/* services */
-.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.svc{padding:26px 24px 28px;transition:.3s;position:relative;overflow:hidden}
-.svc:hover{border-color:rgba(214,176,112,.5);transform:translateY(-3px)}
-.svc .n{font-family:var(--mono);font-size:.72rem;color:var(--gold);display:block;margin-bottom:34px}
-.svc p{color:var(--mute);font-size:.92rem;margin-top:10px}
-#svcs{grid-template-columns:repeat(3,1fr)}
-#acad{grid-template-columns:repeat(5,1fr)}
-@media(max-width:1000px){.svcs,#svcs,#acad{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.svcs,#svcs,#acad{grid-template-columns:1fr}}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{font-family:var(--mono);font-size:.8rem;padding:11px 16px;border-radius:999px;border:1px solid var(--gb);background:var(--glass);transition:.2s}
-a.chip:hover{border-color:var(--gold);color:var(--gold2)}
-.agenda{margin-top:18px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;position:relative;overflow:hidden;border-color:rgba(214,176,112,.35)}
-.agenda h3{font-size:clamp(1.6rem,3vw,2.3rem);margin:12px 0 12px}
-.agenda p{color:var(--mute)}
-.agenda .chips{margin-top:4px}
-@media(max-width:860px){.agenda{grid-template-columns:1fr}}
-/* portfolio */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.tabs button{font-family:var(--mono);font-size:.78rem;padding:10px 16px;border-radius:999px;border:1px solid var(--gb);background:transparent;color:var(--mute);cursor:pointer;transition:.2s}
-.tabs button.on,.tabs button:hover{color:#17130d;background:var(--gold);border-color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.pj{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--gb);background:var(--bg2)}
-.pj img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:.6s}
-.pj:hover img{transform:scale(1.04)}
-.pj figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(8,8,10,.88))}
-.pj figcaption b{display:block;font-weight:500}
-.pj figcaption span{font-family:var(--mono);font-size:.72rem;color:var(--gold)}
-.pj.tall img{aspect-ratio:3/4}
-.pj[hidden]{display:none}
-.cmp{position:relative;aspect-ratio:3/4;--p:50%}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
-.cmp .before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
-.cmp:after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:2}
-.cmp .lb{position:absolute;top:12px;font-family:var(--mono);font-size:.68rem;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);z-index:1}
-.cmp .lb.l{left:12px}.cmp .lb.r{right:12px}
-@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
-.step{padding:28px 24px}
-.step .n{font-family:var(--mono);color:var(--gold);font-size:.78rem}
-.step h3{margin:46px 0 8px;font-size:1.3rem}
-.step p{color:var(--mute);font-size:.92rem}
-@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}}
-/* manifesto */
-.mani .glass{padding:clamp(34px,6vw,72px);display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;overflow:hidden;position:relative}
-.mani p{color:var(--mute);font-size:1.08rem;margin-bottom:16px}
-.mani p strong{color:var(--ink);font-weight:500}
-.mani ul{list-style:none;display:grid;gap:12px;margin-top:24px}
-.mani li{font-family:var(--mono);font-size:.82rem;display:flex;gap:12px}
-.mani li:before{content:"→";color:var(--gold)}
-@media(max-width:860px){.mani .glass{grid-template-columns:1fr}}
-/* faq */
-.faq{display:grid;gap:12px;max-width:860px}
-.faq details{padding:0 26px}
-.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:500;display:flex;justify-content:space-between;gap:20px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";font-family:var(--mono);color:var(--gold);font-size:1.2rem;transition:.2s}
-.faq details[open] summary:after{transform:rotate(45deg)}
-.faq details p{color:var(--mute);padding-bottom:22px}
-/* final */
-.final{text-align:center;overflow:hidden}
-.final h2{font-size:clamp(2.4rem,6vw,4.6rem)}
-.final p{color:var(--mute);margin-bottom:30px}
-.final .chips{justify-content:center;margin-bottom:36px}
-footer{border-top:1px solid var(--line);padding:40px 0 100px;position:relative;z-index:1}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
-.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130d;box-shadow:0 12px 40px -8px rgba(214,176,112,.6)}
-.wa svg{width:26px;height:26px}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.hub{min-height:100vh;display:flex;align-items:center;padding:130px 0 70px;position:relative;overflow:hidden}
+.hub h1{font-size:clamp(2.8rem,7vw,5.6rem);margin:18px 0 18px;max-width:900px}
+.hub .lede{font-size:1.15rem;color:var(--mute);max-width:620px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:54px}
+.door{padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column;gap:14px;transition:.3s;position:relative;overflow:hidden}
+.door:hover{border-color:var(--gold);transform:translateY(-3px)}
+.door h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin:0}
+.door p{color:var(--mute)}
+.door ul{list-style:none;display:grid;gap:8px;margin:4px 0 10px}
+.door li{font-family:var(--mono);font-size:.8rem;display:flex;gap:10px}
+.door li:before{content:"→";color:var(--gold)}
+.door .go{margin-top:auto;font-family:var(--mono);font-size:.85rem;color:var(--gold)}
+@media(max-width:820px){.doors{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
- <a class="brand" href="#inicio"><img src="img/studio/energeia-simbolo.svg" alt=""><span><b>ENERGEIA</b><i>acadêmico &amp; digital</i></span></a>
- <nav class="nav"><a href="#academico">Assessoria acadêmica</a><a href="#digital">Soluções digitais</a><a href="portfolio.html">Portfólio</a><a href="#faq">Dúvidas</a></nav>
- <a class="btn pri" data-wa="quero saber mais." href="#">Falar conosco</a>
+ <a class="brand" href="./"><img src="img/studio/energeia-simbolo.svg" alt=""><span><b>ENERGEIA</b><i>acadêmico · digital</i></span></a>
+ <nav class="nav"><a href="academico/">Energeia Acadêmico</a><a href="digital/">Energeia Digital</a></nav>
+ <a class="btn pri" data-wa="1" href="#">Falar conosco</a>
 </div></header>
-
 <main id="inicio">
-<section class="hero">
- <div class="orbs"><i style="width:520px;height:520px;background:#c9a4ff;right:-120px;top:-80px"></i><i style="width:420px;height:420px;background:#d6b070;right:180px;top:260px"></i><i style="width:380px;height:380px;background:#7fd3f0;right:-60px;bottom:-60px;opacity:.22"></i></div>
+<section class="hub">
+ <div class="orbs"><i style="width:520px;height:520px;background:#c9a4ff;right:-120px;top:-80px"></i><i style="width:420px;height:420px;background:#d6b070;left:-120px;bottom:-100px;opacity:.2"></i></div>
  <div class="wrap">
-  <div>
-   <span class="label">energeia · assessoria acadêmica · online em todo o Brasil</span>
-   <h1>Do edital à <span class="it">aprovação.</span></h1>
-   <p class="lede">Assessoria para quem quer entrar num curso técnico gratuito, na graduação, no mestrado ou no doutorado. Método, organização e acompanhamento em cada etapa, do primeiro passo ao resultado.</p>
-   <div class="ctas">
-    <a class="btn pri" data-wa="quero saber sobre a assessoria acadêmica." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/></svg>Quero uma conversa</a>
-    <a class="btn ghost" href="#academico">Ver serviços</a>
-   </div>
-   <p class="term">&gt; primeira conversa sem compromisso pelo <b>Direct do Instagram</b><span class="cur"></span></p>
-  </div>
-  <div class="orbit" aria-hidden="true">
-   <span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
-   <svg class="sym" viewBox="115 215 310 200"><defs><linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#F5DEAA"/><stop offset=".35" stop-color="#B8893F"/><stop offset=".65" stop-color="#8D5C12"/><stop offset="1" stop-color="#C99B4F"/></linearGradient><radialGradient id="glow"><stop stop-color="#D8A74E" stop-opacity=".55"/><stop offset="1" stop-color="#D8A74E" stop-opacity="0"/></radialGradient><radialGradient id="orbg" cx="34%" cy="25%" r="78%"><stop stop-color="#F8E4B3"/><stop offset=".48" stop-color="#C89A45"/><stop offset=".8" stop-color="#916019"/><stop offset="1" stop-color="#B8893F"/></radialGradient></defs><g fill="url(#gold)"><path d="M128 338 C171 270 285 222 353 230 C403 235 423 253 407 286 C393 315 354 340 324 352 C364 329 392 303 403 280 C417 250 393 234 351 233 C276 229 169 276 128 338Z"/><path d="M226 324 C183 335 126 360 136 386 C145 412 215 405 283 380 C221 401 150 409 140 384 C130 361 186 337 226 324Z"/></g><circle cx="266" cy="320" r="34" fill="url(#glow)"/><circle cx="266" cy="320" r="13" fill="url(#orbg)"/></svg>
-   <span class="dot"></span>
-   <span class="tagf" style="left:-4%;top:14%"><b>01</b> técnico</span>
-   <span class="tagf" style="right:-2%;top:30%"><b>02</b> graduação</span>
-   <span class="tagf" style="left:2%;bottom:20%"><b>03</b> mestrado</span>
-   <span class="tagf" style="right:6%;bottom:8%"><b>04</b> doutorado</span>
+  <span class="label">energeia · online em todo o Brasil</span>
+  <h1>A força que transforma o potencial <span class="it">em realidade.</span></h1>
+  <p class="lede">Uma empresa, dois departamentos. Escolha por onde você quer começar.</p>
+  <div class="doors">
+   <a class="door glass" href="academico/">
+    <span class="label">01 / energeia acadêmico</span>
+    <h2>Do edital à <span class="it">aprovação.</span></h2>
+    <p>Assessoria para quem quer entrar num curso técnico gratuito, na graduação, no mestrado ou no doutorado.</p>
+    <ul><li>ENEM, SISU e ProUni</li><li>mestrado e doutorado</li><li>Lattes, eventos e artigos</li></ul>
+    <span class="go">conhecer o acadêmico →</span>
+   </a>
+   <a class="door glass" href="digital/">
+    <span class="label">02 / energeia digital</span>
+    <h2>Do digital ao <span class="it">impresso.</span></h2>
+    <p>Produtos digitais prontos e soluções sob medida para a sua marca.</p>
+    <ul><li>livro do bebê digital e Planner 2027</li><li>agendas personalizadas</li><li>sites, identidade e conteúdo</li></ul>
+    <span class="go">conhecer o digital →</span>
+   </a>
   </div>
  </div>
 </section>
-
-<div class="wrap rv"><div class="stats">
- <div><b>Técnico<em>.</em></b><span class="mono">cursos gratuitos · IFs, SENAI, SENAC</span></div>
- <div><b>Graduação<em>.</em></b><span class="mono">ENEM · SISU · ProUni · 2ª graduação</span></div>
- <div><b>Mestrado<em>.</em></b><span class="mono">programa, orientador e pré-projeto</span></div>
- <div><b>Doutorado<em>.</em></b><span class="mono">projeto, prova e entrevista</span></div>
-</div></div>
-
-<section class="why rv"><div class="wrap">
- <span class="label">por que energeia</span>
- <q>Enérgeia, para Aristóteles, é a força que transforma o potencial <em>em realidade.</em></q>
- <p class="mono">É o que fazemos com cada aluno e cada projeto.</p>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap rv">
- <div class="head"><span class="label">para você que</span><h2>Sabe onde quer chegar, mas não sabe <span class="it">por onde começar?</span></h2></div>
- <ul class="pain">
-  <li class="glass"><span>01</span>Se perde nos editais, nos prazos e nos documentos.</li>
-  <li class="glass"><span>02</span>Quer o mestrado ou o doutorado, mas não sabe montar o pré-projeto.</li>
-  <li class="glass"><span>03</span>Tem o Lattes desatualizado e perde pontos nas seleções.</li>
-  <li class="glass"><span>04</span>Vai apresentar num evento e quer um trabalho à altura da pesquisa.</li>
- </ul>
- <p class="painend">A gente organiza o caminho com você, <span class="it">passo a passo, até a aprovação.</span></p>
-</div></section>
-
-<section id="academico"><div class="wrap rv">
- <div class="head"><span class="label">assessoria acadêmica</span><h2>Do técnico ao <span class="it">doutorado</span></h2><p>Você escolhe um serviço específico ou o acompanhamento completo do processo seletivo.</p></div>
- <div class="svcs" id="acad"></div>
-</div></section>
-
-<section id="processo" style="padding-top:0"><div class="wrap rv">
- <div class="head"><span class="label">como funciona</span><h2>O seu plano até a <span class="it">aprovação</span></h2></div>
- <div class="steps">
-  <div class="step glass"><span class="n">01 / diagnóstico</span><h3>Conversa</h3><p>Entendemos o seu objetivo, o seu histórico e o seu prazo.</p></div>
-  <div class="step glass"><span class="n">02 / plano</span><h3>Cronograma</h3><p>Você recebe cada etapa, documento e data, organizados.</p></div>
-  <div class="step glass"><span class="n">03 / acompanhamento</span><h3>Orientação</h3><p>Orientação e revisão em cada entrega, com encontros online.</p></div>
-  <div class="step glass"><span class="n">04 / aprovação</span><h3>Reta final</h3><p>Preparação para a prova, a entrevista ou a apresentação.</p></div>
- </div>
-</div></section>
-
-<section class="mani"><div class="wrap rv"><div class="glass">
- <div class="orbs"><i style="width:360px;height:360px;background:#d6b070;left:-120px;bottom:-140px;opacity:.25"></i><i style="width:300px;height:300px;background:#c9a4ff;right:-80px;top:-100px;opacity:.2"></i></div>
- <div style="position:relative"><span class="label">a nossa intenção</span><h2>Ajudar gente boa a chegar <span class="it">onde quer.</span></h2></div>
- <div style="position:relative">
-  <p>Muita gente capaz desiste no meio do caminho por falta de orientação: um edital confuso, um prazo perdido, um projeto que ninguém revisou. <strong>A Energeia nasceu para mudar isso.</strong></p>
-  <p>Unimos método, linguagem científica e tecnologia para tornar o caminho acadêmico mais claro e possível, e para que cada pessoa seja vista pelo que realmente é.</p>
-  <ul><li>a autoria é sempre sua: orientamos, organizamos e revisamos</li><li>atendimento próximo, do primeiro contato ao resultado</li><li>online, para estudantes de todo o Brasil</li></ul>
- </div>
-</div></div></section>
-
-<section id="digital"><div class="orbs"><i style="width:480px;height:480px;background:#7fd3f0;left:-160px;top:40px;opacity:.14"></i></div><div class="wrap rv">
- <div class="head"><span class="label">soluções digitais</span><h2>Também cuidamos da sua <span class="it">imagem</span></h2><p>Para profissionais, clínicas, marcas e eventos: sites, identidade e conteúdo, com direção criativa, equipe e inteligência artificial trabalhando juntas.</p></div>
- <div class="svcs" id="svcs"></div>
- <div class="agenda glass">
-  <div class="orbs"><i style="width:320px;height:320px;background:#d6b070;right:-100px;top:-120px;opacity:.22"></i></div>
-  <div style="position:relative"><span class="label">novo · agendas 2027</span><h3>Agendas personalizadas <span class="it">para o seu nicho</span></h3><p>Capa e miolo pensados para a sua rotina: horários, controle de clientes, finanças, metas e páginas especiais do seu ofício. Com o seu nome ou a sua marca.</p>
-  <div style="margin-top:22px"><a class="btn pri" data-wa="1" href="#">Quero a minha agenda</a></div></div>
-  <div class="chips" style="position:relative"><span class="chip">Saúde e estética</span><span class="chip">Advocacia</span><span class="chip">Terapeutas</span><span class="chip">Professores</span><span class="chip">Estudantes e concurseiros</span><span class="chip">Lideranças religiosas</span><span class="chip">Beleza e manicure</span><span class="chip">Empreendedoras</span><span class="chip">Empresas · brindes</span></div>
- </div>
-</div></section>
-
-<section id="portfolio" style="padding-top:0"><div class="wrap rv">
- <div class="head"><span class="label">projetos recentes</span><h2><span class="it">Portfólio</span></h2><p>Alguns dos trabalhos que entregamos. Veja todos na página do portfólio.</p></div>
- <div class="grid" id="grid" data-feat="1"></div>
- <div style="margin-top:30px"><a class="btn ghost" href="portfolio.html">Ver portfólio completo <span>→</span></a></div>
-</div></section>
-
-<section id="faq"><div class="wrap rv">
- <div class="head"><span class="label">dúvidas frequentes</span><h2>Perguntas <span class="it">frequentes</span></h2></div>
- <div class="faq">
-  <details class="glass"><summary>Vocês escrevem o projeto ou o trabalho por mim?</summary><p>Não. A autoria é sempre sua. Orientamos, organizamos, revisamos e acompanhamos cada etapa, para você chegar à seleção, ou à revista, seguro do que escreveu.</p></details>
-  <details class="glass"><summary>Vocês garantem a aprovação?</summary><p>Nenhuma assessoria séria pode garantir aprovação. O que garantimos é método, organização e acompanhamento para você chegar no seu melhor.</p></details>
-  <details class="glass"><summary>O atendimento é online?</summary><p>Sim. Atendemos estudantes e profissionais de todo o Brasil por videochamada e pelo Direct do Instagram.</p></details>
-  <details class="glass"><summary>Posso contratar só um serviço?</summary><p>Sim. Você pode contratar só o Lattes, só a submissão de um artigo, só o pôster do evento, só um site ou o acompanhamento completo.</p></details>
-  <details class="glass"><summary>Com quanto tempo de antecedência devo começar?</summary><p>Quanto antes, melhor. Para mestrado e doutorado, o ideal é começar alguns meses antes do edital. Mas chame mesmo em cima da hora que dizemos o que dá para fazer.</p></details>
-  <details class="glass"><summary>Como funciona o orçamento das soluções digitais?</summary><p>Você nos chama no Direct do Instagram, conta o que precisa e recebe uma proposta personalizada, com escopo e prazo, sem compromisso.</p></details>
- </div>
-</div></section>
-
-<section class="final"><div class="orbs"><i style="width:600px;height:600px;background:#d6b070;left:50%;top:10%;margin-left:-300px;opacity:.18"></i></div><div class="wrap rv">
- <span class="label">vamos começar?</span>
- <h2>Me conta o seu <span class="it">objetivo.</span></h2>
- <p>Chame a gente no Direct do Instagram e conte o que você precisa: o primeiro papo é sem compromisso.</p>
- <a class="btn pri" data-wa="quero saber mais." href="#">Chamar no Direct</a>
-</div></section>
 </main>
-
 <footer><div class="wrap">
- <a class="brand" href="#inicio"><img src="img/studio/energeia-simbolo.svg" alt=""><span><b>ENERGEIA</b><i>acadêmico &amp; digital</i></span></a>
- <span class="mono">Assessoria acadêmica e soluções digitais · online em todo o Brasil · <a href="https://www.instagram.com/energeiastudio" target="_blank" rel="noopener" style="color:var(--gold)">@energeiastudio</a> · © 2026</span>
+ <a class="brand" href="./"><img src="img/studio/energeia-simbolo.svg" alt=""><span><b>ENERGEIA</b><i>acadêmico · digital</i></span></a>
+ <span class="mono">Energeia · Acadêmico e Digital · <a href="https://www.instagram.com/energeiastudio" target="_blank" rel="noopener" style="color:var(--gold)">@energeiastudio</a> · © 2026</span>
 </div></footer>
-<a class="wa" data-wa="quero saber mais." href="#" aria-label="Chamar no Direct do Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/></svg></a>
-
+<a class="wa" data-wa="1" href="#" aria-label="Chamar no Direct do Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/></svg></a>
 <script>
 const IG='https://ig.me/m/energeiastudio';
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=IG;a.target='_blank';a.rel='noopener'});
-const A=[['Cursos técnicos gratuitos','Encontrar e conquistar vagas em institutos federais, SENAI e SENAC: edital, inscrição, documentos e prova.'],
-['ENEM, SISU e ProUni','Planejamento com notas de corte, escolha de cursos e instituições, calendário de prazos e inscrição.'],
-['1ª e 2ª graduação','Vestibular, transferência e portador de diploma: edital, prazos e documentação sem perder nenhuma etapa.'],
-['Mestrado e doutorado','Programa e orientador, leitura do edital, orientação do pré-projeto e preparação para prova e entrevista.'],
-['Currículo Lattes','Criação, atualização e organização do Lattes, com tudo no lugar certo para pontuar.'],
-['Eventos científicos','Resumo nas normas do evento, pôster e apresentação com design profissional.'],
-['Submissão de artigos','Escolha da revista, adequação às normas, carta ao editor, cadastro no sistema e resposta aos revisores.'],
-['Cursos livres','Indicação de cursos livres e de extensão alinhados ao seu objetivo, com certificados que somam no Lattes.'],
-['Formatação e revisão','Normas ABNT, revisão de texto e organização de trabalhos, artigos e TCC.'],
-['Acompanhamento completo','Do primeiro edital ao resultado, com cronograma e encontros online.']];
-(document.getElementById('acad')||{}).innerHTML=A.map((s,i)=>`<article class="svc glass"><span class="n">${String(i+1).padStart(2,'0')} /</span><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
-const S=[['Sites e landing pages','Sites elegantes, prontos para o celular e para anúncios.'],
-['Identidade e posicionamento','Logo, paleta, tipografia, manual de marca e retratos de posicionamento.'],
-['Conteúdo para redes','Posts, carrosséis, stories, reels, legendas e textos para anúncios.'],
-['Eventos e apresentações','Direção criativa de eventos, convites, slides para palestras e eventos científicos.'],
-['Impressos e papelaria','Cartões com QR Code, folders, banners, receituários e sinalização.'],
-['Marketing para clínicas','Catálogos, materiais para pacientes, grupo VIP, jogos e campanhas de fidelização.']];
-(document.getElementById('svcs')||{}).innerHTML=S.map((s,i)=>`<article class="svc glass"><span class="n">${String(i+1).padStart(2,'0')} /</span><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
-const P=[
-['site','img/studio/p-ga-site.jpg','Dra. Gabrielle Aguiar','site pessoal','https://dragabrielleaguiar.com.br'],
-['site','img/studio/p-ora-site.jpg','ORA Coworking','site','https://oracoworking.github.io'],
-['site','img/studio/p-lari-site.jpg','Dra. Larissa Munhoz','site','https://dralarimunhoz.github.io'],
-['id','img/studio/id-ora.jpg','ORA Coworking de Saúde','identidade completa'],
-['id','img/studio/id-ga.jpg','Dra. Gabrielle Aguiar','identidade completa'],
-['id','img/studio/id-lari.jpg','Dra. Larissa Munhoz','identidade completa'],
-['id','img/studio/cc-moraes.jpg','Moraes & Lins','advocacia · conceito'],
-['id','img/studio/lg-renan.jpg','Renan Machado','logo · terapias'],
-['id','img/studio/lg-essor.jpg','Tienda Esor','logo · artesanato'],
-['id','img/studio/lg-agarcu.jpg','Aganjú Assessorias','logo aplicado'],
-['id','img/studio/cc-aurora-2.jpg','Maison Aurora','moda feminina · conceito'],
-['id','img/studio/cc-grao.jpg','Grão Nobre','cafeteria · conceito'],
-['id','img/studio/cc-sorria.jpg','Sorria','odontologia · conceito'],
-['mkt','img/studio/mat-catalogo.jpg','Catálogo 2026','catálogo de procedimentos'],
-['mkt','img/studio/mat-reserve.jpg','La Réserve','grupo VIP · convite por indicação'],
-['mkt','img/studio/mat-jogo.jpg','Jogo de Natal','jogo com ranking no site'],
-['mkt','img/studio/mat-lips.jpg','Lips & Toxina Day','campanha de stories'],
-['mkt','img/studio/mat-ebook.jpg','E-book e orientações','materiais para alunas e pacientes'],
-['mkt','img/studio/mat-antesdepois.jpg','Antes e depois','tratamento de imagem clínica'],
-['ret',['img/studio/ba-ga-antes.jpg','img/studio/ba-ga-depois.jpg'],'Dra. Gabrielle Aguiar','posicionamento de marca'],
-['ret',['img/studio/ba-lari-antes.jpg','img/studio/ba-lari-depois.jpg'],'Dra. Larissa Munhoz','posicionamento de marca'],
-['ret',['img/studio/ba-jully-antes.jpg','img/studio/ba-jully-depois.jpg'],'Jully','retrato + currículo'],
-['pec','img/studio/fly-renan.jpg','Renan Machado','flyer de serviços'],
-['pec','img/studio/fly-ora-promo.jpg','ORA Coworking','campanha de lançamento'],
-['pec','img/studio/fly-ora-openhouse.jpg','ORA Coworking','open house'],
-['pec','img/studio/ad-agarcu-flyer.jpg','Aganjú Assessorias','flyer de serviços'],
-['pap','img/studio/fis2-ga-mesa.jpg','Dra. Gabrielle Aguiar','cartão com QR Code'],
-['pap','img/studio/fis2-ora-mao.jpg','ORA Coworking','cartão com hot stamping'],
-['pap','img/studio/fis2-lari-bolsa.jpg','Dra. Larissa Munhoz','cartão de visita']];
-const T=[['all','Tudo'],['site','Sites'],['id','Identidade'],['mkt','Marketing para clínicas'],['ret','Retratos'],['pec','Peças para redes'],['pap','Papelaria']];
-const grid=document.getElementById('grid');
-const FEAT=['ORA Coworking de Saúde|identidade completa','Dra. Larissa Munhoz|identidade completa','Catálogo 2026|catálogo de procedimentos','Moraes & Lins|advocacia · conceito','ORA Coworking|site','Grão Nobre|cafeteria · conceito'];
-const PL=grid.dataset.feat?P.filter(p=>FEAT.includes(p[2]+'|'+p[3])):P;
-grid.innerHTML=PL.map(p=>{const cap=`<figcaption><b>${p[2]}</b><span>${p[3]}</span></figcaption>`;
- if(p[0]==='ret')return `<figure class="pj" data-c="ret"><div class="cmp"><img src="${p[1][1]}" alt="${p[2]}: depois" loading="lazy"><div class="before"><img src="${p[1][0]}" alt="${p[2]}: antes" loading="lazy"></div><span class="lb l">antes</span><span class="lb r">depois</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div>${cap}</figure>`;
- const im=`<img src="${p[1]}" alt="${p[2]}: ${p[3]}" loading="lazy">`;
- return p[4]?`<a class="pj" data-c="${p[0]}" href="${p[4]}" target="_blank" rel="noopener">${im}${cap}</a>`:`<figure class="pj" data-c="${p[0]}">${im}${cap}</figure>`}).join('');
-grid.querySelectorAll('.cmp input').forEach(r=>r.addEventListener('input',()=>r.parentNode.style.setProperty('--p',r.value+'%')));
-const tabs=document.getElementById('tabs');
-if(tabs){tabs.innerHTML=T.map((t,i)=>`<button class="${i?'':'on'}" data-t="${t[0]}">${t[1]}</button>`).join('');
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
- grid.querySelectorAll('.pj').forEach(p=>p.hidden=!(b.dataset.t==='all'||p.dataset.c===b.dataset.t))})}
 const hdr=document.getElementById('top');addEventListener('scroll',()=>hdr.classList.toggle('s',scrollY>20),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
