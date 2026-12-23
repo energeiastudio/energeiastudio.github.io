@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner 2027</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../../fonts/planner.css">
+<style>
+:root{color-scheme:light;--desk:#efe7e3;--paper:#fffdfb;--ink:#6b5048;--soft:#a48d85;--line:#e8dcd6;--rose:#f1dcdc;--nude:#ecdfd0;--sage:#dfe7d6;--blue:#dde6f2;--lil:#ebe2f0;--butter:#f4ead0;--gold:#c2a165;--pen:#5a5f86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 "Jost",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit;background:transparent;border:0;outline:none;width:100%}
+input,textarea{font-family:"Caveat",cursive;font-size:1.3rem;color:var(--pen)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--desk) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar{max-width:680px;margin:auto;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.bar .nm{flex:1;font-family:"Mrs Saint Delafield",cursive;font-size:2.1rem;line-height:.9;color:var(--ink)}
+.ib{min-width:44px;height:44px;padding:0 12px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);font-size:.85rem}
+.sv{font-family:"Caveat",cursive;color:var(--soft);font-size:1.05rem;min-width:54px;text-align:right}
+.tabs{max-width:680px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:8px 12px 6px;border-radius:10px 10px 0 0;font-size:.74rem;letter-spacing:.06em;text-transform:lowercase;text-decoration:none;color:var(--ink);border:1px solid rgba(107,80,72,.12);border-bottom:0}
+.tabs a.on{background:var(--paper)!important;font-weight:500;box-shadow:0 -2px 6px rgba(0,0,0,.04)}
+</style>
+<header class="top">
+ <div class="bar"><button class="ib" id="menu" aria-label="Abrir menu">☰ menu</button><span class="nm">Planner 2027</span><span class="sv" id="sv"></span><button class="ib" id="hj" aria-label="Ir para o dia de hoje">hoje</button></div>
+ <nav class="tabs" id="tabs"></nav>
+</header>
+
+<style>
+main{max-width:680px;margin:auto;padding:10px 12px 90px}
+.page{position:relative;background:var(--paper);border-radius:4px 16px 16px 4px;padding:28px 20px 28px 38px;box-shadow:0 20px 40px -24px rgba(80,55,45,.45),0 1px 0 #e6dbd5;min-height:70vh}
+.rings{position:absolute;left:-8px;top:18px;bottom:18px;width:30px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.rings i{height:9px;border-radius:7px;background:linear-gradient(#8a6c35,#f3dfa6 45%,#b8954f 70%,#6f5527);box-shadow:0 1px 1px rgba(0,0,0,.2)}
+.hd{margin-bottom:14px}
+.hd .sc{font-family:"Mrs Saint Delafield",cursive;font-size:2.8rem;line-height:.9;color:var(--ink);display:block}
+.hd p{margin:4px 0 0;font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--soft);font-size:1.05rem}
+.bar2{height:6px;border-radius:4px;margin:6px 0 16px}
+.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;color:var(--ink);margin:18px 0 6px;display:flex;align-items:center;gap:10px}
+.sub:after{content:"";flex:1;height:1px;background:var(--line)}
+.ln{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:42px}
+.ln .k{flex:none;font-size:.78rem;color:var(--soft);min-width:70px}
+.ln input{padding:4px 0}
+.dot:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose);flex:none}
+.box{border-radius:8px;padding:6px 12px;margin:6px 0}
+.box input,.box textarea{color:var(--pen)}
+textarea{resize:vertical;min-height:120px;line-height:32px;padding:0;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:.85rem}
+.msel{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.msel button{flex:none;height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);font-size:.8rem}
+.msel button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chk{width:22px;height:22px;border-radius:5px;border:1.5px solid var(--soft);flex:none;display:grid;place-items:center}
+.chk.on{background:var(--rose);border-color:var(--ink)}
+.chk.on:after{content:"✓";font-family:"Caveat",cursive;font-size:1.3rem;line-height:1;color:var(--ink)}
+.note{font-size:.78rem;color:var(--soft);font-style:italic;margin-top:10px}
+.post{position:relative;background:#fbefb6;padding:22px 16px 8px;margin:18px 4px 6px;box-shadow:0 10px 16px -12px rgba(80,60,20,.45);transform:rotate(var(--r));border-radius:2px 2px 14px 2px}
+.post .pin{position:absolute;top:-9px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(241,220,220,.85);transform:rotate(-3deg)}
+.post .pt{margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;font-weight:600}
+.post .pd{margin:2px 0 6px;font-size:.88rem;line-height:1.45}
+.afirm{margin:16px 0 4px;text-align:center;font-family:"Mrs Saint Delafield",cursive;font-size:2rem;line-height:1.1;color:var(--ink);padding:10px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.afirm span{display:block;font-family:"Jost",sans-serif;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.swipe{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:.8rem;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.swipe.on{opacity:.9}
+.page{transition:transform .25s ease,opacity .25s ease}
+.page.out-l{transform:translateX(-30px);opacity:0}.page.out-r{transform:translateX(30px);opacity:0}
+
+</style>
+<main id="app"></main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(60,40,35,.3);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:680px;border-radius:22px 22px 0 0;padding:16px 16px 26px;max-height:86vh;overflow:auto}
+.sheet h2{font-family:"Mrs Saint Delafield",cursive;font-size:2.6rem;line-height:1;margin-bottom:6px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mgrid a{display:block;padding:16px 14px;border-radius:14px;text-decoration:none;color:var(--ink);min-height:74px}
+.mgrid a b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:500}
+.mgrid a span{font-size:.75rem;color:var(--soft)}
+</style>
+<div class="ov" id="ov" role="dialog" aria-label="Menu"><div class="sheet"><h2>Menu</h2><div class="mgrid" id="mgrid"></div></div></div>
+<input type="file" id="file" accept="image/*" hidden><input type="file" id="rsf" accept="application/json,.json" hidden>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIA=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const C={rose:'var(--rose)',nude:'var(--nude)',sage:'var(--sage)',blue:'var(--blue)',lil:'var(--lil)',butter:'var(--butter)'};
+const SEC=[
+['capa','capa','o começo','nude'],['dias','dias','um dia por página','rose'],['ano','ano','planejamento anual','sage'],['metas','metas','metas anuais','butter'],
+['habitos','hábitos','rastreador do mês','blue'],['financas','finanças','resumo financeiro','nude'],['gratidao','gratidão','o pote do ano','rose'],['rituais','rituais','exercícios da lei da atração','butter'],
+['universo','universo','manifestação e sonhos','lil'],['mes','mês','análise do mês','sage'],['roda','roda','roda da vida','butter'],
+['viagens','viagens','destinos e memórias','blue'],['playlist','playlist','músicas do ano','lil'],['dados','dados','meus dados','nude']];
+/* ===== armazenamento no próprio aparelho (IndexedDB) ===== */
+const IDB=new Promise((ok,no)=>{const r=indexedDB.open('planner-2027',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('fotos')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idbtx=async(st,mode,fn)=>{const d=await IDB;return new Promise((ok,no)=>{const t=d.transaction(st,mode),o=t.objectStore(st);const q=fn(o);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
+const URLS={};const PU=id=>URLS[id]||'';
+const LOCAL={
+ db:{doc:p=>({get:async()=>{const v=await idbtx('kv','readonly',o=>o.get(p));return{exists:v!==undefined,data:()=>v}},set:v=>idbtx('kv','readwrite',o=>o.put(v,p))}),
+  collection:c=>({get:async()=>{const keys=await idbtx('kv','readonly',o=>o.getAllKeys());const docs=[];for(const k of keys){if(String(k).startsWith(c+'/')){const v=await idbtx('kv','readonly',o=>o.get(k));docs.push({id:k.slice(c.length+1),data:()=>v})}}return{docs}}})},
+ assets:{upload:async b=>{const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await idbtx('fotos','readwrite',o=>o.put(b,id));URLS[id]=URL.createObjectURL(b);return{id}}},
+ dl:{save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}};
+async function loadFotos(){const keys=await idbtx('fotos','readonly',o=>o.getAllKeys());for(const k of keys){if(URLS[k])continue;const b=await idbtx('fotos','readonly',o=>o.get(k));if(b)URLS[k]=URL.createObjectURL(b)}}
+let db=null,assets=null,mcp=null,D={},dirty={},tm={},route='capa',cur=null,mSel=new Date().getFullYear()===2027?new Date().getMonth():0;
+const now=new Date();cur=now.getFullYear()===2027?new Date(2027,now.getMonth(),now.getDate()):new Date(2027,0,1);
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function st(t){$('sv').textContent=t}
+/* ---------- data ---------- */
+async function need(paths){if(!db)return;const miss=paths.filter(p=>!(p in D));if(!miss.length)return;st('abrindo…');
+ const to=setTimeout(()=>st('sem conexão'),10000);
+ try{const snaps=await Promise.all(miss.map(p=>db.doc(p).get()));snaps.forEach((s,i)=>{D[miss[i]]=s.exists?JSON.parse(JSON.stringify(s.data())):{}});clearTimeout(to);st('')}catch(e){clearTimeout(to);st('erro ao abrir');miss.forEach(p=>{if(!(p in D))D[p]={}})}}
+const g=(p,k)=>(D[p]||{})[k]??'';
+function put(p,k,v){(D[p]=D[p]||{})[k]=v;dirty[p]=1;st('…');clearTimeout(tm[p]);tm[p]=setTimeout(()=>save(p),700)}
+async function save(p){if(!dirty[p])return;delete dirty[p];if(!db){st('só neste aparelho');return}
+ try{await db.doc(p).set(JSON.parse(JSON.stringify(D[p])));st('salvo')}catch(e){dirty[p]=1;st('não salvou')}}
+addEventListener('pagehide',()=>Object.keys(dirty).forEach(save));
+/* ---------- helpers ---------- */
+const I=(p,k,ph='',lab='')=>`<input data-p="${p}" data-k="${k}" value="${esc(g(p,k))}" placeholder="${esc(ph)}" aria-label="${esc(lab||ph||k)}">`;
+const T=(p,k,lab,h=130)=>`<textarea data-p="${p}" data-k="${k}" aria-label="${esc(lab)}" style="min-height:${h}px">${esc(g(p,k))}</textarea>`;
+const LN=(p,k,lab,cls='')=>`<div class="ln ${cls}"><span class="k">${esc(lab)}</span>${I(p,k,'',lab)}</div>`;
+const DL=(p,k,lab)=>`<div class="ln dot">${I(p,k,'',lab)}</div>`;
+const RINGS='<div class="rings" aria-hidden="true">'+'<i></i>'.repeat(16)+'</div>';
+const HD=(sc,p,col)=>`<div class="hd"><span class="sc">${sc}</span>${p?`<p>${p}</p>`:''}<div class="bar2" style="background:${C[col]}"></div></div>`;
+const MSEL=()=>`<div class="msel">${MES.map((m,i)=>`<button data-ms="${i}" class="${i===mSel?'on':''}">${m.slice(0,3)}</button>`).join('')}</div>`;
+const EXM=[
+['Técnica 33×3','Escolha um desejo e escreva-o 33 vezes, no presente, como se já fosse real, por 3 dias seguidos.',3],
+['Carta do futuro','Escreva uma carta da sua versão de daqui a um ano, contando tudo o que ela conquistou e como se sente.',1],
+['Método 3-6-9','Escolha uma afirmação e escreva 3 vezes de manhã, 6 à tarde e 9 à noite, por 3 dias.',3],
+['Cheque do universo','Preencha um cheque para você com o valor que deseja receber, coloque a data e guarde num lugar especial.',1],
+['Técnica 55×5','Escreva a mesma afirmação 55 vezes, por 5 dias seguidos, sentindo cada palavra.',5],
+['Lista dos 100 desejos','Escreva tudo o que você deseja, do pequeno ao gigante, até chegar a 100 itens.',1],
+['Quadro dos sonhos','Monte um quadro com imagens e frases do que você quer viver e coloque onde você veja todo dia.',1],
+['Script do dia ideal','Escreva o seu dia perfeito no passado, como se ele já tivesse acontecido, com todos os detalhes.',1],
+['Copo d\'água','Escreva a sua intenção num papel, coloque sob um copo d\'água por alguns minutos e beba sentindo-a realizada.',1],
+['Desapego','Escreva tudo o que você quer soltar. Depois, rasgue ou queime o papel com segurança e agradeça pelo aprendizado.',1],
+['Caixa dos desejos realizados','Releia suas metas e anote tudo o que já se realizou este ano. Agradeça por cada uma.',1],
+['Carta de gratidão ao ano','Escreva uma carta agradecendo ao ano de 2027 por tudo o que ele trouxe, e o que você quer levar para 2028.',1]];
+const PRAT=[
+['Meditação de 10 minutos','Sente-se confortável, feche os olhos e apenas observe a respiração por 10 minutos. Quando a mente fugir, volte com carinho.'],
+['Respiração 4-7-8','Inspire em 4 tempos, segure em 7 e solte em 8. Repita 4 vezes, de manhã e antes de dormir.'],
+['Olhos fechados: visualize sua meta','Feche os olhos por 5 minutos e viva a sua meta já realizada: onde você está, com quem, o que sente.'],
+['Visualização do objetivo','Escolha um objetivo do ano e imagine o momento exato em que ele acontece. Sinta a emoção no corpo.'],
+['Respiração do sim','Faça 7 respirações profundas dizendo "sim" para a vida a cada uma.'],
+['Meditação de Ho\'oponopono','Pense numa situação e repita por alguns minutos: sinto muito, me perdoe, eu te amo, sou grata.'],
+['Escaneamento do corpo','Deitada, de olhos fechados, leve a atenção dos pés à cabeça, relaxando cada parte e agradecendo a ela.'],
+['Espelho','Olhe nos seus olhos e diga 3 afirmações em voz alta, com carinho, por 3 minutos.']];
+const AFS=['Eu sou um ímã para a abundância.','Tudo o que eu desejo já está a caminho.','O universo conspira a meu favor.','Eu mereço receber o melhor da vida.','O dinheiro flui para mim com facilidade.','Eu sou grata por tudo o que já tenho e pelo que está chegando.','Meu trabalho é próspero e cheio de clientes felizes.','Eu confio no tempo divino.','Cada dia eu me torno a minha melhor versão.','Eu atraio pessoas e oportunidades incríveis.','Eu vibro amor, saúde e prosperidade.','Minha família é saudável, feliz e protegida.','Eu sou capaz de realizar tudo o que sonho.','Portas se abrem para mim todos os dias.','Eu sou luz e espalho luz.','A minha vida é leve e cheia de bênçãos.','Eu recebo com gratidão tudo de bom que o universo me envia.','Eu sou saudável, linda e abençoada.','O sucesso é natural para mim.','Eu estou em paz com o meu passado e animada com o meu futuro.','Tudo se resolve a meu favor.','Eu escolho a alegria hoje.','A abundância é o meu estado natural.','Eu sou merecedora de amor e de prosperidade.','Meus sonhos se realizam no tempo certo.','Eu agradeço, eu recebo, eu sou.','Hoje é um dia de milagres.','Eu honro a minha história e crio o meu futuro.','Minha energia atrai o que é meu.','Eu sou grata, eu sou grata, eu sou grata.','O melhor ainda está por vir.'];
+/* ---------- views ---------- */
+const V={};
+V.capa={docs:()=>['pl/capa'],html:()=>`<div style="text-align:center;padding:30px 0 10px">
+ <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--soft);font-size:1.2rem;margin:0">aqui começa um ano</p>
+ <h1 style="font-size:clamp(4.5rem,22vw,7rem);letter-spacing:.02em">2027</h1>
+ <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--soft);font-size:1.2rem;margin:0 0 26px">${tema()==="loa"?"abundante · o universo conspira a meu favor":"cheio de realizações"}</p>
+ <div style="max-width:300px;margin:auto"><div class="ln"><span class="k">pertence a</span>${I('pl/capa','nome','','Pertence a')}</div>
+ <div class="ln"><span class="k">palavra do ano</span>${I('pl/capa','palavra','','Palavra do ano')}</div></div>
+ ${first()?`<div id="hi" style="margin:22px auto 0;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;font-size:.92rem;line-height:1.5;position:relative"><b style="font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:2rem">Bem-vinda ao seu planner!</b><br>Escreva o seu nome, escolha as frases que vão acompanhar o seu ano e depois toque em <b>hoje</b>. Tudo fica salvo sozinho neste aparelho.<br><span style="color:var(--soft)">Dica: no navegador, toque em compartilhar e em "Adicionar à Tela de Início" para abrir como um app.</span><button id="hix" style="position:absolute;top:6px;right:6px;width:40px;height:40px" aria-label="Fechar">✕</button></div>`:''}
+ <div style="margin:22px auto 0;max-width:420px"><p class="k" style="margin:0 0 8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)">frases do planner</p><p style="margin:-4px 0 10px;font-size:.8rem;color:var(--soft)">Umbanda, Povo cigano, Quimbanda e Orixás podem ser combinados: toque em mais de um.</p><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${TEMAS.map(([k,l])=>`<button class="pill" data-tema="${k}" aria-pressed="${tema().split('+').includes(k)}" style="${tema().split('+').includes(k)?'background:var(--ink);color:var(--paper);border-color:var(--ink)':''}">${l}</button>`).join('')}</div></div>
+ <div style="margin:22px auto 0;max-width:420px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="pill" id="bk">Salvar cópia de segurança</button><button class="pill" id="rs">Restaurar cópia</button></div>
+ <p class="note" id="bkm" style="text-align:center;max-width:420px;margin:8px auto 0">Seu planner fica salvo neste aparelho. Faça uma cópia de vez em quando e, se trocar de celular, é só restaurar.</p>
+ <div style="margin:26px auto 0;max-width:340px;padding:16px;border-radius:12px;background:radial-gradient(#fff 7px,transparent 7.5px) 0 0/30px 30px,var(--rose)"><p style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem">guarde aqui suas coisinhas importantes</p></div>
+ <div class="mgrid" style="margin-top:24px;text-align:left">${SECS().slice(1).map(s=>`<a href="#${s[0]}" style="background:${C[s[3]]}"><b>${s[1]}</b><span>${s[2]}</span></a>`).join('')}</div></div>`};
+const FR={
+crista:['O Senhor é o meu pastor; nada me faltará. (Salmos 23:1)','Tudo posso naquele que me fortalece. (Filipenses 4:13)','Entrega o teu caminho ao Senhor, confia nele, e ele tudo fará. (Salmos 37:5)','Este é o dia que o Senhor fez; alegremo-nos nele. (Salmos 118:24)','Em tudo dai graças. (1 Tessalonicenses 5:18)','Sê forte e corajosa; o Senhor teu Deus está contigo por onde quer que andares. (Josué 1:9)','O amor é paciente, o amor é bondoso. (1 Coríntios 13:4)','Lança sobre o Senhor o teu cuidado, e ele te susterá. (Salmos 55:22)','Deleita-te no Senhor, e ele atenderá aos desejos do teu coração. (Salmos 37:4)','Eu sei os planos que tenho para vocês: planos de paz, para dar-lhes um futuro e uma esperança. (Jeremias 29:11)','Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos. (Provérbios 16:3)','Alegrai-vos na esperança, sede pacientes na tribulação, perseverai na oração. (Romanos 12:12)','A alegria do Senhor é a vossa força. (Neemias 8:10)','Pedi, e dar-se-vos-á; buscai, e encontrareis; batei, e abrir-se-vos-á. (Mateus 7:7)','Aquietai-vos e sabei que eu sou Deus. (Salmos 46:10)','Não andeis ansiosos por coisa alguma. (Filipenses 4:6)','Tudo tem o seu tempo determinado. (Eclesiastes 3:1)','O Senhor te abençoe e te guarde. (Números 6:24)','Vinde a mim, todos os que estais cansados, e eu vos aliviarei. (Mateus 11:28)','Confia no Senhor de todo o teu coração. (Provérbios 3:5)','As misericórdias do Senhor se renovam a cada manhã. (Lamentações 3:22-23)','Os que esperam no Senhor renovam as suas forças. (Isaías 40:31)','Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho. (Salmos 119:105)','Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia. (Salmos 46:1)','Todas as coisas cooperam para o bem daqueles que amam a Deus. (Romanos 8:28)','Rendei graças ao Senhor, porque ele é bom; o seu amor dura para sempre. (Salmos 136:1)','Quem semeia com fartura, com fartura também colherá. (2 Coríntios 9:6)','Não temas, porque eu sou contigo. (Isaías 41:10)','Bem-aventurados os pacificadores. (Mateus 5:9)','Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum. (Salmos 23:4)','Permanecem a fé, a esperança e o amor; o maior deles é o amor. (1 Coríntios 13:13)'],
+umbanda:['A Umbanda é a manifestação do espírito para a caridade.','Com os mais evoluídos aprenderemos, aos menos evoluídos ensinaremos, e a nenhum renegaremos.','Fé, caridade e amor: os três pilares do meu dia.','Que Oxalá cubra o meu dia com o seu manto de paz.','Saravá! Que a luz dos guias ilumine os meus caminhos.','Ogum, abre os meus caminhos e me dá coragem. Ogunhê!','Que os Pretos Velhos me ensinem a paciência e a humildade. Adorei as almas!','Os Caboclos me dão a força e a firmeza da mata. Okê Caboclo!','Que os Erês tragam alegria e pureza ao meu dia.','Mamãe Oxum, derrama doçura e prosperidade sobre a minha vida.','Iemanjá, mãe das águas, leva para o mar o que não me serve. Odoyá!','Xangô, que a justiça e o equilíbrio estejam ao meu lado. Kaô!','Iansã, sopra os ventos da mudança a meu favor. Eparrey!','Firmeza na fé, firmeza no ponto, firmeza na vida.','Quem tem fé não caminha sozinho.','O terreiro é escola: todo dia eu aprendo.','Caridade é fazer o bem sem esperar nada em troca.','Eu me firmo na luz e na humildade.','Que a defumação do dia limpe tudo o que não é meu.','Agradeço aos meus guias e protetores por mais um dia.','Oxóssi, que nunca falte fartura na minha mesa. Okê Arô!','Omolu, cuida da minha saúde e da saúde de quem eu amo. Atotô!','Nanã, me dá a sabedoria de respeitar o tempo das coisas.','Os Boiadeiros me ensinam a conduzir a minha vida com firmeza.','Os Marinheiros me lembram que a vida tem marés: eu sigo firme.','Os Baianos me trazem alegria e determinação.','Os Exus guardam os meus caminhos. Laroyê!','A gira da vida sempre gira a favor de quem pratica o bem.','Cabeça erguida, coração tranquilo, fé no peito.','Que a minha casa seja de paz, como um bom terreiro.','Saravá a todos os que trabalham na luz!'],
+cigana:['Optchá! Que a alegria cigana dance no meu dia.','A estrada ensina mais do que mil livros.','Sob a luz da lua, eu renovo os meus pedidos.','Que as moedas douradas tragam fartura à minha casa.','A liberdade é o meu caminho.','A roda da vida gira: hoje eu escolho girar com alegria.','Onde há música, há alegria; onde há alegria, há prosperidade.','Que o fogo da fogueira queime as tristezas e acenda a esperança.','Cada caminho tem a sua sorte: hoje eu sigo a minha.','Eu carrego a minha casa no coração.','Que os ventos da sorte soprem a meu favor.','Quem dança com a vida não tem medo do amanhã.','O ouro mais valioso é a família reunida.','Que as cartas do destino me mostrem bons caminhos.','A lua cheia traz abundância; a lua nova traz recomeços.','Eu honro a sabedoria de quem veio antes de mim.','Que o meu lenço colorido espante a tristeza.','Fartura na mesa, alegria no coração, liberdade nos pés.','O povo cigano me ensina a viver o hoje.','As rosas que ofereço voltam em forma de bênçãos.','Que a minha palavra seja firme como o juramento cigano.','Sigo a estrada com coragem e o coração aberto.','Que a sorte me encontre trabalhando.','A beleza da vida está no movimento.','Eu acendo uma vela pela minha prosperidade e pela de quem eu amo.','O pandeiro toca: é dia de celebrar a vida.','Quem tem fé na estrada nunca se perde.','Que o perfume das flores abra os meus caminhos.','O amor é a maior riqueza de uma caravana.','Hoje eu agradeço pelo pão, pelo vinho e pela estrada.','Optchá! A vida é uma festa para quem sabe agradecer.'],
+quimbanda:['Laroyê, Exu! Exu é mojubá.','Exu é o guardião dos caminhos: que os meus estejam abertos.','Quem anda com Exu não anda sozinho.','Pombagira, me dá força, amor-próprio e coragem.','Firmeza no ponto, segurança no caminho.','Que a encruzilhada me mostre a melhor direção.','O que é meu, ninguém tira.','Respeito ao chão que piso e às forças que me guardam.','Exu é movimento: hoje eu saio do lugar.','Que a minha palavra tenha força e verdade.','Pombagira me ensina a ser dona da minha própria vida.','Proteção na entrada, proteção na saída.','Eu honro quem me guarda dia e noite.','Os caminhos se abrem para quem tem fé e trabalha.','Agradeço a proteção que eu nem vejo.','Que nenhum mal atravesse a minha porta.','A força da rua me ensina a ser esperta e firme.','Cada passo meu é guardado.','Que a minha casa seja firme como uma tronqueira.','Respeito, firmeza e gratidão aos meus guardiões.','Exu leva o recado: que os meus pedidos cheguem onde devem chegar.','Pombagira Rainha, me dá elegância e poder pessoal.','Eu não temo a noite: eu sou protegida.','Quem tem guardião não teme demanda.','A gratidão também é oferenda.','Sigo com coragem, porque sei quem caminha comigo.','Toda encruzilhada é uma escolha: hoje eu escolho a mim.','Que a minha energia volte sempre fortalecida.','Firmeza no corpo, na mente e no espírito.','Salve a força que me sustenta!','Laroyê! Que o dia de hoje seja de vitória.'],
+orixas:['Ogum: o orixá dos caminhos, do trabalho e da coragem. Ogunhê!','Oxum: águas doces, amor, beleza e prosperidade. Ora yê yê ô!','Iemanjá: rainha do mar, mãe de todas as cabeças. Odoyá!','Xangô: justiça, sabedoria e equilíbrio. Kaô Kabecilê!','Iansã (Oyá): ventos, raios e transformação. Eparrey Oyá!','Oxóssi: o caçador, senhor da fartura e do conhecimento. Okê Arô!','Oxalá: paz, criação e fé. Epa Babá!','Obaluaiê / Omolu: cura e transformação. Atotô!','Nanã: a sabedoria ancestral e o tempo. Saluba Nanã!','Oxumarê: os ciclos, a renovação e a continuidade. Arroboboi!','Ossain: as folhas, a natureza e a cura. Ewé ó!','Logun Edé: o equilíbrio entre dois mundos. Logun ô akofá!','Ewá: beleza, mistério e visão. Riró Ewá!','Obá: força, lealdade e determinação. Obá xirê!','Exu: comunicação, movimento e caminhos. Laroyê!','Ibeji: a alegria, a infância e a dualidade.','Ubuntu: eu sou porque nós somos. (filosofia africana)','Sankofa: nunca é tarde para voltar e buscar o que ficou para trás. (símbolo adinkra)','Se quer ir rápido, vá sozinho; se quer ir longe, vá acompanhado. (provérbio africano)','É preciso uma aldeia inteira para educar uma criança. (provérbio africano)','Exu matou um pássaro ontem com a pedra que só atirou hoje. (provérbio iorubá)','Uma árvore sozinha não faz uma floresta. (provérbio africano)','A chuva não cai num só telhado. (provérbio africano)','O rio que esquece a sua nascente seca. (provérbio africano)','Quem pergunta não se perde no caminho. (provérbio africano)','Quando não há inimigo dentro, o inimigo de fora não pode ferir. (provérbio africano)','Os ancestrais caminham comigo.','A natureza é sagrada: água, mata, vento, pedra e fogo.','Cada pessoa tem o seu orí, a sua cabeça e o seu destino. Cuide dele.','O respeito aos mais velhos é sabedoria.','Axé: a força que movimenta a vida.']};
+const TEMAS=[['loa','Lei da atração'],['comercial','Sem frases'],['crista','Cristão (Bíblia)'],['umbanda','Umbanda'],['cigana','Povo cigano'],['quimbanda','Quimbanda'],['orixas','Orixás e provérbios africanos']];
+const tema=()=>(D['pl/capa']||{}).tema||'loa';
+const MIX=['umbanda','cigana','quimbanda','orixas'];
+function frases(t){const ks=t.split('+').filter(k=>FR[k]);if(ks.length<2)return FR[ks[0]]||AFS;const o=[],n=Math.max(...ks.map(k=>FR[k].length));for(let i=0;i<n;i++)ks.forEach(k=>{if(FR[k][i])o.push(FR[k][i])});return o}
+const SECS=()=>SEC.filter(s=>!(s[0]==='rituais'&&tema()!=='loa')&&!(tema()==='comercial'&&['gratidao','universo'].includes(s[0])));
+/* dias */
+function POSTS(p,d){const m=cur.getMonth(),dm=cur.getDate(),wd=cur.getDay(),e=EXM[m],out=[],t=tema();if(t==='comercial')return '';
+ const box=(r,tt,dd,k,ph,ok,okl,h)=>`<div class="post" style="--r:${r}"><span class="pin" aria-hidden="true"></span><p class="pt">${tt}</p><p class="pd">${esc(dd)}</p><textarea data-p="${p}" data-k="${k}" aria-label="${esc(tt)}" placeholder="${esc(ph)}" style="min-height:${h}px;background:repeating-linear-gradient(transparent 0 31px,rgba(107,80,72,.14) 31px 32px)">${esc(g(p,k))}</textarea><div class="ln" style="border:0;min-height:36px"><button class="chk ${d[ok]?'on':''}" data-tg="${p}|${ok}" aria-label="${okl}"></button><span style="font-size:.85rem">${okl}</span></div></div>`;
+ if(t==='loa'&&dm<=e[2])out.push(box('-1.4deg','exercício de atração do mês · '+esc(e[0])+(e[2]>1?' · dia '+dm+' de '+e[2]:''),dm===1?e[1]:'Continue: hoje é o dia '+dm+' de '+e[2]+'. Use o mesmo desejo dos dias anteriores. '+e[1],'ex','escreva aqui…','exok','fiz o exercício',96));
+ const wk=Math.floor((Math.round((cur-new Date(2027,0,4))/864e5))/7);
+ if(t==='loa'&&wd===1)out.push(`<div style="--y:#dfe9f4">`+box('1.2deg','prática da semana · '+esc(PRAT[((wk%PRAT.length)+PRAT.length)%PRAT.length][0]),PRAT[((wk%PRAT.length)+PRAT.length)%PRAT.length][1],'pr','como me senti…','prok','fiz a prática',64).replace('class="post"','class="post" style="background:#dfe9f4"').replace('style="background:#dfe9f4" style="','style="background:#dfe9f4;')+`</div>`);
+ if(wd===0)out.push(box('-1deg','gratidão da semana','Releia a sua semana e escreva 10 coisas pelas quais você é grata. Sinta cada uma por alguns segundos.','gsem','1. sou grata por…','gok','agradeci pela semana',200).replace('class="post"','class="post" style="background:#f6dde2"').replace('style="background:#f6dde2" style="','style="background:#f6dde2;'));
+ return out.join('')}
+const HRS=[];for(let h=7;h<=21;h++)HRS.push(pad(h)+':00');
+V.dias={docs:()=>['dias/'+key(cur)],html:()=>{const p='dias/'+key(cur),d=D[p]||{};const doy=Math.round((cur-new Date(2027,0,1))/864e5)+1;
+ const prio=[0,1,2].map(i=>`<div class="ln"><button class="chk ${d['pd'+i]?'on':''}" data-tg="${p}|pd${i}" aria-label="Concluir prioridade ${i+1}"></button>${I(p,'p'+i,'','Prioridade '+(i+1))}</div>`).join('');
+ const slots=HRS.map(h=>`<div class="ln"><span class="k" style="min-width:44px">${h}</span>${I(p,'h'+h.slice(0,2),'','Compromisso às '+h)}</div>`).join('');
+ const tasks=(d.tasks||[]).map((t,i)=>`<div class="ln"><button class="chk ${t.d?'on':''}" data-tt="${i}" aria-label="Concluir tarefa"></button><input data-tk="${i}" value="${esc(t.t)}" aria-label="Tarefa" ${t.d?'style="text-decoration:line-through;color:var(--soft)"':''}><button data-tx="${i}" aria-label="Apagar" style="width:40px;height:40px;color:var(--soft)">×</button></div>`).join('');
+ return `${HD(DIA[cur.getDay()],'',`rose`)}
+ <div style="display:flex;align-items:flex-end;gap:14px;margin-top:-6px"><h1 style="font-size:clamp(4.4rem,20vw,5.6rem);line-height:.85">${cur.getDate()}</h1><div style="padding-bottom:8px"><div style="font-family:'Mrs Saint Delafield',cursive;font-size:2.2rem;line-height:.8">${MES[cur.getMonth()]}</div><div class="note" style="margin:0">dia ${doy} de 365</div></div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px"><button class="pill" data-dd="-1">← anterior</button><button class="pill" data-dd="0">hoje</button><button class="pill" data-dd="1">próximo →</button><input type="date" id="pick" value="${key(cur)}" min="2027-01-01" max="2027-12-31" aria-label="Escolher dia" style="width:auto;font-family:Jost,sans-serif;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 12px;height:40px"></div>
+ ${POSTS(p,d)}
+ ${(()=>{const t=tema();if(t==='comercial')return '';const L=t==='loa'?AFS:frases(t);return `<div class="afirm"><span>${t==='loa'?'afirmação do dia':t==='crista'?'palavra do dia':'frase do dia'}</span>${esc(L[(doy-1)%L.length])}</div>`})()}
+ <div class="sub">prioridades</div>${prio}
+ <div class="sub">horários</div>${slots}
+ <div class="sub">tarefas</div>${tasks}<div class="ln"><span class="chk"></span><input id="newtask" placeholder="nova tarefa" aria-label="Nova tarefa" enterkeyhint="done"></div>
+ <div class="sub">notas</div>${T(p,'notas','Notas do dia',160)}
+ ${tema()==='comercial'?'':`<div class="sub">hoje eu agradeço</div><div class="box" style="background:var(--rose)">${I(p,'grat','sou grata por…','Gratidão de hoje')}</div>`}
+ <div class="grid2" style="margin-top:6px"><div><div class="sub">água</div><div style="display:flex;gap:6px;flex-wrap:wrap">${[0,1,2,3,4,5,6,7].map(i=>`<button class="chk ${(+d.agua||0)>i?'on':''}" data-ag="${i}" aria-label="Copo ${i+1}" style="border-radius:50%;width:28px;height:28px"></button>`).join('')}</div></div>
+ <div><div class="sub">humor</div><div style="display:flex;gap:6px">${['☁︎','☂︎','☀︎','✿','♡'].map((e,i)=>`<button data-hm="${i}" aria-label="Humor ${i+1}" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:1.1rem;${d.humor===i?'background:var(--rose);border-color:var(--ink)':''}">${e}</button>`).join('')}</div></div></div>`}};
+/* ano */
+V.ano={docs:()=>['pl/ano'],html:()=>`${HD('Planejamento anual','organize as datas mais importantes do ano','sage')}<div class="grid2">${MES.map((m,i)=>`<div><div class="sub">${m}</div>${T('pl/ano','m'+i,'Planos de '+m,130)}</div>`).join('')}</div>
+ <div class="sub">ins and outs</div><div class="grid2"><div><p class="note">manter este ano</p>${T('pl/ano','ins','Manter este ano',160)}</div><div><p class="note">deixar para trás</p>${T('pl/ano','outs','Deixar para trás',160)}</div></div>`};
+V.metas={docs:()=>['pl/metas'],html:()=>`${HD('Metas anuais','passos para alcançar e recompensas','butter')}${[0,1,2,3].map(n=>`<div class="box" style="background:var(--nude);margin-top:14px"><div class="ln" style="border-color:rgba(107,80,72,.15)"><span class="k">meta</span>${I('pl/metas','m'+n,'','Meta '+(n+1))}</div></div>
+ <p class="note">passos para alcançar</p>${[0,1,2,3].map(i=>`<div class="ln"><span class="k" style="min-width:18px">${i+1}.</span>${I('pl/metas',`m${n}p${i}`,'','Passo '+(i+1))}</div>`).join('')}
+ <p class="note">benefícios e recompensas</p>${T('pl/metas','m'+n+'r','Recompensas',64)}`).join('')}`};
+/* hábitos */
+V.habitos={docs:()=>['pl/hab'+mSel],html:()=>{const p='pl/hab'+mSel,n=new Date(2027,mSel+1,0).getDate();const cols=['rose','sage','blue','butter','lil','nude'];
+ return `${HD('Rastreador de hábitos','marque cada dia em que você cumpriu','blue')}${MSEL()}
+ ${[0,1,2,3,4,5].map(h=>{let c=0;for(let d=1;d<=n;d++)if(g(p,`h${h}d${d}`))c++;return `<div class="box" style="background:${C[cols[h]]};margin-top:12px"><div style="display:flex;align-items:center;gap:8px">${I(p,'h'+h,'hábito '+(h+1),'Hábito '+(h+1))}<span class="note" style="margin:0;white-space:nowrap">${c}/${n}</span></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:4px;padding:6px 0 8px">${Array.from({length:n},(_,i)=>`<button data-tg="${p}|h${h}d${i+1}" aria-label="Dia ${i+1}" style="height:30px;border-radius:6px;font-size:.7rem;background:${g(p,`h${h}d${i+1}`)?'var(--ink)':'rgba(255,255,255,.75)'};color:${g(p,`h${h}d${i+1}`)?'var(--paper)':'var(--soft)'}">${i+1}</button>`).join('')}</div></div>`}).join('')}`}};
+/* finanças */
+const num=v=>{const x=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isNaN(x)?0:x};
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+V.financas={docs:()=>['pl/fin'],html:()=>{const p='pl/fin';let te=0,ts=0,tp=0;
+ const rows=MES.map((m,i)=>{const e=num(g(p,'e'+i)),s=num(g(p,'s'+i));te+=e;ts+=s;tp+=num(g(p,'c'+i));return `<tr><th>${m.slice(0,3)}</th><td style="background:var(--rose)">${I(p,'e'+i,'','Entradas '+m)}</td><td style="background:#eee9e6">${I(p,'s'+i,'','Saídas '+m)}</td><td class="sd" data-sd="${i}">${e||s?brl(e-s):''}</td><td style="background:var(--sage)">${I(p,'c'+i,'','Consegui poupar '+m)}</td></tr>`}).join('');
+ return `${HD('Resumo financeiro','controle mensal e 12 meses para poupar','nude')}
+ <style>.ft{width:100%;border-collapse:separate;border-spacing:3px;font-size:.8rem}.ft th{font-weight:400;color:var(--soft);text-align:left}.ft td{border-radius:4px;padding:0 6px}.ft td input{font-size:1.1rem;padding:4px 0}.ft thead th{font-size:.7rem;text-transform:lowercase}.sd{font-family:Caveat,cursive;font-size:1.05rem;color:var(--pen);white-space:nowrap}</style>
+ <div class="scroll" style="overflow-x:auto"><table class="ft"><thead><tr><th></th><th>entradas</th><th>saídas</th><th>saldo</th><th>poupei</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <div class="sub">balanço do ano</div><div class="grid2"><div class="ln"><span class="k">entradas</span><span id="te" style="font-family:Caveat,cursive;font-size:1.3rem">${brl(te)}</span></div><div class="ln"><span class="k">saídas</span><span id="ts" style="font-family:Caveat,cursive;font-size:1.3rem">${brl(ts)}</span></div><div class="ln"><span class="k">saldo</span><span id="tt" style="font-family:Caveat,cursive;font-size:1.3rem">${brl(te-ts)}</span></div><div class="ln"><span class="k">poupei</span><span id="tp" style="font-family:Caveat,cursive;font-size:1.3rem">${brl(tp)}</span></div></div>
+ <div class="ln" style="margin-top:8px"><span class="k">meta do ano</span>${I(p,'meta','','Meta de poupança do ano')}</div>
+ <div class="sub">análise geral</div>${T(p,'analise','Análise geral',130)}<p class="note">Digite os valores só com números, por exemplo 2500 ou 2500,50.</p>`}};
+/* gratidão */
+V.gratidao={docs:()=>['pl/grat'],html:()=>`${HD('Gratidão','tudo de bom que aconteceu em 2027','rose')}
+ <div class="box" style="background:var(--rose)"><p class="note" style="margin:4px 0">sou grata por…</p>${T('pl/grat','lista','Sou grata por',220)}</div>
+ <div class="sub">o pote do ano</div><p class="note">As gratidões que você escreve em cada dia aparecem aqui.</p><div id="pote"></div>`};
+V.rituais={docs:()=>['pl/rit'],html:()=>{const p='pl/rit';return `${HD('Rituais de atração','um exercício por mês, uma prática por semana e gratidão aos domingos','butter')}
+ <div class="sub">exercício de atração do mês</div>
+ ${EXM.map((e,i)=>`<div class="post" style="--r:${i%2?'-1deg':'1deg'};margin-top:22px"><span class="pin" aria-hidden="true"></span><div style="display:flex;gap:10px;align-items:flex-start"><button class="chk ${g(p,'m'+i)?'on':''}" data-tg="${p}|m${i}" aria-label="Fiz o exercício de ${MES[i]}" style="margin-top:4px"></button><div><p class="pt">${MES[i]} · ${esc(e[0])}</p><p class="pd">${esc(e[1])}</p></div></div>${I(p,'mr'+i,'o que aconteceu depois…','Resultado de '+MES[i])}</div>`).join('')}
+ <div class="sub" style="margin-top:28px">práticas da semana · toda segunda</div>
+ ${PRAT.map((e,i)=>`<div class="post" style="--r:${i%2?'1deg':'-1deg'};margin-top:22px;background:#dfe9f4"><span class="pin" aria-hidden="true"></span><p class="pt">${esc(e[0])}</p><p class="pd">${esc(e[1])}</p></div>`).join('')}
+ <div class="sub" style="margin-top:28px">gratidão da semana · todo domingo</div>
+ <div class="post" style="--r:1deg;margin-top:22px;background:#f6dde2"><span class="pin" aria-hidden="true"></span><p class="pt">10 gratidões</p><p class="pd">Todo domingo o planner traz um espaço para você escrever 10 coisas pelas quais foi grata na semana. Elas vão também para o pote do ano.</p></div>`}};
+/* universo */
+V.universo={docs:()=>['pl/uni'],html:()=>{const p='pl/uni',fotos=(g(p,'fotos')||[]);
+ return `${HD('Universo','manifestação, afirmações e sonhos','lil')}
+ <div class="sub">carta ao universo</div><div class="box" style="background:var(--lil)">${T(p,'carta','Carta ao universo',220)}</div>
+ <div class="grid2"><div><div class="sub">eu sou</div>${[0,1,2,3].map(i=>DL(p,'sou'+i,'Eu sou')).join('')}</div><div><div class="sub">eu tenho</div>${[0,1,2,3].map(i=>DL(p,'tenho'+i,'Eu tenho')).join('')}</div><div><div class="sub">eu mereço</div>${[0,1,2,3].map(i=>DL(p,'mereco'+i,'Eu mereço')).join('')}</div><div><div class="sub">eu recebo</div>${[0,1,2,3].map(i=>DL(p,'recebo'+i,'Eu recebo')).join('')}</div></div>
+ <div class="sub">afirmações</div>${T(p,'afirm','Afirmações',160)}
+ <div class="sub">quadro dos sonhos</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${fotos.map((f,i)=>`<div style="position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#fff;padding:5px 5px 18px;box-shadow:0 4px 10px -6px rgba(0,0,0,.3);transform:rotate(${(i%3-1)*2}deg)"><img src="${PU(f)}" alt="Sonho" style="width:100%;height:100%;object-fit:cover"><button data-fx="${i}" aria-label="Tirar foto" style="position:absolute;right:2px;bottom:0;width:30px;height:20px;color:var(--soft)">×</button></div>`).join('')}
+ <button id="addfoto" style="aspect-ratio:3/4;border-radius:6px;border:1.5px dashed var(--soft);color:var(--soft);font-size:.8rem">+ foto</button></div>
+ <div class="sub">lei da atração · eu desejo</div>${[0,1,2,3,4].map(i=>DL(p,'des'+i,'Eu desejo')).join('')}`}};
+/* mês */
+V.mes={docs:()=>['pl/mes'+mSel,'pl/rit'],html:()=>{const p='pl/mes'+mSel;
+ const hex=(k,lab,col)=>`<div style="text-align:center"><div style="font-size:.72rem;color:var(--soft)">${lab}</div><div style="width:86px;height:96px;margin:4px auto;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:${C[col]};display:grid;place-items:center"><input data-p="${p}" data-k="${k}" value="${esc(g(p,k))}" inputmode="numeric" placeholder="0–10" aria-label="Nota ${lab}" style="text-align:center;font-size:1.8rem;width:60px"></div></div>`;
+ return `${HD('Análise do mês','faça uma análise e realinhe seus planos','sage')}${MSEL()}
+ <div class="post" style="--r:-1deg;margin:22px 4px 10px"><span class="pin" aria-hidden="true"></span><div style="display:flex;gap:10px;align-items:flex-start"><button class="chk ${g('pl/rit','m'+mSel)?'on':''}" data-tg="pl/rit|m${mSel}" aria-label="Fiz o exercício do mês" style="margin-top:4px"></button><div><p class="pt">exercício do mês · ${esc(EXM[mSel][0])}</p><p class="pd">${esc(EXM[mSel][1])}${EXM[mSel][2]>1?' Começa no dia 1º e vai até o dia '+EXM[mSel][2]+'.':' Faça no dia 1º.'}</p></div></div>${I('pl/rit','mr'+mSel,'o que aconteceu depois…','Resultado do exercício do mês')}</div>
+ <div class="grid2"><div class="ln"><span class="k">intenção do mês</span>${I(p,'int','','Intenção do mês')}</div><div class="ln"><span class="k">palavra do mês</span>${I(p,'pal','','Palavra do mês')}</div></div>
+ <div class="sub">melhor momento do mês</div><div class="box" style="background:var(--lil)">${I(p,'melhor','','Melhor momento')}</div>
+ <div class="grid2"><div><div class="sub">o que foi positivo</div>${[0,1,2,3].map(i=>DL(p,'pos'+i,'Positivo')).join('')}</div><div><div class="sub">adequar no próximo mês</div>${[0,1,2,3].map(i=>DL(p,'adq'+i,'Adequar')).join('')}</div></div>
+ <div class="sub">preferidos do mês</div><div class="grid2">${[0,1,2,3,4,5].map(i=>DL(p,'pref'+i,'Preferido')).join('')}</div>
+ <div class="sub">como me senti em cada área</div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px">${hex('a0','pessoal','rose')}${hex('a1','profissional','nude')}${hex('a2','relações','butter')}${hex('a3','autocuidado','blue')}</div>
+ <div class="sub">dashboard do mês</div><textarea data-p="${p}" data-k="dash" aria-label="Dashboard do mês" style="min-height:200px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/22px 22px;line-height:22px">${esc(g(p,'dash'))}</textarea>`}};
+/* roda */
+const AREAS=['saúde','espiritualidade','família','relacionamento','carreira','finanças','lazer','desenvolvimento'];
+V.roda={docs:()=>['pl/roda'],html:()=>`${HD('Roda da vida','dê uma nota de 0 a 10 para cada área','butter')}
+ <svg id="wheel" viewBox="-130 -130 260 260" style="width:100%;max-width:340px;display:block;margin:auto"></svg>
+ ${AREAS.map((a,i)=>`<div class="ln"><span class="k" style="min-width:120px">${a}</span><input type="range" min="0" max="10" step="1" data-p="pl/roda" data-k="a${i}" value="${+g('pl/roda','a'+i)||0}" aria-label="${a}" style="accent-color:var(--gold)"><span style="font-family:Caveat,cursive;font-size:1.3rem;width:24px;text-align:right" id="rv${i}">${+g('pl/roda','a'+i)||0}</span></div>`).join('')}
+ <div class="sub">o que preciso melhorar no próximo ano?</div>${T('pl/roda','melhorar','O que preciso melhorar',130)}`};
+function drawWheel(){const s=$('wheel');if(!s)return;const cols=['#f1dcdc','#ebe2f0','#ecdfd0','#f4ead0','#dfe7d6','#dde6f2','#f1dcdc','#ebe2f0'];let h='';const n=AREAS.length;
+ for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,r=(+g('pl/roda','a'+i)||0)*10;
+  for(let k=1;k<=10;k++){const R=k*10;h+=`<path d="M${R*Math.cos(a0)} ${R*Math.sin(a0)}A${R} ${R} 0 0 1 ${R*Math.cos(a1)} ${R*Math.sin(a1)}" fill="none" stroke="#e8dcd6" stroke-width=".6"/>`}
+  if(r)h+=`<path d="M0 0L${r*Math.cos(a0)} ${r*Math.sin(a0)}A${r} ${r} 0 0 1 ${r*Math.cos(a1)} ${r*Math.sin(a1)}Z" fill="${cols[i]}" stroke="#6b5048" stroke-width=".6"/>`;
+  h+=`<line x1="0" y1="0" x2="${100*Math.cos(a0)}" y2="${100*Math.sin(a0)}" stroke="#e8dcd6"/>`;
+  const am=(a0+a1)/2;h+=`<text x="${116*Math.cos(am)}" y="${116*Math.sin(am)}" font-size="8.5" text-anchor="middle" dominant-baseline="middle" fill="#a48d85" font-family="Jost">${AREAS[i]}</text>`}
+ h+='<circle r="100" fill="none" stroke="#c2a165" stroke-width=".8"/><circle r="4" fill="#c2a165"/>';s.innerHTML=h}
+V.viagens={docs:()=>['pl/viag'],html:()=>{const p='pl/viag';return `${HD('Minhas viagens','reviva momentos e inspire as próximas jornadas','blue')}
+ <div class="sub">destino dos sonhos</div><div class="box" style="background:var(--blue)">${I(p,'sonho','','Destino dos sonhos')}</div>
+ <div class="sub">destinos visitados no ano</div>${[0,1,2,3,4,5].map(i=>`<div class="grid2" style="grid-template-columns:2fr 1fr 2fr;gap:6px;margin:4px 0"><div class="box" style="background:var(--rose);margin:0">${I(p,'l'+i,'local','Local')}</div><div class="box" style="background:var(--rose);margin:0">${I(p,'d'+i,'data','Data')}</div><div class="box" style="background:var(--rose);margin:0">${I(p,'c'+i,'com quem','Com quem')}</div></div>`).join('')}
+ <div class="sub">momentos inesquecíveis</div>${T(p,'mom','Momentos inesquecíveis',180)}`}};
+V.playlist={docs:()=>['pl/play'],html:()=>{const p='pl/play';return `${HD('Playlist do ano','as músicas que marcaram 2027','lil')}<div class="grid2">${Array.from({length:12},(_,i)=>`<div style="margin:5px 0"><div class="box" style="background:var(--rose);margin:0 0 3px">${I(p,'m'+i,'música','Música')}</div><div class="box" style="background:#f6eeee;margin:0">${I(p,'a'+i,'artista','Artista')}</div></div>`).join('')}</div>
+ <div class="sub">música do ano</div><div class="box" style="background:var(--lil)">${I(p,'ano','','Música do ano')}</div>`}};
+V.dados={docs:()=>['pl/dados'],html:()=>{const p='pl/dados';return `${HD('Meus dados','para ter sempre à mão','nude')}
+ ${[['nome','nome'],['nasc','aniversário'],['tel','telefone'],['mail','e-mail'],['sangue','tipo sanguíneo'],['alergias','alergias'],['plano','plano de saúde'],['emerg','em caso de emergência'],['emergtel','telefone de emergência']].map(([k,l])=>LN(p,k,l)).join('')}
+ <div class="sub">anotações importantes</div>${T(p,'obs','Anotações importantes',130)}<p class="note">Fica salvo só para você. Não guarde aqui senhas nem números de cartão.</p>`}};
+/* ---------- render ---------- */
+function tabs(){$('tabs').innerHTML=SECS().map(s=>`<a href="#${s[0]}" class="${route===s[0]?'on':''}" style="background:${C[s[3]]}">${s[1]}</a>`).join('');$('tabs').querySelector('.on')?.scrollIntoView({inline:'center',block:'nearest'})}
+async function show(){const v=V[route]||V.capa;await need([...v.docs(),'pl/capa']);tabs();$('app').innerHTML=`<article class="page">${RINGS}${v.html()}</article>`;
+ if(route==='roda')drawWheel();if(route==='gratidao')pote()}
+function parseRoute(){const h=location.hash.slice(1);if(/^d2027\d{4}$/.test(h)){cur=new Date(2027,+h.slice(5,7)-1,+h.slice(7,9));route='dias'}else route=!h?(first()?'capa':'dias'):(V[h]?h:'capa')}
+function first(){try{return !localStorage.getItem('pl-hi')}catch(e){return false}}
+addEventListener('hashchange',()=>{parseRoute();show();scrollTo({top:0})});
+function hoje(){const n=new Date();return n.getFullYear()<2027?new Date(2027,0,1):n.getFullYear()>2027?new Date(2027,11,31):new Date(2027,n.getMonth(),n.getDate())}
+document.getElementById('hj').onclick=()=>{cur=hoje();const h='d'+key(cur).replace(/-/g,'');if(location.hash.slice(1)===h){route='dias';show();scrollTo({top:0})}else location.hash=h};
+function goDay(d){if(d.getFullYear()!==2027)return;cur=d;location.hash='d'+key(d).replace(/-/g,'')}
+/* ---------- boas-vindas e cópia de segurança ---------- */
+const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+document.addEventListener('click',async e=>{const id=e.target.id;
+ if(id==='hix'){try{localStorage.setItem('pl-hi','1')}catch(_){}$('hi')?.remove();return}
+ if(id==='bk'){const m=$('bkm');m.textContent='Preparando a cópia…';try{const kv={},fotos={};
+  for(const k of await idbtx('kv','readonly',o=>o.getAllKeys()))kv[k]=await idbtx('kv','readonly',o=>o.get(k));
+  for(const k of await idbtx('fotos','readonly',o=>o.getAllKeys()))fotos[k]=await b64(await idbtx('fotos','readonly',o=>o.get(k)));
+  await LOCAL.dl.save({filename:'copia-planner-2027.json',data:new Blob([JSON.stringify({v:1,kv,fotos})],{type:'application/json'})});m.textContent='Cópia salva! Guarde no Google Drive, no iCloud ou no WhatsApp.'}catch(_){m.textContent='Não consegui fazer a cópia agora.'}}
+ if(id==='rs'){$('rsf').value='';$('rsf').click()}});
+document.addEventListener('change',async e=>{if(e.target.id!=='rsf')return;const f=e.target.files[0];if(!f)return;const m=$('bkm');try{const j=JSON.parse(await f.text());if(!j.kv)throw 0;
+ for(const k in j.kv)await idbtx('kv','readwrite',o=>o.put(j.kv[k],k));for(const k in j.fotos){const b=await (await fetch(j.fotos[k])).blob();await idbtx('fotos','readwrite',o=>o.put(b,k))}
+ if(m)m.textContent='Planner restaurado!';setTimeout(()=>location.reload(),600)}catch(_){if(m)m.textContent='Esse arquivo não é uma cópia do planner.'}});
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tema]');if(!b)return;const k=b.dataset.tema,cur0=tema().split('+');let nv=k;
+ if(MIX.includes(k)&&cur0.every(x=>MIX.includes(x))){const set=cur0.includes(k)?cur0.filter(x=>x!==k):[...cur0,k];nv=set.length?MIX.filter(x=>set.includes(x)).join('+'):k}
+ put('pl/capa','tema',nv);show()});
+document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
+ if(ds.p&&ds.k){put(ds.p,ds.k,t.type==='range'?+t.value:t.value);
+  if(route==='roda'){$('rv'+ds.k.slice(1)).textContent=t.value;drawWheel()}
+  if(route==='financas'){const p='pl/fin';let te=0,ts=0,tp=0;MES.forEach((_,i)=>{const e=num(g(p,'e'+i)),s=num(g(p,'s'+i));te+=e;ts+=s;tp+=num(g(p,'c'+i));const c=document.querySelector(`[data-sd="${i}"]`);if(c)c.textContent=e||s?brl(e-s):''});$('te').textContent=brl(te);$('ts').textContent=brl(ts);$('tt').textContent=brl(te-ts);$('tp').textContent=brl(tp)}
+  if(route==='habitos'&&/^h\d$/.test(ds.k))return;return}
+ if('tk' in ds){const p='dias/'+key(cur);const ts=(D[p].tasks||[]);ts[+ds.tk].t=t.value;put(p,'tasks',ts)}
+ if(t.id==='pick'&&t.value){const [y,m,d]=t.value.split('-').map(Number);goDay(new Date(y,m-1,d))}});
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const ds=b.dataset;
+ if(ds.tg){const [p,k]=ds.tg.split('|');put(p,k,!g(p,k));if(route==='habitos'){const y=scrollY;show().then(()=>scrollTo(0,y))}else b.classList.toggle('on')}
+ else if(ds.ms!==undefined){mSel=+ds.ms;show()}
+ else if(ds.dd!==undefined){const n=+ds.dd;if(n===0){const t=new Date();goDay(t.getFullYear()===2027?t:new Date(2027,0,1))}else{const d=new Date(cur);d.setDate(d.getDate()+n);goDay(d)}}
+ else if(ds.tt!==undefined){const p='dias/'+key(cur);const ts=D[p].tasks||[];ts[+ds.tt].d=!ts[+ds.tt].d;put(p,'tasks',ts);show()}
+ else if(ds.tx!==undefined){const p='dias/'+key(cur);const ts=D[p].tasks||[];ts.splice(+ds.tx,1);put(p,'tasks',ts);show()}
+ else if(ds.ag!==undefined){const p='dias/'+key(cur);const v=+ds.ag+1;put(p,'agua',(+g(p,'agua')===v)?v-1:v);show()}
+ else if(ds.hm!==undefined){const p='dias/'+key(cur);put(p,'humor',g(p,'humor')===+ds.hm?'':+ds.hm);show()}
+ else if(ds.fx!==undefined){const f=[...(g('pl/uni','fotos')||[])];f.splice(+ds.fx,1);put('pl/uni','fotos',f);show()}
+ else if(b.id==='addfoto'){if(!assets){st('fotos indisponíveis');return}$('file').value='';$('file').click()}
+ else if(b.id==='menu'){$('mgrid').innerHTML=SECS().map(s=>`<a href="#${s[0]}" style="background:${C[s[3]]}"><b>${s[1]}</b><span>${s[2]}</span></a>`).join('');$('ov').classList.add('on')}
+ else if(b.closest('#mgrid'))$('ov').classList.remove('on')});
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')$('ov').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.target.id==='newtask'&&e.key==='Enter'&&e.target.value.trim()){const p='dias/'+key(cur);const ts=[...(D[p].tasks||[]),{t:e.target.value.trim(),d:false}];put(p,'tasks',ts);show().then(()=>$('newtask')?.focus())}});
+document.addEventListener('focusout',e=>{if(e.target.id==='newtask'&&e.target.value.trim()){const p='dias/'+key(cur);const ts=[...(D[p].tasks||[]),{t:e.target.value.trim(),d:false}];put(p,'tasks',ts);show()}});
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1400,s=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+$('file').addEventListener('change',async()=>{const f=$('file').files[0];if(!f)return;st('enviando…');
+ try{let b;try{b=await shrink(f)}catch(_){b=f}const r=await assets.upload(b);put('pl/uni','fotos',[...(g('pl/uni','fotos')||[]),r.id]);await save('pl/uni');show()}catch(e){st('foto não enviada')}});
+/* ---------- gratidão: pote ---------- */
+async function pote(){const el=$('pote');if(!el)return;if(!db){el.innerHTML='<p class="note">Disponível quando a agenda estiver conectada.</p>';return}
+ try{const q=await db.collection('dias').get();const it=q.docs.flatMap(s=>{const d=s.data()||{};return ['grat','gsem'].map(k=>[s.id,d[k]])}).filter(x=>x[1]).sort((a,b)=>a[0]<b[0]?-1:1);
+  if(!$('pote'))return;el.innerHTML=it.length?it.map(([d,t])=>`<div class="ln dot"><span class="k" style="min-width:52px">${esc(d.slice(8,10)+'/'+d.slice(5,7))}</span><span style="font-family:Caveat,cursive;font-size:1.25rem;color:var(--pen)">${esc(t)}</span></div>`).join(''):'<p class="note">Ainda vazio. Escreva uma gratidão na página do dia.</p>'}catch(e){el.innerHTML='<p class="note">Não consegui abrir agora.</p>'}}
+/* ---------- arrastar para o lado ---------- */
+let tx=null,ty=null;
+document.addEventListener('touchstart',e=>{if(e.target.closest('input[type=range],.tabs,.msel,.scroll,#ov'))return tx=null;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;turn(dx<0?1:-1)});
+function turn(n){const pg=document.querySelector('.page');if(pg)pg.classList.add(n>0?'out-l':'out-r');
+ setTimeout(()=>{if(route==='dias'){const d=new Date(cur);d.setDate(d.getDate()+n);if(d.getFullYear()===2027)goDay(d);else show()}
+ else{const L=SECS(),i=L.findIndex(s=>s[0]===route),j=Math.max(0,Math.min(L.length-1,i+n));if(j===i)show();else location.hash=L[j][0]}},170)}
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)});
+function hint(){const h=document.createElement('div');h.className='swipe on';h.textContent=route==='dias'?'arraste para o lado para trocar de dia':'arraste para o lado para virar a página';document.body.appendChild(h);setTimeout(()=>h.classList.remove('on'),2600);setTimeout(()=>h.remove(),3200)}
+/* ---------- boot ---------- */
+parseRoute();show();setTimeout(hint,900);
+(async()=>{db=LOCAL.db;assets=LOCAL.assets;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ try{await loadFotos()}catch(e){}D={};show()})();
+}
+</script>
+</body>
+</html>

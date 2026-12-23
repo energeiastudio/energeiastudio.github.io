@@ -74,14 +74,15 @@
   <article class="prod glass">
    <h3>Planner <span class="it">2027</span></h3>
    <p>Um dia por página, metas, hábitos, finanças, roda da vida, viagens e gratidão, com cara de papelaria. Você escolhe as frases que acompanham o seu ano.</p>
-   <ul><li>lei da atração, cristão (Bíblia) ou sem frases</li><li>Umbanda, Povo cigano, Quimbanda e Orixás, juntos ou separados</li><li>versão digital ou impressa</li></ul>
-   <div class="row"><a class="btn ghost" data-wa="1" href="#">Quero o meu planner</a></div>
+   <ul><li>lei da atração, cristão (Bíblia) ou sem frases</li><li>Umbanda, Povo cigano, Quimbanda e Orixás, juntos ou separados</li><li>no celular, com cara de papelaria</li></ul>
+   <div class="row"><a class="btn pri" href="planner-2027.html">Conhecer e comprar · R$ 29,90 <span>→</span></a></div>
   </article>
   <article class="prod glass">
    <h3>Agendas personalizadas <span class="it">impressas</span></h3>
    <p>Capa e miolo pensados para a sua rotina e o seu ofício, com o seu nome ou a sua marca.</p>
    <div class="chips"><span class="chip">Saúde e estética</span><span class="chip">Advocacia</span><span class="chip">Terapeutas</span><span class="chip">Professores</span><span class="chip">Lideranças religiosas</span><span class="chip">Beleza</span><span class="chip">Empresas · brindes</span></div>
-   <div class="row"><a class="btn ghost" data-wa="1" href="#">Quero a minha agenda</a></div>
+   <div class="row"><a class="btn pri" data-buy="agenda" href="#">Comprar · R$ 89,90</a><a class="btn ghost" data-wa="1" href="#">Tirar dúvidas</a></div>
+   <p style="font-size:.85rem;color:var(--mute)">Depois do pagamento, você personaliza com a gente no Direct. Frete combinado à parte.</p>
   </article>
  </div>
 </div></section>
@@ -178,5 +179,6 @@ if(tabs){tabs.innerHTML=T.map((t,i)=>`<button class="${i?'':'on'}" data-t="${t[0
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
  grid.querySelectorAll('.pj').forEach(p=>p.hidden=!(b.dataset.t==='all'||p.dataset.c===b.dataset.t))})}
 </script>
+<script src="../js/checkout.js"></script>
 </body>
 </html>
