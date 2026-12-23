@@ -107,8 +107,10 @@ section{padding:110px 0;position:relative}
 .svc:hover{border-color:rgba(214,176,112,.5);transform:translateY(-3px)}
 .svc .n{font-family:var(--mono);font-size:.72rem;color:var(--gold);display:block;margin-bottom:34px}
 .svc p{color:var(--mute);font-size:.92rem;margin-top:10px}
-@media(max-width:1000px){.svcs{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.svcs{grid-template-columns:1fr}}
+#svcs{grid-template-columns:repeat(3,1fr)}
+#acad{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1000px){.svcs,#svcs,#acad{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.svcs,#svcs,#acad{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{font-family:var(--mono);font-size:.8rem;padding:11px 16px;border-radius:999px;border:1px solid var(--gb);background:var(--glass);transition:.2s}
 a.chip:hover{border-color:var(--gold);color:var(--gold2)}
@@ -175,7 +177,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <body>
 <header class="top" id="top"><div class="wrap">
  <a class="brand" href="#inicio"><img src="img/studio/energeia-simbolo.svg" alt=""><span><b>ENERGEIA</b><i>acadêmico &amp; digital</i></span></a>
- <nav class="nav"><a href="#academico">Assessoria acadêmica</a><a href="#digital">Soluções digitais</a><a href="#portfolio">Portfólio</a><a href="#faq">Dúvidas</a></nav>
+ <nav class="nav"><a href="#academico">Assessoria acadêmica</a><a href="#digital">Soluções digitais</a><a href="portfolio.html">Portfólio</a><a href="#faq">Dúvidas</a></nav>
  <a class="btn pri" data-wa="quero saber mais." href="#">Falar conosco</a>
 </div></header>
 
@@ -188,10 +190,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
    <h1>Do edital à <span class="it">aprovação.</span></h1>
    <p class="lede">Assessoria para quem quer entrar num curso técnico gratuito, na graduação, no mestrado ou no doutorado. Método, organização e acompanhamento em cada etapa, do primeiro passo ao resultado.</p>
    <div class="ctas">
-    <a class="btn pri" data-wa="quero saber sobre a assessoria acadêmica." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Quero uma conversa</a>
+    <a class="btn pri" data-wa="quero saber sobre a assessoria acadêmica." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/></svg>Quero uma conversa</a>
     <a class="btn ghost" href="#academico">Ver serviços</a>
    </div>
-   <p class="term">&gt; primeira conversa sem compromisso pelo <b>WhatsApp</b><span class="cur"></span></p>
+   <p class="term">&gt; primeira conversa sem compromisso pelo <b>Direct do Instagram</b><span class="cur"></span></p>
   </div>
   <div class="orbit" aria-hidden="true">
    <span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
@@ -257,15 +259,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <section id="digital"><div class="orbs"><i style="width:480px;height:480px;background:#7fd3f0;left:-160px;top:40px;opacity:.14"></i></div><div class="wrap rv">
  <div class="head"><span class="label">soluções digitais</span><h2>Também cuidamos da sua <span class="it">imagem</span></h2><p>Para profissionais, clínicas, marcas e eventos: identidade, sites, conteúdo e vídeo, com direção criativa, equipe e inteligência artificial trabalhando juntas.</p></div>
  <div class="svcs" id="svcs"></div>
- <div class="chips" style="margin-top:30px"><span class="chip">Agências</span><span class="chip">Marcas e empresas</span><span class="chip">Clínicas e profissionais da saúde</span><span class="chip">Eventos médicos e científicos</span><span class="chip">Eventos corporativos</span><span class="chip">Lançamentos</span></div>
 </div></section>
 
 <section id="portfolio" style="padding-top:0"><div class="wrap rv">
- <div class="head"><span class="label">projetos recentes</span><h2><span class="it">Portfólio</span></h2><p>Uma seleção do que entregamos: identidade, imagem, marketing para clínicas, sites, cartões e campanhas.</p></div>
- <div class="tabs" id="tabs"></div>
- <div class="grid" id="grid"></div>
- <div class="head" style="margin:80px 0 28px"><span class="label">portfólio em vídeo</span><h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem)">Coberturas de eventos, filmes e <span class="it">vídeos de produto</span></h2></div>
- <div class="vid"><video src="video/energeia-portfolio-video.mp4" poster="img/studio/poster-energeia.jpg" controls playsinline preload="none"></video></div>
+ <div class="head"><span class="label">projetos recentes</span><h2><span class="it">Portfólio</span></h2><p>Alguns dos trabalhos que entregamos. Veja o portfólio completo, com vídeos, na página dedicada.</p></div>
+ <div class="grid" id="grid" data-feat="1"></div>
+ <div style="margin-top:30px"><a class="btn ghost" href="portfolio.html">Ver portfólio completo <span>→</span></a></div>
 </div></section>
 
 <section id="faq"><div class="wrap rv">
@@ -273,19 +272,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
  <div class="faq">
   <details class="glass"><summary>Vocês escrevem o projeto ou o trabalho por mim?</summary><p>Não. A autoria é sempre sua. Orientamos, organizamos, revisamos e acompanhamos cada etapa, para você chegar à seleção, ou à revista, seguro do que escreveu.</p></details>
   <details class="glass"><summary>Vocês garantem a aprovação?</summary><p>Nenhuma assessoria séria pode garantir aprovação. O que garantimos é método, organização e acompanhamento para você chegar no seu melhor.</p></details>
-  <details class="glass"><summary>O atendimento é online?</summary><p>Sim. Atendemos estudantes e profissionais de todo o Brasil por videochamada e WhatsApp.</p></details>
+  <details class="glass"><summary>O atendimento é online?</summary><p>Sim. Atendemos estudantes e profissionais de todo o Brasil por videochamada e pelo Direct do Instagram.</p></details>
   <details class="glass"><summary>Posso contratar só um serviço?</summary><p>Sim. Você pode contratar só o Lattes, só a submissão de um artigo, só o pôster do evento, só um site ou o acompanhamento completo.</p></details>
   <details class="glass"><summary>Com quanto tempo de antecedência devo começar?</summary><p>Quanto antes, melhor. Para mestrado e doutorado, o ideal é começar alguns meses antes do edital. Mas chame mesmo em cima da hora que dizemos o que dá para fazer.</p></details>
-  <details class="glass"><summary>Como funciona o orçamento das soluções digitais?</summary><p>Você nos chama no WhatsApp, conta o que precisa e recebe uma proposta personalizada, com escopo e prazo, sem compromisso.</p></details>
+  <details class="glass"><summary>Como funciona o orçamento das soluções digitais?</summary><p>Você nos chama no Direct do Instagram, conta o que precisa e recebe uma proposta personalizada, com escopo e prazo, sem compromisso.</p></details>
  </div>
 </div></section>
 
 <section class="final"><div class="orbs"><i style="width:600px;height:600px;background:#d6b070;left:50%;top:10%;margin-left:-300px;opacity:.18"></i></div><div class="wrap rv">
  <span class="label">vamos começar?</span>
  <h2>Me conta o seu <span class="it">objetivo.</span></h2>
- <p>Escolha o que você precisa e a gente conversa pelo WhatsApp.</p>
- <div class="chips" id="chips"></div>
- <a class="btn pri" data-wa="quero saber mais." href="#">Falar com a Energeia</a>
+ <p>Chame a gente no Direct do Instagram e conte o que você precisa: o primeiro papo é sem compromisso.</p>
+ <a class="btn pri" data-wa="quero saber mais." href="#">Chamar no Direct</a>
 </div></section>
 </main>
 
@@ -293,12 +291,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
  <a class="brand" href="#inicio"><img src="img/studio/energeia-simbolo.svg" alt=""><span><b>ENERGEIA</b><i>acadêmico &amp; digital</i></span></a>
  <span class="mono">Assessoria acadêmica e soluções digitais · online em todo o Brasil · <a href="https://www.instagram.com/energeiastudio" target="_blank" rel="noopener" style="color:var(--gold)">@energeiastudio</a> · © 2026</span>
 </div></footer>
-<a class="wa" data-wa="quero saber mais." href="#" aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+<a class="wa" data-wa="quero saber mais." href="#" aria-label="Chamar no Direct do Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/></svg></a>
 
 <script>
-const WA='5551983330719';
-const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent('Oi! Vim pelo site da Energeia e '+t);
-document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const IG='https://ig.me/m/energeiastudio';
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=IG;a.target='_blank';a.rel='noopener'});
 const A=[['Cursos técnicos gratuitos','Encontrar e conquistar vagas em institutos federais, SENAI e SENAC: edital, inscrição, documentos e prova.'],
 ['ENEM, SISU e ProUni','Planejamento com notas de corte, escolha de cursos e instituições, calendário de prazos e inscrição.'],
 ['1ª e 2ª graduação','Vestibular, transferência e portador de diploma: edital, prazos e documentação sem perder nenhuma etapa.'],
@@ -309,26 +306,14 @@ const A=[['Cursos técnicos gratuitos','Encontrar e conquistar vagas em institut
 ['Cursos livres','Indicação de cursos livres e de extensão alinhados ao seu objetivo, com certificados que somam no Lattes.'],
 ['Formatação e revisão','Normas ABNT, revisão de texto e organização de trabalhos, artigos e TCC.'],
 ['Acompanhamento completo','Do primeiro edital ao resultado, com cronograma e encontros online.']];
-document.getElementById('acad').innerHTML=A.map((s,i)=>`<article class="svc glass"><span class="n">${String(i+1).padStart(2,'0')} /</span><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
-const S=[['Sites e landing pages','Sites elegantes, prontos para o celular e para anúncios, com botões direto para o seu WhatsApp.'],
-['Identidade visual','Logo, monograma, paleta, tipografia e manual de marca.'],
-['Retrato de posicionamento','Suas fotos transformadas em retratos editoriais, com a imagem que a sua marca merece.'],
-['Cartões e papelaria','Cartões com QR Code, receituários, envelopes e tags, com arquivo pronto para a gráfica.'],
-['Posts, carrosséis e stories','Artes para o feed e os stories, capas de destaques e caixinhas de perguntas.'],
-['Reels','Roteiro e edição de vídeos curtos que contam a sua história.'],
-['Convites e eventos','Convites, artes de inauguração e comunicação visual de eventos.'],
-['Campanhas e lançamentos','Campanhas de promoção e lançamento, do conceito às peças finais.'],
-['Textos e legendas','Bio, legendas, roteiros e textos para anúncios que vendem sem perder a elegância.'],
-['Apresentações','Slides para palestras, aulas, propostas comerciais e eventos científicos.'],
-['Currículos profissionais','Currículos estratégicos para cada área, com design e texto que destacam você.'],
-['Materiais impressos','Folders, banners, cardápios, adesivos de parede e sinalização.'],
-['Posicionamento de marca','Quem você é, para quem fala e como quer ser lembrada.'],
-['Direção criativa de eventos','Mais de sete anos em eventos médicos, científicos e corporativos.'],
-['Catálogos para pacientes','Catálogo de procedimentos, e-books e orientações de cuidados, prontos para o WhatsApp.'],
-['Experiências e fidelização','Jogos com ranking no site, grupo VIP e campanhas que fazem a cliente voltar.']];
-document.getElementById('svcs').innerHTML=S.map((s,i)=>`<article class="svc glass"><span class="n">${String(i+1).padStart(2,'0')} /</span><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
-const C=[['Curso técnico','cursos técnicos gratuitos'],['ENEM / SISU / ProUni','ENEM, SISU e ProUni'],['Graduação','graduação'],['Mestrado','mestrado'],['Doutorado','doutorado'],['Lattes','Currículo Lattes'],['Evento científico','eventos científicos'],['Submissão de artigo','submissão de artigos'],['Cursos livres','cursos livres'],['Site','um site'],['Identidade visual','identidade visual'],['Cartões','cartões'],['Posts e stories','posts e stories'],['Reels','reels'],['Convite ou evento','um convite ou evento'],['Apresentação','uma apresentação'],['Outro projeto','outro projeto']];
-document.getElementById('chips').innerHTML=C.map(c=>`<a class="chip" target="_blank" rel="noopener" href="${wa('quero saber sobre '+c[1]+'.')}">${c[0]} →</a>`).join('');
+(document.getElementById('acad')||{}).innerHTML=A.map((s,i)=>`<article class="svc glass"><span class="n">${String(i+1).padStart(2,'0')} /</span><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
+const S=[['Sites e landing pages','Sites elegantes, prontos para o celular e para anúncios.'],
+['Identidade e posicionamento','Logo, paleta, tipografia, manual de marca e retratos de posicionamento.'],
+['Conteúdo para redes','Posts, carrosséis, stories, reels, legendas e textos para anúncios.'],
+['Eventos e apresentações','Direção criativa de eventos, convites, slides para palestras e eventos científicos.'],
+['Impressos e papelaria','Cartões com QR Code, folders, banners, receituários e sinalização.'],
+['Marketing para clínicas','Catálogos, materiais para pacientes, grupo VIP, jogos e campanhas de fidelização.']];
+(document.getElementById('svcs')||{}).innerHTML=S.map((s,i)=>`<article class="svc glass"><span class="n">${String(i+1).padStart(2,'0')} /</span><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
 const P=[
 ['id','img/studio/id-ora.jpg','ORA Coworking de Saúde','identidade completa'],
 ['id','img/studio/id-ga.jpg','Dra. Gabrielle Aguiar','identidade completa'],
@@ -361,15 +346,17 @@ const P=[
 ['pec','img/studio/ad-agarcu-flyer.jpg','Aganjú Assessorias','flyer de serviços']];
 const T=[['all','Tudo'],['id','Identidade'],['ret','Retratos'],['mkt','Marketing para clínicas'],['site','Sites'],['pap','Papelaria'],['pec','Peças gráficas']];
 const grid=document.getElementById('grid');
-grid.innerHTML=P.map(p=>{const cap=`<figcaption><b>${p[2]}</b><span>${p[3]}</span></figcaption>`;
+const FEAT=['ORA Coworking de Saúde|identidade completa','Dra. Larissa Munhoz|identidade completa','Catálogo 2026|catálogo de procedimentos','Moraes & Lins|advocacia · conceito','ORA Coworking|site','Grão Nobre|cafeteria · conceito'];
+const PL=grid.dataset.feat?P.filter(p=>FEAT.includes(p[2]+'|'+p[3])):P;
+grid.innerHTML=PL.map(p=>{const cap=`<figcaption><b>${p[2]}</b><span>${p[3]}</span></figcaption>`;
  if(p[0]==='ret')return `<figure class="pj" data-c="ret"><div class="cmp"><img src="${p[1][1]}" alt="${p[2]}: depois" loading="lazy"><div class="before"><img src="${p[1][0]}" alt="${p[2]}: antes" loading="lazy"></div><span class="lb l">antes</span><span class="lb r">depois</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div>${cap}</figure>`;
  const im=`<img src="${p[1]}" alt="${p[2]}: ${p[3]}" loading="lazy">`;
  return p[4]?`<a class="pj" data-c="${p[0]}" href="${p[4]}" target="_blank" rel="noopener">${im}${cap}</a>`:`<figure class="pj" data-c="${p[0]}">${im}${cap}</figure>`}).join('');
 grid.querySelectorAll('.cmp input').forEach(r=>r.addEventListener('input',()=>r.parentNode.style.setProperty('--p',r.value+'%')));
 const tabs=document.getElementById('tabs');
-tabs.innerHTML=T.map((t,i)=>`<button class="${i?'':'on'}" data-t="${t[0]}">${t[1]}</button>`).join('');
+if(tabs){tabs.innerHTML=T.map((t,i)=>`<button class="${i?'':'on'}" data-t="${t[0]}">${t[1]}</button>`).join('');
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
- grid.querySelectorAll('.pj').forEach(p=>p.hidden=!(b.dataset.t==='all'||p.dataset.c===b.dataset.t))});
+ grid.querySelectorAll('.pj').forEach(p=>p.hidden=!(b.dataset.t==='all'||p.dataset.c===b.dataset.t))})}
 const hdr=document.getElementById('top');addEventListener('scroll',()=>hdr.classList.toggle('s',scrollY>20),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
