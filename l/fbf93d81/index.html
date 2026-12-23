@@ -191,13 +191,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const P=[];const A=(id,g,t,s,cap,f,tx,ty)=>P.push({id,g,t,s,cap,f:f||[],tx,ty:ty||(cap===null?'big':'p')});
 A('capa','Início','','','',[],'', 'cover');
 A('dedic','Início','Dedicatória','','',null,'Para você, com todo o amor','big');P[1].cap=null;
-A('antes','Antes de você chegar','Antes de você chegar','','nós antes de você',[],'Como era a nossa vida e o que sonhávamos para você');
-A('pais','Antes de você chegar','Sobre os seus pais','','mamãe e papai',['Mamãe','Papai','Nos conhecemos em','Juntos desde'],'Nossa história');
+A('antes','Antes de você chegar','Antes de eu chegar','','a mamãe e o papai antes de mim',[],'Como era a nossa vida e o que sonhávamos para você');
+A('pais','Antes de você chegar','Sobre os meus pais','','mamãe e papai',['Mamãe','Papai','Nos conhecemos em','Juntos desde'],'Nossa história');
 A('descoberta','Antes de você chegar','A descoberta','','o teste positivo',['Data','Como descobrimos','Quem soube primeiro'],'O que sentimos');
 A('gravidos','Antes de você chegar','Estamos grávidos!','','a notícia',['Data','Como contamos'],'Reações da família');
 A('barriga','Antes de você chegar','Dentro da barriga da mamãe','','meu ultrassom',['Data','Com semanas'],'Os primeiros movimentos');
 A('menina','Antes de você chegar','Menina ou menino?','','a revelação',['Data','Com semanas','Palpites'],'Como foi a revelação');
-A('nome','Antes de você chegar','A escolha do seu nome','','',['Outros nomes pensados','Quem escolheu'],'Por que escolhemos o seu nome',null);P[P.length-1].cap=null;P[P.length-1].ty='big';
+A('nome','Antes de você chegar','A escolha do meu nome','','',['Outros nomes pensados','Quem escolheu'],'Por que escolheram o meu nome',null);P[P.length-1].cap=null;P[P.length-1].ty='big';
 A('cha','Antes de você chegar','Um lindo presente','chá de bebê','meu chá de bebê',['Data','Onde'],'Presentes e pessoas especiais');
 A('ola','Olá, mundo!','Olá, mundo!','uma nova vida maravilhosa começa','minha primeira foto',['Data','Hora','Peso','Altura','Maternidade'],'');
 A('nasci','Olá, mundo!','O grande dia chegou!','quando eu nasci','o grande dia',['Cidade','Médico(a)','Signo'],'Como foi o dia em que eu nasci');
