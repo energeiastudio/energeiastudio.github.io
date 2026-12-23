@@ -23,6 +23,7 @@
 .hub .lede{font-size:1.15rem;color:var(--mute);max-width:620px}
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:54px}
 .door{padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column;gap:14px;transition:.3s;position:relative;overflow:hidden}
+.door{border-top:3px solid var(--gold)}
 .door:hover{border-color:var(--gold);transform:translateY(-3px)}
 .door h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin:0}
 .door p{color:var(--mute)}
@@ -36,25 +37,25 @@
 <body>
 <header class="top" id="top"><div class="wrap">
  <a class="brand" href="./"><img src="img/studio/energeia-simbolo.svg" alt=""><span><b>ENERGEIA</b><i>acadêmico · digital</i></span></a>
- <nav class="nav"><a href="academico/">Energeia Acadêmico</a><a href="digital/">Energeia Digital</a></nav>
+ <nav class="nav"><a href="academico/" style="color:#d6b070">Energeia Acadêmico</a><a href="digital/" style="color:#b69cf2">Energeia Digital</a></nav>
  <a class="btn pri" data-wa="1" href="#">Falar conosco</a>
 </div></header>
 <main id="inicio">
 <section class="hub">
- <div class="orbs"><i style="width:520px;height:520px;background:#c9a4ff;right:-120px;top:-80px"></i><i style="width:420px;height:420px;background:#d6b070;left:-120px;bottom:-100px;opacity:.2"></i></div>
+ <div class="orbs"><i style="width:520px;height:520px;background:#b69cf2;right:-120px;top:-80px;opacity:.3"></i><i style="width:420px;height:420px;background:#d6b070;left:-120px;bottom:-100px;opacity:.2"></i></div>
  <div class="wrap">
   <span class="label">energeia · online em todo o Brasil</span>
   <h1>A força que transforma o potencial <span class="it">em realidade.</span></h1>
   <p class="lede">Uma empresa, dois departamentos. Escolha por onde você quer começar.</p>
   <div class="doors">
-   <a class="door glass" href="academico/">
+   <a class="door glass ac" href="academico/">
     <span class="label">01 / energeia acadêmico</span>
     <h2>Do edital à <span class="it">aprovação.</span></h2>
     <p>Assessoria para quem quer entrar num curso técnico gratuito, na graduação, no mestrado ou no doutorado.</p>
     <ul><li>ENEM, SISU e ProUni</li><li>mestrado e doutorado</li><li>Lattes, eventos e artigos</li></ul>
     <span class="go">conhecer o acadêmico →</span>
    </a>
-   <a class="door glass" href="digital/">
+   <a class="door glass dg" href="digital/">
     <span class="label">02 / energeia digital</span>
     <h2>Do digital ao <span class="it">impresso.</span></h2>
     <p>Produtos digitais prontos e soluções sob medida para a sua marca.</p>
