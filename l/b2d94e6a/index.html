@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livro do bebê contado pelo Vovô · Energeia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f9eef0">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<link rel="stylesheet" href="../../fonts/livro.css">
+<style>
+:root{color-scheme:light}
+.t-nahla{--l22:rgba(138,74,90,.22);--l18:rgba(138,74,90,.18);--bg:#f9eef0;--ink:#8a4a5a;--mute:#b98d98;--pen:#8f5566;--c1:#f8d9e0;--c2:#fdeef1;--c3:#f1bfcc;--c4:#fff7f8;--ph:#f4cbd5}
+.t-azul{--l22:rgba(61,90,122,.22);--l18:rgba(61,90,122,.18);--bg:#edf2f8;--ink:#3d5a7a;--mute:#8ea3bb;--pen:#3f5f82;--c1:#d6e3f1;--c2:#ecf2f9;--c3:#bcd1e8;--c4:#f7fafd;--ph:#cddcee}
+.t-lilas{--l22:rgba(94,74,125,.22);--l18:rgba(94,74,125,.18);--bg:#f3eff8;--ink:#5e4a7d;--mute:#a597bb;--pen:#634e85;--c1:#e3d9f1;--c2:#f2edf9;--c3:#d0c1e8;--c4:#faf8fd;--ph:#dcd0ee}
+.t-amarelo{--l22:rgba(122,98,48,.22);--l18:rgba(122,98,48,.18);--bg:#fbf6e8;--ink:#7a6230;--mute:#bba77a;--pen:#7d6633;--c1:#f5e8bd;--c2:#fbf4dd;--c3:#efdb9c;--c4:#fffdf5;--ph:#f3e2ad}
+.t-pessego{--l22:rgba(135,82,61,.22);--l18:rgba(135,82,61,.18);--bg:#fbf0ea;--ink:#87523d;--mute:#c09a8a;--pen:#8a5741;--c1:#f8dccd;--c2:#fcede5;--c3:#f2c6b0;--c4:#fff9f6;--ph:#f5d2c0}
+.t-areia{--l22:rgba(107,90,74,.22);--l18:rgba(107,90,74,.18);--bg:#f5f1ec;--ink:#6b5a4a;--mute:#a99a8a;--pen:#6e5d4c;--c1:#e9e0d5;--c2:#f4efe9;--c3:#dccfbf;--c4:#fbf9f6;--ph:#e5dbcf}
+.t-jade{--l22:rgba(47,101,83,.22);--l18:rgba(47,101,83,.18);--bg:#edf6f1;--ink:#2f6553;--mute:#86ab9c;--pen:#326a58;--c1:#d3ecdf;--c2:#eaf6ef;--c3:#b4dcc8;--c4:#f7fcf9;--ph:#c4e5d5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Jost",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit;background:transparent;border:0;outline:none;width:100%;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="t-nahla e-eleg f-dancing">
+<script>window.QUEM="avo-m"</script>
+<script>try{var c=localStorage.getItem("livro-cor-avo-m")||"rosa";document.body.className=({rosa:"t-nahla",verde:"t-jade"}[c]||("t-"+c))+" e-eleg f-dancing"}catch(e){}</script>
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar{max-width:560px;margin:auto;padding:8px 12px;display:flex;align-items:center;gap:6px}
+.bar .t{flex:1;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.05rem;line-height:1.1}
+.ib{min-width:44px;height:44px;padding:0 10px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--c3);background:#fff;font-size:.85rem}
+.st{font-family:"Caveat",cursive;font-size:1.05rem;color:var(--mute);min-width:50px;text-align:right}
+.pn{text-align:center;font-family:"Baloo 2",sans-serif;font-size:.8rem;color:var(--mute);margin:2px 0 0}
+</style>
+<header class="top"><div class="bar">
+ <button class="ib" id="pv" aria-label="Página anterior">←</button>
+ <span class="t" id="ttl">Meu livro</span><span class="st" id="st"></span>
+ <button class="ib" id="idx" aria-label="Sumário">☰</button>
+ <button class="ib" id="nx" aria-label="Próxima página">→</button>
+</div></header>
+
+<style>
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:center;padding:14px 14px 10px}
+.sheet{container-type:inline-size;position:relative;width:min(100%,520px);aspect-ratio:3/4;margin:auto;border-radius:1.4cqw 3cqw 3cqw 1.4cqw;overflow:hidden;box-shadow:0 18px 34px -20px rgba(0,0,0,.28),0 1px 0 rgba(0,0,0,.05)}
+.in{position:absolute;inset:0;padding:5cqw 5cqw 5cqw 9cqw;display:flex;flex-direction:column}
+.wire{position:absolute;left:-1.6cqw;top:4cqw;bottom:4cqw;width:6cqw;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;z-index:3}
+.wire i{height:1.6cqw;border-radius:2cqw;background:linear-gradient(#9da0a8,#f7f7f9 45%,#b9bbc2 70%,#7d8088)}
+.p0{background:repeating-linear-gradient(135deg,var(--c1) 0 3cqw,#fffdfb 3cqw 6cqw)}
+.p1{background-color:#fffdfb;background-image:radial-gradient(var(--c1) 1.2cqw,transparent 1.3cqw),radial-gradient(var(--c3) .9cqw,transparent 1cqw);background-size:10cqw 10cqw;background-position:0 0,5cqw 5cqw}
+.p2{background-color:#fffdfb;background-image:linear-gradient(var(--c1) .25cqw,transparent .25cqw),linear-gradient(90deg,var(--c1) .25cqw,transparent .25cqw);background-size:5.6cqw 5.6cqw}
+.lab{align-self:center;background:var(--c3);padding:1.2cqw 4cqw .8cqw;border-radius:2.4cqw;transform:rotate(-1.2deg);max-width:78cqw;text-align:center;flex:none}
+.lab h2{margin:0;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:5cqw;line-height:1.05;color:var(--ink)}
+.lab small{display:block;font-family:"Caveat",cursive;font-size:3.6cqw;color:var(--ink);opacity:.75;line-height:1}
+.pol{align-self:center;background:#fff;padding:2.4cqw 2.4cqw 0;border-radius:1cqw;box-shadow:0 1.4cqw 3cqw -1.8cqw rgba(0,0,0,.35);transform:rotate(-1deg);margin-top:3cqw;flex:none;width:58cqw}
+.ph{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:.6cqw;overflow:hidden;background:var(--ph)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .em{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:"Baloo 2",sans-serif;font-size:3.4cqw;color:#fff}
+.ph .em b{display:block;font-size:4.4cqw}
+.ph .chg{position:absolute;right:1.6cqw;bottom:1.6cqw;background:rgba(255,255,255,.9);color:var(--ink);border-radius:9cqw;padding:1cqw 2.6cqw;font-size:2.8cqw}
+.ph.busy:after{content:"enviando…";position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.75);font-size:3.4cqw}
+.cap{text-align:center;font-family:"Baloo 2",sans-serif;font-weight:600;font-size:3.4cqw;color:var(--ink);padding:1.6cqw 0 2cqw;line-height:1.1}
+.nt{margin-top:auto;background:var(--c4);border-radius:1.4cqw;padding:2cqw 3cqw 2.4cqw;box-shadow:0 1cqw 2.4cqw -1.6cqw rgba(0,0,0,.3);border:.3cqw solid var(--c1)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 3cqw}
+.fd{border-bottom:.3cqw solid var(--c1);padding-top:.6cqw}
+.fd label,.tl{display:block;font-family:"Baloo 2",sans-serif;font-weight:600;font-size:2.7cqw;color:var(--ink);line-height:1.2}
+.fd input{font-family:"Caveat",cursive;font-size:4.4cqw;line-height:5.4cqw;height:5.4cqw;color:var(--pen)}
+.tl{margin-top:1.4cqw}
+.ta{font-family:"Caveat",cursive;font-size:4.4cqw;line-height:6cqw;color:var(--pen);resize:none;overflow:auto;background:repeating-linear-gradient(transparent 0 5.7cqw,var(--c1) 5.7cqw 6cqw)}
+.stk{position:absolute;right:5cqw;top:14cqw;width:17cqw;height:17cqw;border-radius:50%;background:var(--c1);display:grid;place-items:center;text-align:center;font-family:"Baloo 2",sans-serif;font-weight:600;font-size:2.4cqw;color:var(--ink);transform:rotate(8deg);box-shadow:0 .6cqw 1.6cqw -1cqw rgba(0,0,0,.35);z-index:2;line-height:1}
+.stk input{font-family:"Caveat",cursive;font-size:4cqw;text-align:center;width:14cqw;color:var(--pen);height:5cqw}
+.ill{position:absolute;right:3cqw;bottom:3cqw;width:13cqw;height:13cqw;pointer-events:none;z-index:2;filter:drop-shadow(0 .4cqw .4cqw rgba(0,0,0,.12))}
+.big .nt{flex:1;margin-top:3cqw;display:flex;flex-direction:column}
+.big .ta{flex:1}
+.cover .in{align-items:center;justify-content:center;text-align:center}
+.cover .kk{font-family:"Caveat",cursive;font-size:6cqw;margin:0}
+.cover .nm input{text-align:center;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:10cqw;color:var(--ink);height:13cqw}
+.cover .pol{border-radius:50%;padding:2cqw;width:56cqw;transform:none}
+.cover .pol .ph{border-radius:50%}
+.cover .sb{font-family:"Baloo 2",sans-serif;font-weight:600;font-size:3.6cqw;margin:4cqw 0 0}
+.cover .nb input{text-align:center;font-family:"Caveat",cursive;font-size:5cqw;color:var(--pen);border-bottom:.3cqw solid var(--c3);width:50cqw;height:7cqw}
+.tree{display:grid;gap:2.4cqw;margin-top:4cqw;flex:1;align-content:center}
+.tr{display:grid;gap:2cqw}
+.leaf{background:#fff;border:.3cqw solid var(--c3);border-radius:3cqw;padding:1.4cqw 2cqw;text-align:center}
+.leaf label{display:block;font-family:"Baloo 2",sans-serif;font-weight:600;font-size:2.5cqw;color:var(--mute)}
+.leaf input{text-align:center;font-family:"Caveat",cursive;font-size:4cqw;color:var(--pen);height:5cqw}
+</style>
+<div id="hi" hidden style="max-width:520px;margin:10px auto 0;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--c3);font-size:.92rem;line-height:1.45;color:var(--ink);position:relative;margin-left:14px;margin-right:14px">
+ <b style="font-family:'Great Vibes',cursive;font-weight:400;font-size:1.7rem">Bem-vinda ao seu livro!</b><br>Toque nos espaços para escrever e na foto para escolher da galeria. Tudo fica salvo sozinho neste aparelho. Arraste para o lado para virar a página.<br><span style="color:var(--mute)">Dica: no navegador, toque em compartilhar e em "Adicionar à Tela de Início" para abrir o livro como um app.</span>
+ <button id="hix" style="position:absolute;top:6px;right:8px;width:40px;height:40px;font-size:1.1rem" aria-label="Fechar">✕</button></div>
+<main class="deck" id="deck"></main>
+<p class="pn" id="pn"></p>
+
+<style>
+.tools{max-width:520px;margin:10px auto 40px;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{height:46px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-family:"Baloo 2",sans-serif;font-weight:600}
+.btn.l{background:#fff;color:var(--ink);border:1px solid var(--c3)}
+.msg{width:100%;text-align:center;font-size:.85rem;color:var(--mute)}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(30,20,25,.3);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.box{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px 28px;max-height:84vh;overflow:auto}
+.box h2{font-family:"Baloo 2",sans-serif;font-size:1.5rem;margin:0}
+.grp{font-family:"Baloo 2",sans-serif;font-size:.78rem;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;margin:14px 4px 4px}
+.it{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 6px;border-bottom:1px solid var(--c2);text-align:left}
+.it .ok{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--c3)}
+.it .ok.y{background:var(--c3)}
+.del{display:block;margin:8px auto 0;min-height:44px;padding:0 14px;font-size:.82rem;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.rs{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--c3);font-size:.82rem}
+.sty{width:100%;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--mute)}
+.sty button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--c3);background:#fff}
+.sty button[data-cor][aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.sty button:not([data-cor])[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* ===== estilo elegante (padrão) ===== */
+.e-eleg{--cv:"Dancing Script",cursive;--cvw:500;--cvs:.86;--sf:"Cormorant Garamond",Georgia,serif}
+.e-eleg .bar .t{font-family:var(--cv);font-weight:var(--cvw);font-size:calc(1.7rem * var(--cvs))}
+.e-eleg .btn{font-family:"Jost",sans-serif;font-weight:500;letter-spacing:.02em}
+.e-eleg .sheet{background:#fffcf8!important;background-image:none!important}
+.e-eleg .sheet::before{content:"";position:absolute;inset:3.4cqw 3.4cqw 3.4cqw 7cqw;border:.22cqw solid var(--a);border-radius:.8cqw;pointer-events:none;z-index:1}
+.e-eleg .sheet::after{content:"";position:absolute;width:44cqw;height:44cqw;border-radius:50%;background:var(--a);opacity:.28;right:-14cqw;bottom:-14cqw;pointer-events:none}
+.e-eleg .in{z-index:2;padding:7cqw 7cqw 6.4cqw 11cqw}
+.e-eleg .wire i{height:1.1cqw}
+.e-eleg .lab{background:none;transform:none;padding:0;max-width:74cqw}
+.e-eleg .lab h2{font-family:var(--cv);font-weight:var(--cvw);font-size:calc(8.6cqw * var(--cvs));line-height:1.05}
+.e-eleg .lab small{font-family:var(--sf);font-size:2.5cqw;letter-spacing:.24em;text-transform:uppercase;opacity:.7;margin-top:.6cqw}
+.e-eleg .lab::after{content:"";display:block;width:9cqw;height:.22cqw;background:var(--a);margin:1.6cqw auto 0;filter:saturate(1.6) brightness(.92)}
+.e-eleg .pol{background:none;padding:0;box-shadow:none;transform:none;width:52cqw;margin-top:3.4cqw}
+.e-eleg .ph{border-radius:26cqw 26cqw 1cqw 1cqw;background:var(--a);box-shadow:0 0 0 1.3cqw #fffcf8,0 0 0 1.52cqw var(--a)}
+.e-eleg .ph .em{font-family:var(--sf);font-style:italic;font-size:3.6cqw;color:var(--ink)}
+.e-eleg .ph .em b{font-family:var(--cv);font-style:normal;font-weight:var(--cvw);font-size:6cqw}
+.e-eleg .cap{font-family:var(--sf);font-style:italic;font-weight:500;font-size:3.6cqw;padding:3cqw 0 1cqw}
+.e-eleg .nt{background:none;border:0;box-shadow:none;padding:1cqw 1cqw 0}
+.e-eleg .fd{border-bottom:.2cqw solid var(--l22)}
+.e-eleg .fd label,.e-eleg .tl{font-family:var(--sf);font-weight:600;font-size:2.3cqw;letter-spacing:.18em;text-transform:uppercase;opacity:.72}
+.e-eleg .fd input,.e-eleg .ta{font-family:var(--sf);font-style:italic;font-weight:500;font-size:4.5cqw}
+.e-eleg .ta{background:repeating-linear-gradient(transparent 0 5.8cqw,var(--l18) 5.8cqw 6cqw)}
+.e-eleg .big .nt{margin-top:4cqw}
+.e-eleg .stk{background:#fffcf8;border:.22cqw solid var(--a);box-shadow:none;transform:none;width:15cqw;height:15cqw;right:auto;left:9.4cqw;top:44cqw;font-family:var(--sf);font-size:2.1cqw;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.e-eleg .stk input{font-family:var(--sf);font-style:italic;font-size:3.4cqw;letter-spacing:0;text-transform:none;width:12cqw}
+.e-eleg .ill{width:9cqw;height:9cqw;right:6cqw;bottom:6cqw;opacity:.75;filter:none}
+.e-eleg .cover .kk,.e-eleg .cover .sb{font-family:var(--sf);font-size:3cqw;letter-spacing:.3em;text-transform:uppercase;font-weight:500}
+.e-eleg .cover .nm input{font-family:var(--cv);font-weight:var(--cvw);font-size:calc(14cqw * var(--cvs));height:17cqw}
+.e-eleg .cover .pol{border-radius:0;width:52cqw}
+.e-eleg .cover .pol .ph{border-radius:999px}
+.e-eleg .cover .nb input{font-family:var(--sf);font-style:italic;font-size:4.6cqw;border-bottom:.22cqw solid var(--a)}
+.e-eleg .cover .ill{opacity:.8}
+.e-eleg .leaf{background:#fffcf8;border:.22cqw solid var(--a);border-radius:1.2cqw}
+.e-eleg .leaf label{font-family:var(--sf);font-size:2cqw;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.e-eleg .leaf input{font-family:var(--sf);font-style:italic;font-size:3.6cqw}
+.cover.gem .pol{width:40cqw}
+.e-eleg .cover.gem .nm input{font-size:calc(11cqw * var(--cvs));height:13cqw}
+.cover.gem .in{justify-content:flex-start;padding-top:9cqw}
+.cover.gem .ill[style*="right:50%"]{display:none}
+.e-eleg.f-fraunces{--cv:"Fraunces",Georgia,serif;--cvw:500;--cvs:.72}
+.e-eleg.f-fraunces .lab h2,.e-eleg.f-fraunces .cover .nm input,.e-eleg.f-fraunces .bar .t{font-style:italic}
+.e-eleg.f-dancing{--cv:"Dancing Script",cursive;--cvw:500;--cvs:.86}
+.e-eleg.f-sacramento{--cv:"Sacramento",cursive;--cvw:400;--cvs:1.05}
+.e-eleg.f-alex{--cv:"Alex Brush",cursive;--cvw:400;--cvs:.95}
+#print{position:fixed;left:-10000px;top:0;width:600px}
+</style>
+<div class="tools"><button class="btn" id="pdf">Baixar o livro em PDF</button><button class="btn l" id="idx2">Sumário</button><div class="sty" role="group" aria-label="Cor do livro"><span>Cor:</span><button data-cor="rosa" aria-label="Rosa" title="Rosa" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f2c6cf"></button><button data-cor="verde" aria-label="Verde" title="Verde" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#bfe3d2"></button><button data-cor="azul" aria-label="Azul" title="Azul" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#c9dcee"></button><button data-cor="lilas" aria-label="Lilás" title="Lilás" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#dccfec"></button><button data-cor="amarelo" aria-label="Amarelo" title="Amarelo" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f3e3b0"></button><button data-cor="pessego" aria-label="Pêssego" title="Pêssego" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f6d4c1"></button><button data-cor="areia" aria-label="Areia" title="Areia" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#e6dccf"></button></div>
+<div class="sty" role="group" aria-label="Bebê"><span>Bebê:</span><button data-bebe="menina">Menina</button><button data-bebe="menino">Menino</button></div>
+<div class="sty" role="group" aria-label="Gêmeos"><span>Gêmeos:</span><button data-bebe="gem-meninas">Duas meninas</button><button data-bebe="gem-casal">Casal</button><button data-bebe="gem-meninos">Dois meninos</button></div>
+<div class="sty" role="group" aria-label="Letra dos títulos"><span>Letra:</span><button data-fonte="dancing" style="font-family:'Dancing Script';font-size:1.1rem">Manuscrita</button><button data-fonte="alex" style="font-family:'Alex Brush';font-size:1.25rem">Caligrafia</button><button data-fonte="sacramento" style="font-family:'Sacramento';font-size:1.3rem">Delicada</button><button data-fonte="fraunces" style="font-family:'Fraunces';font-style:italic">Clássica</button></div>
+<div class="sty" role="group" aria-label="Estilo do livro"><span>Estilo do livro:</span><button data-sty="eleg" aria-pressed="true">Elegante</button><button data-sty="fun" aria-pressed="false">Divertido</button></div><p class="msg" id="msg">Todas as páginas têm o mesmo tamanho (15 × 20 cm) para imprimir e encadernar.</p>
+<div class="sty"><button id="bk">Salvar cópia de segurança</button><button id="rs">Restaurar cópia</button></div>
+<p class="msg">Seu livro fica salvo neste aparelho, no navegador. Faça uma cópia de segurança de vez em quando e, se trocar de celular, é só restaurar.</p><input type="file" id="rsf" accept="application/json,.json" hidden></div>
+<div class="ov" id="ov" role="dialog" aria-label="Sumário"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Sumário</h2><button class="ib" id="cx" aria-label="Fechar">✕</button></div><div id="list"></div></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div id="print" aria-hidden="true"></div>
+<div class="ov" id="dlg" role="alertdialog" aria-labelledby="dq"><div class="box" style="text-align:center"><h2 id="dq"></h2><p id="dt" style="color:var(--mute);margin:8px 0 16px"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn l" id="dn">Cancelar</button><button class="btn" id="dy" style="background:#b4505f"></button></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* páginas: id, grupo, título, subtítulo, legenda da foto (null = sem foto), campos, texto, tipo */
+const P=[];const A=(id,g,t,s,cap,f,tx,ty)=>P.push({id,g,t,s,cap,f:f||[],tx,ty:ty||(cap===null?'big':'p')});
+A('capa','Início','','','',[],'', 'cover');
+A('dedic','Início','Dedicatória','','',null,'Para você, com todo o amor','big');P[1].cap=null;
+A('antes','Antes de você chegar','Antes de você chegar','','nós antes de você',[],'Como era a nossa vida e o que sonhávamos para você');
+A('pais','Antes de você chegar','Sobre os seus pais','','mamãe e papai',['Mamãe','Papai','Nos conhecemos em','Juntos desde'],'Nossa história');
+A('descoberta','Antes de você chegar','A descoberta','','o teste positivo',['Data','Como descobrimos','Quem soube primeiro'],'O que sentimos');
+A('gravidos','Antes de você chegar','Estamos grávidos!','','a notícia',['Data','Como contamos'],'Reações da família');
+A('barriga','Antes de você chegar','Dentro da barriga da mamãe','','meu ultrassom',['Data','Com semanas'],'Os primeiros movimentos');
+A('menina','Antes de você chegar','Menina ou menino?','','a revelação',['Data','Com semanas','Palpites'],'Como foi a revelação');
+A('nome','Antes de você chegar','A escolha do seu nome','','',['Outros nomes pensados','Quem escolheu'],'Por que escolhemos o seu nome',null);P[P.length-1].cap=null;P[P.length-1].ty='big';
+A('cha','Antes de você chegar','Um lindo presente','chá de bebê','meu chá de bebê',['Data','Onde'],'Presentes e pessoas especiais');
+A('ola','Olá, mundo!','Olá, mundo!','uma nova vida maravilhosa começa','minha primeira foto',['Data','Hora','Peso','Altura','Maternidade'],'');
+A('nasci','Olá, mundo!','O grande dia chegou!','quando eu nasci','o grande dia',['Cidade','Médico(a)','Signo'],'Como foi o dia em que eu nasci');
+A('pareco','Olá, mundo!','Me pareço com…','','olha eu aqui',['Olhos','Cabelo','Nariz','Sorriso'],'');
+A('maos','Olá, mundo!','Essas são as minhas mãozinhas!','','carimbo das mãozinhas',['Data'],'');
+A('pes','Olá, mundo!','Esses são os meus pezinhos!','','carimbo dos pezinhos',['Data'],'');
+A('lembr','Olá, mundo!','Minhas lembranças','','pulseirinha e mechinha de cabelo',[],'O que guardamos de você');
+A('visitas','Olá, mundo!','Primeiras visitas','','quem veio me conhecer',[],'Quem veio e o que trouxe');
+A('recados','Olá, mundo!','Recadinhos das visitas','deixe aqui a sua mensagem','',null,'Escreva o seu recado e assine o seu nome','big');P[P.length-1].cap=null;
+A('saida','Olá, mundo!','Saída da maternidade','','indo para casa',['Data','Minha roupinha','Quem foi me buscar'],'');
+A('lar','Olá, mundo!','Meu lar, minha casa','','meu cantinho',['Data','Cidade'],'Os primeiros dias em casa');
+A('msgmae','Olá, mundo!','Mensagem da mamãe','','',null,'Escreva aqui','big');P[P.length-1].cap=null;
+A('msgpai','Olá, mundo!','Mensagem do papai','','',null,'Escreva aqui','big');P[P.length-1].cap=null;
+A('familia','Olá, mundo!','Minha família','','quem me ama',['Mamãe','Papai','Irmã(o)','Avós'],'Recados da família');
+A('avos','Olá, mundo!','Meus avós','','com os vovôs e as vovós',['Avó materna','Avô materno','Avó paterna','Avô paterno'],'O que eles dizem de mim');
+A('arvore','Olá, mundo!','Árvore genealógica','','',[],'','tree');P[P.length-1].cap=null;
+A('momentos','Primeiros momentos','Primeiros momentos','','',[],'Tudo o que vivemos nas primeiras semanas','big');P[P.length-1].cap=null;
+A('curios','Primeiros momentos','Curiosidades e primeiras vezes','','',null,'Manias, apelidos, coisas engraçadas e primeiras vezes','big');P[P.length-1].cap=null;
+[['cordao','Quem cuidou do meu cordão umbilical','Quem'],['unhas','Quem cortou minhas unhas pela primeira vez','Quem'],['fralda','Quem trocou minha fralda pela primeira vez','Quem'],
+ ['banho','Meu primeiro banho','Quem me deu'],['sorriso','Meu primeiro sorriso','Para quem'],['passeio','Meu primeiro passeio','Onde'],['viagem','Minha primeira viagem','Para onde'],
+ ['movim','Primeiros movimentos','O que fiz'],['engat','Quem me viu engatinhar pela primeira vez','Quem'],['passos','Meus primeiros passinhos','Quem me viu andar'],
+ ['fruta','Minha primeira frutinha','Qual foi'],['papinha','Minha primeira papinha','Qual foi'],['palavra','Minhas primeiras palavrinhas','Qual foi'],['pediatra','Minha primeira ida ao pediatra','Pediatra'],
+ ['dente','Meus primeiros dentinhos','Qual nasceu primeiro'],['cabelo','Meu primeiro corte de cabelo','Onde'],['praia','Minha primeira aventura na praia','Onde'],['piscina','Minha primeira vez na piscina','Onde'],['escola','Meu primeiro dia na escola','Escola'],['diamaes','Meu primeiro Dia das Mães','Presente'],['diapais','Meu primeiro Dia dos Pais','Presente'],['pascoa','Minha primeira Páscoa','Onde'],['natal','Meu primeiro Natal','Onde'],['anonovo','Meu primeiro Ano Novo','Onde']]
+ .forEach(([id,t,k])=>A(id,'Primeiros momentos',t,'','',['Data',k],'Como foi'));
+for(let m=1;m<=12;m++){A('mes'+m,'Mesversários','Estou com '+m+(m>1?' meses':' mês'),'','meu '+m+'º mesversário',['Data','Peso','Medida','Gosto de','Não gosto de'],'Eu já sei… e curiosidades')}
+for(let y=1;y<=5;y++){A('ano'+y,'Aniversários','Meu '+(y===1?'primeiro':y+'º')+' aniversário',y+(y>1?' aninhos':' aninho'),'minha festa',['Data','Peso','Medida','Gosto de','Não gosto de'],'Eu já sei, curiosidades e um breve relato')}
+for(let n=1;n<=4;n++){if(n<=2)A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');else{A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',null,'Escreva o que quiser','big');P[P.length-1].cap=null}}
+A('amor','Para sempre','Escrito com amor','','',null,'Uma carta para você ler quando crescer','big');P[P.length-1].cap=null;
+/* ===== versões contadas por outra pessoa (vovó, vovô, dinda, dindo) ===== */
+const QUEM=window.QUEM||'';
+const QV={'avo-f':{n:'Vovó',a:'a',sou:'vovó',pap:'avó'},'avo-m':{n:'Vovô',a:'o',sou:'vovô',pap:'avô'},'dinda':{n:'Dinda',a:'a',sou:'dinda',pap:'madrinha'},'dindo':{n:'Dindo',a:'o',sou:'dindo',pap:'padrinho'}}[QUEM];
+if(QV){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length-1].ty='big'};const casa='a casa d'+QV.a+' '+QV.sou,avo=QUEM.startsWith('avo');
+ A('capa','Início','','','',[],'','cover');
+ big('dedic','Início','Dedicatória','','',null,'Para você, com todo o amor');
+ if(!avo)A('convite','Antes de você chegar','O convite','para ser '+(QV.a==='a'?'sua':'seu')+' '+QV.sou,'o dia do convite',['Data','Como fui convidad'+QV.a],'Minha reação');
+ A('soube','Antes de você chegar',avo?'Quando eu soube que ia ser '+QV.sou:'Quando eu soube de você','','o dia da notícia',['Data','Quem me contou','Onde eu estava'],'O que eu senti');
+ A('espera','Antes de você chegar','Esperando por você','','a barriga da mamãe',[],'O que eu fiz enquanto você não chegava');
+ if(avo)A('paisbebes','Antes de você chegar','Quando seus pais eram bebês','histórias que só '+(QV.a==='a'?'a':'o')+' '+QV.sou+' sabe','eles pequenininhos',['Primeira palavra','Apelido de criança'],'Como eles eram quando pequenos');
+ else A('paisdinda','Antes de você chegar','Eu e os seus pais','','nós de longa data',['Conheço a mamãe desde','Conheço o papai desde'],'Nossa história');
+ A('conheci','Olá, mundo!','O dia em que te conheci','','nós dois',['Data','Onde'],'O que eu senti');
+ A('colo','Olá, mundo!','A primeira vez no meu colo','','no colo d'+QV.a+' '+QV.sou,['Data'],'Como foi');
+ A('pareco','Olá, mundo!','Pra mim, você se parece com…','','olha você aqui',['Olhos','Cabelo','Nariz','Sorriso'],'');
+ A('apelido','Olá, mundo!','O apelido que eu te dei','','',['Apelido'],'Por que eu te chamo assim');
+ A('presente','Olá, mundo!','O primeiro presente que te dei','','o presente',['Data','O que era'],'Por que escolhi');
+ if(!avo)A('batizado','Olá, mundo!','O seu batizado','','nós no batizado',['Data','Local'],'Como foi');
+ [['banho','O primeiro banho que te dei'],['passeio','Nosso primeiro passeio juntos'],['dormiu','A primeira vez que você dormiu na casa d'+QV.a+' '+QV.sou],['natal','Nosso primeiro Natal juntos']].concat(avo?[['diaavos','Meu primeiro Dia dos Avós']]:[]).forEach(([id,t])=>A(id,'Nós dois',t,'','',['Data'],'Como foi'));
+ A('brincar','Nós dois','Nossas brincadeiras favoritas','','brincando juntos',[],'Do que a gente mais gosta de fazer');
+ big('cancao','Nós dois','A canção que eu canto pra você','',null,null,'A letra e quando eu canto');
+ if(avo){big('receita','Nós dois','Uma receita da família','',null,['Receita'],'Ingredientes e modo de fazer');big('tradicoes','Nós dois','Tradições da nossa família','',null,null,'O que a nossa família faz junto há gerações')}
+ else big('promessas','Nós dois','Minhas promessas de '+QV.sou,'',null,null,'O que eu prometo pra você');
+ A('momentos','Nós dois','Nossos momentos','','',[],'Tudo o que já vivemos juntos','big');P[P.length-1].cap=null;
+ for(let y=1;y<=5;y++)A('ano'+y,'Aniversários','Seu '+(y===1?'primeiro':y+'º')+' aniversário',y+(y>1?' aninhos':' aninho'),'nós na sua festa',['Data','Presente que te dei'],'Como foi');
+ big('sonho','Para sempre','O que eu sonho pra você','',null,null,'Escreva aqui');
+ big('conselhos','Para sempre','Conselhos d'+QV.a+' '+QV.sou,'',null,null,'Para você guardar no coração');
+ for(let n=1;n<=2;n++)A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');
+ big('amor','Para sempre','Escrito com amor','',null,null,'Uma carta para você ler quando crescer');
+}
+const ILLN={
+lion:'<svg viewBox="0 0 64 64"><g fill="#f2c29b" stroke="S" stroke-width="2">'+[0,40,80,120,160,200,240,280,320].map(a=>`<circle cx="${32+17*Math.cos(a*Math.PI/180)}" cy="${34+17*Math.sin(a*Math.PI/180)}" r="9"/>`).join('')+'</g><circle cx="32" cy="34" r="15" fill="#f9dcc0" stroke="S" stroke-width="2"/><circle cx="26" cy="31" r="1.8" fill="S"/><circle cx="38" cy="31" r="1.8" fill="S"/><path d="M29 37h6l-3 3z" fill="#e9a0a8" stroke="S" stroke-width="1.2"/><path d="M28 42q4 3 8 0" fill="none" stroke="S" stroke-width="1.5"/><circle cx="23" cy="37" r="2.5" fill="#f4b9c1"/><circle cx="41" cy="37" r="2.5" fill="#f4b9c1"/></svg>',
+giraffe:'<svg viewBox="0 0 64 64"><path d="M26 60V30q-2-12 6-16 8 4 6 16v30z" fill="#f6dba9" stroke="S" stroke-width="2"/><ellipse cx="32" cy="16" rx="10" ry="8" fill="#f6dba9" stroke="S" stroke-width="2"/><path d="M27 8V3M37 8V3" stroke="S" stroke-width="2"/><circle cx="27" cy="3" r="2" fill="#e9b97c"/><circle cx="37" cy="3" r="2" fill="#e9b97c"/><circle cx="28" cy="15" r="1.5" fill="S"/><circle cx="36" cy="15" r="1.5" fill="S"/><circle cx="30" cy="36" r="3" fill="#e9b97c"/><circle cx="34" cy="46" r="3.5" fill="#e9b97c"/><circle cx="29" cy="54" r="2.5" fill="#e9b97c"/></svg>',
+elephant:'<svg viewBox="0 0 64 64"><ellipse cx="20" cy="28" rx="11" ry="13" fill="#f3c6cf" stroke="S" stroke-width="2"/><circle cx="36" cy="30" r="16" fill="#e9dde3" stroke="S" stroke-width="2"/><path d="M44 36q10 2 8 14-1 4-5 2 2-8-5-10" fill="#e9dde3" stroke="S" stroke-width="2"/><circle cx="40" cy="26" r="1.8" fill="S"/><circle cx="44" cy="32" r="2.5" fill="#f4b9c1"/></svg>',
+leaf:'<svg viewBox="0 0 64 64"><path d="M12 54C12 26 30 10 54 10c0 26-18 44-42 44z" fill="#d8e3c4" stroke="S" stroke-width="2"/><path d="M12 54L44 22M24 42h10M32 34h8M22 44v-10M30 36v-8" fill="none" stroke="S" stroke-width="1.6"/></svg>',
+sun:'<svg viewBox="0 0 64 64"><g stroke="S" stroke-width="2" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<path d="M${32+20*Math.cos(a*Math.PI/180)} ${32+20*Math.sin(a*Math.PI/180)}L${32+27*Math.cos(a*Math.PI/180)} ${32+27*Math.sin(a*Math.PI/180)}"/>`).join('')+'</g><circle cx="32" cy="32" r="14" fill="#f9dcb8" stroke="S" stroke-width="2"/><circle cx="27" cy="31" r="1.5" fill="S"/><circle cx="37" cy="31" r="1.5" fill="S"/><path d="M28 36q4 3 8 0" fill="none" stroke="S" stroke-width="1.5"/></svg>',
+heart:'<svg viewBox="0 0 64 64"><path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#f4b9c1" stroke="S" stroke-width="2"/></svg>'};
+const ILLJ={
+gem:'<svg viewBox="0 0 64 64"><path d="M14 24l8-12h20l8 12-18 28z" fill="#bfe6d4" stroke="S" stroke-width="2" stroke-linejoin="round"/><path d="M14 24h36M22 12l6 12 4 28 4-28 6-12M28 24l4-12 4 12" fill="none" stroke="S" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 22l4-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+emerald:'<svg viewBox="0 0 64 64"><path d="M22 8h20l12 12v24L42 56H22L10 44V20z" fill="#9fd3bf" stroke="S" stroke-width="2" stroke-linejoin="round"/><path d="M26 16h12l8 8v16l-8 8H26l-8-8V24z" fill="#c7ebdc" stroke="S" stroke-width="1.4"/><path d="M24 22l4-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+sparkle:'<svg viewBox="0 0 64 64"><path d="M32 6q3 20 22 26-19 6-22 26-3-20-22-26 19-6 22-26z" fill="#e3f4ea" stroke="S" stroke-width="2" stroke-linejoin="round"/><path d="M50 8q1 6 7 8-6 2-7 8-1-6-7-8 6-2 7-8z" fill="#bfe6d4" stroke="S" stroke-width="1.4"/></svg>',
+crown:'<svg viewBox="0 0 64 64"><path d="M10 46l-2-26 14 12 10-18 10 18 14-12-2 26z" fill="#e8f3d6" stroke="S" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="46" width="44" height="7" rx="2" fill="#cfe9de" stroke="S" stroke-width="2"/><circle cx="32" cy="38" r="4" fill="#9fd3bf" stroke="S" stroke-width="1.4"/></svg>',
+heartgem:'<svg viewBox="0 0 64 64"><path d="M32 54L8 26l8-12h10l6 8 6-8h10l8 12z" fill="#bfe6d4" stroke="S" stroke-width="2" stroke-linejoin="round"/><path d="M8 26h48M16 14l8 12 8 28 8-28 8-12M26 14l6 12 6-12" fill="none" stroke="S" stroke-width="1.3"/></svg>',
+cloud:'<svg viewBox="0 0 64 64"><path d="M18 46a10 10 0 0 1 0-20 14 14 0 0 1 27-3 11 11 0 0 1 3 23z" fill="#fff" stroke="S" stroke-width="2"/><circle cx="26" cy="36" r="1.6" fill="S"/><circle cx="38" cy="36" r="1.6" fill="S"/><path d="M29 40q3 3 6 0" fill="none" stroke="S" stroke-width="1.6"/></svg>'};
+
+const COR=(()=>{try{return localStorage.getItem('livro-cor-avo-m')||'rosa'}catch(e){return 'rosa'}})();
+const TH=['verde','lilas'].includes(COR)?'jade':'nahla';
+const PS={rose:'#f2c6cf',peach:'#f6d4c1',butter:'#f3e3b0',sage:'#c6e0cc',blue:'#c9dcee',lilac:'#dccfec',mint:'#bfe3d2',sand:'#e6dccf'};
+const DOM={rosa:'rose',verde:'mint',azul:'blue',lilas:'lilac',amarelo:'butter',pessego:'peach',areia:'sand'}[COR]||'rose';
+const OUT=['peach','sage','blue','butter','lilac','rose','mint'].filter(k=>k!==DOM&&!(DOM==='mint'&&k==='sage'));
+const ACC=[0,1,2,3,4].flatMap(n=>[DOM,OUT[n%OUT.length]]).map(k=>PS[k]);
+function fonte(v){v=['dancing','alex','sacramento','fraunces'].includes(v)?v:'dancing';['dancing','alex','sacramento','fraunces'].forEach(k=>document.body.classList.toggle('f-'+k,k===v));document.querySelectorAll('[data-fonte]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fonte===v))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fonte]');if(!b)return;info.fonte=b.dataset.fonte;fonte(info.fonte);queue('_info')});
+function sty(v){v=v==='fun'?'fun':'eleg';document.body.classList.toggle('e-eleg',v==='eleg');document.querySelectorAll('[data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===v))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sty]');if(!b)return;info.estilo=b.dataset.sty;sty(info.estilo);queue('_info')});
+const ILL=Object.fromEntries(Object.entries(TH==='jade'?ILLJ:ILLN).map(([k,v])=>[k,v.replace(/S"/g,getComputedStyle(document.body).getPropertyValue('--ink').trim()+'"')]));
+const IL=Object.keys(ILL);
+const ID=s=>s.normalize('NFD').replace(/[^a-z0-9]/gi,'').toLowerCase();
+/* ===== armazenamento no próprio aparelho (IndexedDB) ===== */
+const IDB=new Promise((ok,no)=>{const r=indexedDB.open('livro-do-bebe-avo-m',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('fotos')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=async(st,mode,fn)=>{const d=await IDB;return new Promise((ok,no)=>{const t=d.transaction(st,mode),o=t.objectStore(st);const q=fn(o);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
+const URLS={};const PU=id=>URLS[id]||'';
+const LOCAL={
+ db:{doc:p=>({get:async()=>{const v=await tx('kv','readonly',o=>o.get(p));return{exists:v!==undefined,data:()=>v}},set:v=>tx('kv','readwrite',o=>o.put(v,p))}),
+  collection:c=>({get:async()=>{const keys=await tx('kv','readonly',o=>o.getAllKeys());const docs=[];for(const k of keys){if(String(k).startsWith(c+'/')){const v=await tx('kv','readonly',o=>o.get(k));docs.push({id:k.slice(c.length+1),data:()=>v})}}return{docs}}})},
+ assets:{upload:async b=>{const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await tx('fotos','readwrite',o=>o.put(b,id));URLS[id]=URL.createObjectURL(b);return{id}}},
+ dl:{save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}};
+async function loadFotos(){const keys=await tx('fotos','readonly',o=>o.getAllKeys());for(const k of keys){if(URLS[k])continue;const b=await tx('fotos','readonly',o=>o.get(k));if(b)URLS[k]=URL.createObjectURL(b)}}
+let db=null,assets=null,dl=null,D={},info={nome:'',nasc:'',ocultas:[],art:'da'},timers={},dirty={},loaded=false;
+const WIRE='<div class="wire" aria-hidden="true">'+'<i></i>'.repeat(12)+'</div>';
+function photo(p){const d=D[p.id]||{};const img=d.foto?`<img src="${PU(d.foto)}" alt="Foto" loading="lazy"><span class="chg">trocar</span>`:`<span class="em"><span><b>toque aqui</b>para pôr a foto</span></span>`;
+ return `<div class="pol"><button class="ph" data-ph="${p.id}" aria-label="Adicionar foto">${img}</button>${p.ty==='cover'?'':`<div class="cap">${esc(p.cap||'')}</div>`}</div>`}
+const fd=(p,f,k)=>`<div class="fd"><label for="${p.id}-${ID(k)}">${esc(k)}</label><input id="${p.id}-${ID(k)}" data-pg="${p.id}" data-k="${esc(k)}" value="${esc(f[k]||'')}"></div>`;
+function page(p,i){const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
+ if(p.ty==='cover')return `<section class="pg cover${info.gemeos?' gem':''}"><div class="sheet p1" style="--a:${ACC[0]}">${WIRE}<div class="in"><p class="kk">o livro ${esc(art())}</p><div class="nm"><input id="nome" value="${esc(info.nome)}" placeholder="Nome" aria-label="Nome do bebê"></div>${info.gemeos?`<p class="kk" style="margin:-1cqw 0">e</p><div class="nm"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê"></div>`:''}${QV?`<p class="kk" style="margin:1.2cqw 0 .5cqw">contado ${QV.a==='a'?'pela':'pelo'} ${QV.n}</p>`:''}${photo(p)}<p class="sb">${info.gemeos?'nascemos em':'nasci em'}</p><div class="nb"><input id="nasc" value="${esc(info.nasc)}" placeholder="dia, mês e ano" aria-label="Data de nascimento"></div></div><span class="ill" style="left:10cqw;top:4cqw;right:auto;bottom:auto">${ILL[IL[3]]}</span><span class="ill" style="top:4cqw;bottom:auto">${ILL[IL[4]]}</span><span class="ill" style="right:50%;margin-right:-8cqw;width:16cqw;height:16cqw">${ILL[IL[0]]}</span></div></section>`;
+ const sub=[p.bb?((p.bb===1?info.nome:info.nome2)||('bebê '+p.bb)):'',p.s||''].filter(Boolean).join(' · ');
+ const head=`<div class="lab"><h2>${esc(p.t)}</h2>${sub?`<small>${esc(sub)}</small>`:''}</div>`;
+ const dt=p.f.includes('Data'),rest=p.f.filter(k=>k!=='Data');
+ const stk=dt?`<label class="stk"><span>no dia<input id="${p.id}-data" data-pg="${p.id}" data-k="Data" value="${esc(f.Data||'')}" placeholder="__/__/__" aria-label="Data"></span></label>`:'';
+ const ill=`<span class="ill">${ILL[IL[i%IL.length]]}</span>`;
+ if(p.ty==='tree'){let li=0;const t=(k)=>`<div class="leaf" style="--a:${ACC[(li++)%ACC.length]}"><label for="${p.id}-${ID(k)}">${esc(k)}</label><input id="${p.id}-${ID(k)}" data-pg="${p.id}" data-k="${esc(k)}" value="${esc(f[k]||'')}"></div>`;
+  return `<section class="pg"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}<div class="tree"><div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Bisavó','Bisavô','Bisavó ','Bisavô '].map(t).join('')}</div><div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Avó materna','Avô materno','Avó paterna','Avô paterno'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr 1fr;padding:0 8cqw">${['Mamãe','Papai'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr;padding:0 22cqw">${t('Eu')}</div></div></div>${ill}</div></section>`}
+ if(p.ty==='big'){return `<section class="pg big"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}<div class="nt">${rest.length?`<div class="fg">${rest.map(k=>fd(p,f,k)).join('')}</div>`:''}<span class="tl">${esc(p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}">${esc(f._t||'')}</textarea></div></div>${ill}</div></section>`}
+ const lines=p.tx?(rest.length>2?2:rest.length?3:5):0;
+ return `<section class="pg"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}${photo(p)}
+ ${rest.length||p.tx?`<div class="nt">${rest.length?`<div class="fg">${rest.slice(0,4).map(k=>fd(p,f,k)).join('')}</div>`:''}${p.tx?`<span class="tl">${esc(p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}" style="height:${lines*6}cqw">${esc(f._t||'')}</textarea>`:''}</div>`:''}</div>${stk}${ill}</div></section>`}
+/* mesversário/aniversário têm 5 campos: mostra os 4 primeiros fora a data */
+const TW=['ola','nasci','pareco','maos','pes','lembr','mes1','mes2','mes3','mes4','mes5','mes6','mes7','mes8','mes9','mes10','mes11','mes12','ano1','ano2','ano3','ano4','ano5'];
+const ALL=()=>P.flatMap(p=>info.gemeos&&TW.includes(p.id)?[{...p,bb:1},{...p,id:p.id+'-b',bb:2}]:[p]);
+const VP=()=>ALL().filter(p=>!(info.ocultas||[]).includes(p.id));
+function art(){return info.art||'da'}
+function nomes(){return info.gemeos?[info.nome,info.nome2].filter(Boolean).join(' e '):info.nome}
+function tt(){const n=nomes();return (n?'Livro '+art()+' '+n:'Meu livro')+(QV?' · contado '+(QV.a==='a'?'pela':'pelo')+' '+QV.n:'')}
+function render(){const v=VP();$('deck').innerHTML=v.map(page).join('');
+ [...$('deck').children].forEach((sec,i)=>{if(v[i].ty==='cover')return;const b=document.createElement('button');b.className='del';b.dataset.del=v[i].id;b.textContent='excluir esta página';sec.appendChild(b)});$('ttl').textContent=tt();pn()}
+function st(t){$('st').textContent=t}
+function cur(){return Math.round($('deck').scrollLeft/$('deck').clientWidth)}
+function pn(){$('pn').textContent='página '+(cur()+1)+' de '+VP().length}
+$('deck').addEventListener('scroll',()=>{clearTimeout(pn.t);pn.t=setTimeout(pn,80)},{passive:true});
+function goTo(i){i=Math.max(0,Math.min(VP().length-1,i));$('deck').children[i]?.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})}
+$('pv').onclick=()=>goTo(cur()-1);$('nx').onclick=()=>goTo(cur()+1);
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowLeft')goTo(cur()-1);if(e.key==='ArrowRight')goTo(cur()+1)});
+function queue(id){dirty[id]=1;st('…');clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(id),700)}
+async function save(id){if(!dirty[id])return;if(!loaded){timers[id]=setTimeout(()=>save(id),1500);return}delete dirty[id];
+ try{if(id==='_info')await db.doc('album/info').set({...info});else await db.doc('paginas/'+id).set(JSON.parse(JSON.stringify(D[id])));st('salvo')}catch(e){dirty[id]=1;st('não salvou')}}
+addEventListener('pagehide',()=>Object.keys(dirty).forEach(save));
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='nome'||t.id==='nome2'){info[t.id]=t.value;$('ttl').textContent=tt();queue('_info');return}
+ if(t.id==='nasc'){info.nasc=t.value;queue('_info');return}
+ const id=t.dataset.pg;if(!id)return;D[id]=D[id]||{};D[id].f=D[id].f||{};D[id].f[t.dataset.k]=t.value;queue(id)});
+let target=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;if(!assets){st('fotos indisponíveis');return}target=b.dataset.ph;$('file').value='';$('file').click()});
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1600,s=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.88)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+$('file').addEventListener('change',async()=>{const f=$('file').files[0],id=target;if(!f||!id)return;const el=document.querySelector(`[data-ph="${id}"]`);el?.classList.add('busy');st('enviando…');
+ try{let b;try{b=await shrink(f)}catch(_){b=f}const r=await assets.upload(b);D[id]=D[id]||{};D[id].foto=r.id;if(el)el.innerHTML=`<img src="${PU(r.id)}" alt="Foto"><span class="chg">trocar</span>`;dirty[id]=1;await save(id)}catch(e){st('foto não enviada')}el?.classList.remove('busy')});
+function idx(){let g='',h='';VP().forEach((p,i)=>{if(p.g!==g){g=p.g;h+=`<p class="grp">${esc(g)}</p>`}const d=D[p.id]||{};const done=p.ty==='cover'?!!info.nome:!!(d.foto||Object.values(d.f||{}).some(Boolean));
+ h+=`<button class="it" data-go="${i}"><span>${p.ty==='cover'?'Capa':esc(p.t)}</span><span class="ok ${done?'y':''}"></span></button>`});const oc=ALL().filter(p=>(info.ocultas||[]).includes(p.id));if(oc.length){h+=`<p class="grp">Páginas excluídas</p>`;oc.forEach(p=>{h+=`<div class="it"><span style="opacity:.6">${esc(p.t)}</span><button class="rs" data-rs="${p.id}">restaurar</button></div>`})}
+ $('list').innerHTML=h;$('ov').classList.add('on')}
+$('idx').onclick=idx;$('idx2').onclick=idx;$('cx').onclick=()=>$('ov').classList.remove('on');
+$('ov').addEventListener('click',e=>{const r=e.target.closest('[data-rs]');if(r){info.ocultas=(info.ocultas||[]).filter(x=>x!==r.dataset.rs);queue('_info');const i=cur();render();$('deck').scrollLeft=i*$('deck').clientWidth;idx();return}
+if(e.target.id==='ov')$('ov').classList.remove('on');const b=e.target.closest('[data-go]');if(b){$('ov').classList.remove('on');goTo(+b.dataset.go)}});
+/* excluir página: confirma 2 vezes */
+let delId=null,step=0;
+function ask(){const p=ALL().find(x=>x.id===delId)||{t:''};$('dq').textContent=step===1?`Excluir a página "${p.t}"?`:'Tem certeza mesmo?';
+ $('dt').textContent=step===1?'Ela sai do livro e do PDF. As fotos e o que você escreveu ficam guardados.':'Confirme de novo para não excluir por engano. Você pode restaurar depois pelo Sumário.';
+ $('dy').textContent=step===1?'Sim, excluir':'Sim, tenho certeza';$('dlg').classList.add('on');$('dn').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;delId=b.dataset.del;step=1;ask()});
+$('dn').onclick=()=>{$('dlg').classList.remove('on');delId=null};
+$('dy').onclick=()=>{if(step===1){step=2;ask();return}const i=cur();info.ocultas=[...new Set([...(info.ocultas||[]),delId])];$('dlg').classList.remove('on');queue('_info');render();$('deck').scrollLeft=Math.min(i,VP().length-1)*$('deck').clientWidth;pn();st('página excluída')};
+/* menina, menino e gêmeos */
+const BEBE={menina:['da',false],menino:['do',false],'gem-meninas':['das',true],'gem-casal':['de',true],'gem-meninos':['dos',true]};
+function bebeAtual(){return Object.keys(BEBE).find(k=>BEBE[k][0]===art()&&BEBE[k][1]===!!info.gemeos)||'menina'}
+function marcaBebe(){const k=bebeAtual();document.querySelectorAll('[data-bebe]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bebe===k))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bebe]');if(!b)return;const [a,g]=BEBE[b.dataset.bebe];info.art=a;info.gemeos=g;queue('_info');const i=cur();render();$('deck').scrollLeft=Math.min(i,VP().length-1)*$('deck').clientWidth;marcaBebe()});
+try{if(!localStorage.getItem('livro-hi-avo-m'))$('hi').hidden=false}catch(_){}
+$('hix').onclick=()=>{$('hi').hidden=true;try{localStorage.setItem('livro-hi-avo-m','1')}catch(_){}};
+/* cor do livro */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cor]');if(!b)return;try{localStorage.setItem('livro-cor-avo-m',b.dataset.cor)}catch(_){}location.reload()});
+/* cópia de segurança */
+const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+$('bk').onclick=async()=>{const m=$('msg');m.textContent='Preparando a cópia…';try{const kv={},fotos={};
+ for(const k of await tx('kv','readonly',o=>o.getAllKeys()))kv[k]=await tx('kv','readonly',o=>o.get(k));
+ for(const k of await tx('fotos','readonly',o=>o.getAllKeys()))fotos[k]=await b64(await tx('fotos','readonly',o=>o.get(k)));
+ const data=new Blob([JSON.stringify({v:1,cor:localStorage.getItem('livro-cor-avo-m')||'rosa',kv,fotos})],{type:'application/json'});
+ await LOCAL.dl.save({filename:'copia-livro-'+(nomes()||'bebe').toLowerCase().replace(/[^a-z0-9]+/gi,'-')+'.json',data});m.textContent='Cópia salva! Guarde esse arquivo no Google Drive, no iCloud ou no WhatsApp.'}catch(e){m.textContent='Não consegui fazer a cópia agora.'}};
+$('rs').onclick=()=>{$('rsf').value='';$('rsf').click()};
+$('rsf').addEventListener('change',async()=>{const f=$('rsf').files[0];if(!f)return;const m=$('msg');try{const j=JSON.parse(await f.text());if(!j.kv)throw 0;
+ for(const k in j.kv)await tx('kv','readwrite',o=>o.put(j.kv[k],k));
+ for(const k in j.fotos){const b=await (await fetch(j.fotos[k])).blob();await tx('fotos','readwrite',o=>o.put(b,k))}
+ try{localStorage.setItem('livro-cor-avo-m',['rosa','verde','azul','lilas','amarelo','pessego','areia'].includes(j.cor)?j.cor:'rosa')}catch(_){}m.textContent='Livro restaurado!';setTimeout(()=>location.reload(),600)}catch(e){m.textContent='Esse arquivo não é uma cópia do livro.'}});
+/* PDF para imprimir */
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+$('pdf').onclick=async()=>{const b=$('pdf'),m=$('msg');b.disabled=true;
+ try{m.textContent='Preparando as páginas…';
+  if(!window.html2canvas)await load('../../js/html2canvas.min.js');
+  if(!window.jspdf)await load('../../js/jspdf.umd.min.js');
+  const pr=$('print');const pdf=new window.jspdf.jsPDF({unit:'mm',format:[150,200]});
+  const sheets=[...document.querySelectorAll('#deck .sheet')];/* só as páginas visíveis */
+  for(let i=0;i<sheets.length;i++){m.textContent='Montando a página '+(i+1)+' de '+sheets.length+'…';
+   const c=sheets[i].cloneNode(true);c.style.width='600px';c.style.boxShadow='none';c.style.borderRadius='0';
+   c.querySelectorAll('.wire,.chg,.em').forEach(x=>x.remove());
+   const src=sheets[i].querySelectorAll('input,textarea'),dst=c.querySelectorAll('input,textarea');
+   dst.forEach((x,k)=>{const v=src[k].value,dv=document.createElement('div');dv.className=x.className;dv.setAttribute('style',(x.getAttribute('style')||'')+';white-space:pre-wrap;overflow:hidden');dv.style.cssText+=getComputedStyle(src[k]).textAlign==='center'?';text-align:center':'';dv.textContent=v;if(x.tagName==='INPUT'){dv.style.fontFamily=getComputedStyle(src[k]).fontFamily;dv.style.fontSize=parseFloat(getComputedStyle(src[k]).fontSize)*600/sheets[i].clientWidth+'px';dv.style.color=getComputedStyle(src[k]).color;dv.style.minHeight='1em'}if(x.tagName==='TEXTAREA'){const lc=document.body.classList.contains('e-eleg')?'var(--l18)':'var(--c1)';dv.style.backgroundImage=`linear-gradient(transparent 34.6px,${lc} 34.6px)`;dv.style.backgroundSize='100% 36px';dv.style.backgroundRepeat='repeat';dv.style.lineHeight='36px';if(!dv.style.height)dv.style.minHeight=src[k].offsetHeight*600/sheets[i].clientWidth+'px'}x.replaceWith(dv)});
+   pr.innerHTML='';const wr=document.createElement('section');wr.className=sheets[i].parentNode.className;wr.style.cssText='padding:0;margin:0;width:600px';wr.appendChild(c);pr.appendChild(wr);await new Promise(r=>setTimeout(r,60));
+   const cv=await window.html2canvas(c,{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false});
+   if(i)pdf.addPage([150,200]);pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,150,200)}
+  pr.innerHTML='';m.textContent='Salvando o PDF…';
+  const blob=pdf.output('blob'),name=(nomes()?tt():'Livro do bebê')+'.pdf';
+  if(dl){await dl.save({filename:name,data:blob});m.textContent='Pronto! Seu livro foi salvo em PDF.'}else m.textContent='O download não está disponível neste aparelho.';
+ }catch(e){m.textContent='Não consegui gerar o PDF agora. Tente de novo.'}b.disabled=false};
+render();
+(async()=>{db=LOCAL.db;assets=LOCAL.assets;dl=LOCAL.dl;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ const cor=(()=>{try{return localStorage.getItem('livro-cor-avo-m')||'rosa'}catch(e){return 'rosa'}})();document.querySelectorAll('[data-cor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cor===cor));
+ st('abrindo…');
+ try{await loadFotos();const [a,q]=await Promise.all([db.doc('album/info').get(),db.collection('paginas').get()]);
+  if(a.exists)info={...info,...a.data()};sty(info.estilo);fonte(info.fonte);marcaBebe();q.docs.forEach(s=>{D[s.id]=JSON.parse(JSON.stringify(s.data()))});loaded=true;const i=cur();render();$('deck').scrollLeft=i*$('deck').clientWidth;st('')}catch(e){loaded=true;st('erro ao abrir')}})();
+}
+</script>
+</body>
+</html>

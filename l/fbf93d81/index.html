@@ -219,6 +219,35 @@ for(let m=1;m<=12;m++){A('mes'+m,'Mesversários','Estou com '+m+(m>1?' meses':' 
 for(let y=1;y<=5;y++){A('ano'+y,'Aniversários','Meu '+(y===1?'primeiro':y+'º')+' aniversário',y+(y>1?' aninhos':' aninho'),'minha festa',['Data','Peso','Medida','Gosto de','Não gosto de'],'Eu já sei, curiosidades e um breve relato')}
 for(let n=1;n<=4;n++){if(n<=2)A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');else{A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',null,'Escreva o que quiser','big');P[P.length-1].cap=null}}
 A('amor','Para sempre','Escrito com amor','','',null,'Uma carta para você ler quando crescer','big');P[P.length-1].cap=null;
+/* ===== versões contadas por outra pessoa (vovó, vovô, dinda, dindo) ===== */
+const QUEM=window.QUEM||'';
+const QV={'avo-f':{n:'Vovó',a:'a',sou:'vovó',pap:'avó'},'avo-m':{n:'Vovô',a:'o',sou:'vovô',pap:'avô'},'dinda':{n:'Dinda',a:'a',sou:'dinda',pap:'madrinha'},'dindo':{n:'Dindo',a:'o',sou:'dindo',pap:'padrinho'}}[QUEM];
+if(QV){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length-1].ty='big'};const casa='a casa d'+QV.a+' '+QV.sou,avo=QUEM.startsWith('avo');
+ A('capa','Início','','','',[],'','cover');
+ big('dedic','Início','Dedicatória','','',null,'Para você, com todo o amor');
+ if(!avo)A('convite','Antes de você chegar','O convite','para ser '+(QV.a==='a'?'sua':'seu')+' '+QV.sou,'o dia do convite',['Data','Como fui convidad'+QV.a],'Minha reação');
+ A('soube','Antes de você chegar',avo?'Quando eu soube que ia ser '+QV.sou:'Quando eu soube de você','','o dia da notícia',['Data','Quem me contou','Onde eu estava'],'O que eu senti');
+ A('espera','Antes de você chegar','Esperando por você','','a barriga da mamãe',[],'O que eu fiz enquanto você não chegava');
+ if(avo)A('paisbebes','Antes de você chegar','Quando seus pais eram bebês','histórias que só '+(QV.a==='a'?'a':'o')+' '+QV.sou+' sabe','eles pequenininhos',['Primeira palavra','Apelido de criança'],'Como eles eram quando pequenos');
+ else A('paisdinda','Antes de você chegar','Eu e os seus pais','','nós de longa data',['Conheço a mamãe desde','Conheço o papai desde'],'Nossa história');
+ A('conheci','Olá, mundo!','O dia em que te conheci','','nós dois',['Data','Onde'],'O que eu senti');
+ A('colo','Olá, mundo!','A primeira vez no meu colo','','no colo d'+QV.a+' '+QV.sou,['Data'],'Como foi');
+ A('pareco','Olá, mundo!','Pra mim, você se parece com…','','olha você aqui',['Olhos','Cabelo','Nariz','Sorriso'],'');
+ A('apelido','Olá, mundo!','O apelido que eu te dei','','',['Apelido'],'Por que eu te chamo assim');
+ A('presente','Olá, mundo!','O primeiro presente que te dei','','o presente',['Data','O que era'],'Por que escolhi');
+ if(!avo)A('batizado','Olá, mundo!','O seu batizado','','nós no batizado',['Data','Local'],'Como foi');
+ [['banho','O primeiro banho que te dei'],['passeio','Nosso primeiro passeio juntos'],['dormiu','A primeira vez que você dormiu na casa d'+QV.a+' '+QV.sou],['natal','Nosso primeiro Natal juntos']].concat(avo?[['diaavos','Meu primeiro Dia dos Avós']]:[]).forEach(([id,t])=>A(id,'Nós dois',t,'','',['Data'],'Como foi'));
+ A('brincar','Nós dois','Nossas brincadeiras favoritas','','brincando juntos',[],'Do que a gente mais gosta de fazer');
+ big('cancao','Nós dois','A canção que eu canto pra você','',null,null,'A letra e quando eu canto');
+ if(avo){big('receita','Nós dois','Uma receita da família','',null,['Receita'],'Ingredientes e modo de fazer');big('tradicoes','Nós dois','Tradições da nossa família','',null,null,'O que a nossa família faz junto há gerações')}
+ else big('promessas','Nós dois','Minhas promessas de '+QV.sou,'',null,null,'O que eu prometo pra você');
+ A('momentos','Nós dois','Nossos momentos','','',[],'Tudo o que já vivemos juntos','big');P[P.length-1].cap=null;
+ for(let y=1;y<=5;y++)A('ano'+y,'Aniversários','Seu '+(y===1?'primeiro':y+'º')+' aniversário',y+(y>1?' aninhos':' aninho'),'nós na sua festa',['Data','Presente que te dei'],'Como foi');
+ big('sonho','Para sempre','O que eu sonho pra você','',null,null,'Escreva aqui');
+ big('conselhos','Para sempre','Conselhos d'+QV.a+' '+QV.sou,'',null,null,'Para você guardar no coração');
+ for(let n=1;n<=2;n++)A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');
+ big('amor','Para sempre','Escrito com amor','',null,null,'Uma carta para você ler quando crescer');
+}
 const ILLN={
 lion:'<svg viewBox="0 0 64 64"><g fill="#f2c29b" stroke="S" stroke-width="2">'+[0,40,80,120,160,200,240,280,320].map(a=>`<circle cx="${32+17*Math.cos(a*Math.PI/180)}" cy="${34+17*Math.sin(a*Math.PI/180)}" r="9"/>`).join('')+'</g><circle cx="32" cy="34" r="15" fill="#f9dcc0" stroke="S" stroke-width="2"/><circle cx="26" cy="31" r="1.8" fill="S"/><circle cx="38" cy="31" r="1.8" fill="S"/><path d="M29 37h6l-3 3z" fill="#e9a0a8" stroke="S" stroke-width="1.2"/><path d="M28 42q4 3 8 0" fill="none" stroke="S" stroke-width="1.5"/><circle cx="23" cy="37" r="2.5" fill="#f4b9c1"/><circle cx="41" cy="37" r="2.5" fill="#f4b9c1"/></svg>',
 giraffe:'<svg viewBox="0 0 64 64"><path d="M26 60V30q-2-12 6-16 8 4 6 16v30z" fill="#f6dba9" stroke="S" stroke-width="2"/><ellipse cx="32" cy="16" rx="10" ry="8" fill="#f6dba9" stroke="S" stroke-width="2"/><path d="M27 8V3M37 8V3" stroke="S" stroke-width="2"/><circle cx="27" cy="3" r="2" fill="#e9b97c"/><circle cx="37" cy="3" r="2" fill="#e9b97c"/><circle cx="28" cy="15" r="1.5" fill="S"/><circle cx="36" cy="15" r="1.5" fill="S"/><circle cx="30" cy="36" r="3" fill="#e9b97c"/><circle cx="34" cy="46" r="3.5" fill="#e9b97c"/><circle cx="29" cy="54" r="2.5" fill="#e9b97c"/></svg>',
@@ -263,7 +292,7 @@ function photo(p){const d=D[p.id]||{};const img=d.foto?`<img src="${PU(d.foto)}"
  return `<div class="pol"><button class="ph" data-ph="${p.id}" aria-label="Adicionar foto">${img}</button>${p.ty==='cover'?'':`<div class="cap">${esc(p.cap||'')}</div>`}</div>`}
 const fd=(p,f,k)=>`<div class="fd"><label for="${p.id}-${ID(k)}">${esc(k)}</label><input id="${p.id}-${ID(k)}" data-pg="${p.id}" data-k="${esc(k)}" value="${esc(f[k]||'')}"></div>`;
 function page(p,i){const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
- if(p.ty==='cover')return `<section class="pg cover${info.gemeos?' gem':''}"><div class="sheet p1" style="--a:${ACC[0]}">${WIRE}<div class="in"><p class="kk">o livro ${esc(art())}</p><div class="nm"><input id="nome" value="${esc(info.nome)}" placeholder="Nome" aria-label="Nome do bebê"></div>${info.gemeos?`<p class="kk" style="margin:-1cqw 0">e</p><div class="nm"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê"></div>`:''}${photo(p)}<p class="sb">${info.gemeos?'nascemos em':'nasci em'}</p><div class="nb"><input id="nasc" value="${esc(info.nasc)}" placeholder="dia, mês e ano" aria-label="Data de nascimento"></div></div><span class="ill" style="left:10cqw;top:4cqw;right:auto;bottom:auto">${ILL[IL[3]]}</span><span class="ill" style="top:4cqw;bottom:auto">${ILL[IL[4]]}</span><span class="ill" style="right:50%;margin-right:-8cqw;width:16cqw;height:16cqw">${ILL[IL[0]]}</span></div></section>`;
+ if(p.ty==='cover')return `<section class="pg cover${info.gemeos?' gem':''}"><div class="sheet p1" style="--a:${ACC[0]}">${WIRE}<div class="in"><p class="kk">o livro ${esc(art())}</p><div class="nm"><input id="nome" value="${esc(info.nome)}" placeholder="Nome" aria-label="Nome do bebê"></div>${info.gemeos?`<p class="kk" style="margin:-1cqw 0">e</p><div class="nm"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê"></div>`:''}${QV?`<p class="kk" style="margin:1.2cqw 0 .5cqw">contado ${QV.a==='a'?'pela':'pelo'} ${QV.n}</p>`:''}${photo(p)}<p class="sb">${info.gemeos?'nascemos em':'nasci em'}</p><div class="nb"><input id="nasc" value="${esc(info.nasc)}" placeholder="dia, mês e ano" aria-label="Data de nascimento"></div></div><span class="ill" style="left:10cqw;top:4cqw;right:auto;bottom:auto">${ILL[IL[3]]}</span><span class="ill" style="top:4cqw;bottom:auto">${ILL[IL[4]]}</span><span class="ill" style="right:50%;margin-right:-8cqw;width:16cqw;height:16cqw">${ILL[IL[0]]}</span></div></section>`;
  const sub=[p.bb?((p.bb===1?info.nome:info.nome2)||('bebê '+p.bb)):'',p.s||''].filter(Boolean).join(' · ');
  const head=`<div class="lab"><h2>${esc(p.t)}</h2>${sub?`<small>${esc(sub)}</small>`:''}</div>`;
  const dt=p.f.includes('Data'),rest=p.f.filter(k=>k!=='Data');
@@ -281,7 +310,7 @@ const ALL=()=>P.flatMap(p=>info.gemeos&&TW.includes(p.id)?[{...p,bb:1},{...p,id:
 const VP=()=>ALL().filter(p=>!(info.ocultas||[]).includes(p.id));
 function art(){return info.art||'da'}
 function nomes(){return info.gemeos?[info.nome,info.nome2].filter(Boolean).join(' e '):info.nome}
-function tt(){const n=nomes();return n?'Livro '+art()+' '+n:'Meu livro'}
+function tt(){const n=nomes();return (n?'Livro '+art()+' '+n:'Meu livro')+(QV?' · contado '+(QV.a==='a'?'pela':'pelo')+' '+QV.n:'')}
 function render(){const v=VP();$('deck').innerHTML=v.map(page).join('');
  [...$('deck').children].forEach((sec,i)=>{if(v[i].ty==='cover')return;const b=document.createElement('button');b.className='del';b.dataset.del=v[i].id;b.textContent='excluir esta página';sec.appendChild(b)});$('ttl').textContent=tt();pn()}
 function st(t){$('st').textContent=t}
