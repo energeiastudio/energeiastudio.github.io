@@ -12,7 +12,7 @@ const PRODUTOS={
 const LINKS={
  livro:'https://checkout.infinitepay.io/ora-coworking/kDEw1KbDUI',
  planner:'https://checkout.infinitepay.io/ora-coworking/YSZfBxqvhT',
- agenda:''
+ agenda:'https://checkout.infinitepay.io/ora-coworking/X9nlUchQN6'
 };
 const IG='https://ig.me/m/energeiastudio';
 function aviso(a,detalhe){
