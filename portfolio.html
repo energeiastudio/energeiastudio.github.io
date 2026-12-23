@@ -182,11 +182,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 </div></header>
 
 <main id="inicio"><section style="padding-top:150px"><div class="orbs"><i style="width:520px;height:520px;background:#c9a4ff;right:-160px;top:-120px;opacity:.25"></i></div><div class="wrap">
- <div class="head"><span class="label">portfólio</span><h2 style="font-size:clamp(2.6rem,6vw,4.4rem)">Projetos <span class="it">recentes</span></h2><p>Identidade, retratos, marketing para clínicas, sites, papelaria e peças gráficas.</p></div>
+ <div class="head"><span class="label">soluções digitais · portfólio</span><h2 style="font-size:clamp(2.6rem,6vw,4.4rem)">Projetos <span class="it">recentes</span></h2><p>Sites, identidades, marketing para clínicas, retratos de posicionamento e peças para redes.</p></div>
  <div class="tabs" id="tabs"></div>
  <div class="grid" id="grid"></div>
- <div class="head" style="margin:90px 0 28px"><span class="label">portfólio em vídeo</span><h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem)">Coberturas de eventos, filmes e <span class="it">vídeos de produto</span></h2></div>
- <div class="vid"><video src="video/energeia-portfolio-video.mp4" poster="img/studio/poster-energeia.jpg" controls playsinline preload="none"></video></div>
  <div style="margin-top:60px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn pri" data-wa="1" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/></svg>Pedir orçamento no Direct</a><a class="btn ghost" href="./">Voltar ao início</a></div>
 </div></section></main>
 
@@ -218,6 +216,9 @@ const S=[['Sites e landing pages','Sites elegantes, prontos para o celular e par
 ['Marketing para clínicas','Catálogos, materiais para pacientes, grupo VIP, jogos e campanhas de fidelização.']];
 (document.getElementById('svcs')||{}).innerHTML=S.map((s,i)=>`<article class="svc glass"><span class="n">${String(i+1).padStart(2,'0')} /</span><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
 const P=[
+['site','img/studio/p-ga-site.jpg','Dra. Gabrielle Aguiar','site pessoal','https://dragabrielleaguiar.com.br'],
+['site','img/studio/p-ora-site.jpg','ORA Coworking','site','https://oracoworking.github.io'],
+['site','img/studio/p-lari-site.jpg','Dra. Larissa Munhoz','site','https://dralarimunhoz.github.io'],
 ['id','img/studio/id-ora.jpg','ORA Coworking de Saúde','identidade completa'],
 ['id','img/studio/id-ga.jpg','Dra. Gabrielle Aguiar','identidade completa'],
 ['id','img/studio/id-lari.jpg','Dra. Larissa Munhoz','identidade completa'],
@@ -228,26 +229,23 @@ const P=[
 ['id','img/studio/cc-aurora-2.jpg','Maison Aurora','moda feminina · conceito'],
 ['id','img/studio/cc-grao.jpg','Grão Nobre','cafeteria · conceito'],
 ['id','img/studio/cc-sorria.jpg','Sorria','odontologia · conceito'],
-['ret',['img/studio/ba-ga-antes.jpg','img/studio/ba-ga-depois.jpg'],'Dra. Gabrielle Aguiar','posicionamento de marca'],
-['ret',['img/studio/ba-lari-antes.jpg','img/studio/ba-lari-depois.jpg'],'Dra. Larissa Munhoz','posicionamento de marca'],
-['ret',['img/studio/ba-jully-antes.jpg','img/studio/ba-jully-depois.jpg'],'Jully','retrato + currículo'],
 ['mkt','img/studio/mat-catalogo.jpg','Catálogo 2026','catálogo de procedimentos'],
 ['mkt','img/studio/mat-reserve.jpg','La Réserve','grupo VIP · convite por indicação'],
 ['mkt','img/studio/mat-jogo.jpg','Jogo de Natal','jogo com ranking no site'],
 ['mkt','img/studio/mat-lips.jpg','Lips & Toxina Day','campanha de stories'],
 ['mkt','img/studio/mat-ebook.jpg','E-book e orientações','materiais para alunas e pacientes'],
 ['mkt','img/studio/mat-antesdepois.jpg','Antes e depois','tratamento de imagem clínica'],
-['site','img/studio/p-ga-site.jpg','Dra. Gabrielle Aguiar','site pessoal','https://dragabrielleaguiar.com.br'],
-['site','img/studio/p-ora-site.jpg','ORA Coworking','site','https://oracoworking.github.io'],
-['site','img/studio/p-lari-site.jpg','Dra. Larissa Munhoz','site','https://dralarimunhoz.github.io'],
-['pap','img/studio/fis2-ga-mesa.jpg','Dra. Gabrielle Aguiar','cartão com QR Code'],
-['pap','img/studio/fis2-ora-mao.jpg','ORA Coworking','cartão com hot stamping'],
-['pap','img/studio/fis2-lari-bolsa.jpg','Dra. Larissa Munhoz','cartão de visita'],
+['ret',['img/studio/ba-ga-antes.jpg','img/studio/ba-ga-depois.jpg'],'Dra. Gabrielle Aguiar','posicionamento de marca'],
+['ret',['img/studio/ba-lari-antes.jpg','img/studio/ba-lari-depois.jpg'],'Dra. Larissa Munhoz','posicionamento de marca'],
+['ret',['img/studio/ba-jully-antes.jpg','img/studio/ba-jully-depois.jpg'],'Jully','retrato + currículo'],
 ['pec','img/studio/fly-renan.jpg','Renan Machado','flyer de serviços'],
 ['pec','img/studio/fly-ora-promo.jpg','ORA Coworking','campanha de lançamento'],
 ['pec','img/studio/fly-ora-openhouse.jpg','ORA Coworking','open house'],
-['pec','img/studio/ad-agarcu-flyer.jpg','Aganjú Assessorias','flyer de serviços']];
-const T=[['all','Tudo'],['id','Identidade'],['ret','Retratos'],['mkt','Marketing para clínicas'],['site','Sites'],['pap','Papelaria'],['pec','Peças gráficas']];
+['pec','img/studio/ad-agarcu-flyer.jpg','Aganjú Assessorias','flyer de serviços'],
+['pap','img/studio/fis2-ga-mesa.jpg','Dra. Gabrielle Aguiar','cartão com QR Code'],
+['pap','img/studio/fis2-ora-mao.jpg','ORA Coworking','cartão com hot stamping'],
+['pap','img/studio/fis2-lari-bolsa.jpg','Dra. Larissa Munhoz','cartão de visita']];
+const T=[['all','Tudo'],['site','Sites'],['id','Identidade'],['mkt','Marketing para clínicas'],['ret','Retratos'],['pec','Peças para redes'],['pap','Papelaria']];
 const grid=document.getElementById('grid');
 const FEAT=['ORA Coworking de Saúde|identidade completa','Dra. Larissa Munhoz|identidade completa','Catálogo 2026|catálogo de procedimentos','Moraes & Lins|advocacia · conceito','ORA Coworking|site','Grão Nobre|cafeteria · conceito'];
 const PL=grid.dataset.feat?P.filter(p=>FEAT.includes(p[2]+'|'+p[3])):P;

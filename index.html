@@ -257,12 +257,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 </div></div></section>
 
 <section id="digital"><div class="orbs"><i style="width:480px;height:480px;background:#7fd3f0;left:-160px;top:40px;opacity:.14"></i></div><div class="wrap rv">
- <div class="head"><span class="label">soluções digitais</span><h2>Também cuidamos da sua <span class="it">imagem</span></h2><p>Para profissionais, clínicas, marcas e eventos: identidade, sites, conteúdo e vídeo, com direção criativa, equipe e inteligência artificial trabalhando juntas.</p></div>
+ <div class="head"><span class="label">soluções digitais</span><h2>Também cuidamos da sua <span class="it">imagem</span></h2><p>Para profissionais, clínicas, marcas e eventos: sites, identidade e conteúdo, com direção criativa, equipe e inteligência artificial trabalhando juntas.</p></div>
  <div class="svcs" id="svcs"></div>
 </div></section>
 
 <section id="portfolio" style="padding-top:0"><div class="wrap rv">
- <div class="head"><span class="label">projetos recentes</span><h2><span class="it">Portfólio</span></h2><p>Alguns dos trabalhos que entregamos. Veja o portfólio completo, com vídeos, na página dedicada.</p></div>
+ <div class="head"><span class="label">projetos recentes</span><h2><span class="it">Portfólio</span></h2><p>Alguns dos trabalhos que entregamos. Veja todos na página do portfólio.</p></div>
  <div class="grid" id="grid" data-feat="1"></div>
  <div style="margin-top:30px"><a class="btn ghost" href="portfolio.html">Ver portfólio completo <span>→</span></a></div>
 </div></section>
@@ -315,6 +315,9 @@ const S=[['Sites e landing pages','Sites elegantes, prontos para o celular e par
 ['Marketing para clínicas','Catálogos, materiais para pacientes, grupo VIP, jogos e campanhas de fidelização.']];
 (document.getElementById('svcs')||{}).innerHTML=S.map((s,i)=>`<article class="svc glass"><span class="n">${String(i+1).padStart(2,'0')} /</span><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
 const P=[
+['site','img/studio/p-ga-site.jpg','Dra. Gabrielle Aguiar','site pessoal','https://dragabrielleaguiar.com.br'],
+['site','img/studio/p-ora-site.jpg','ORA Coworking','site','https://oracoworking.github.io'],
+['site','img/studio/p-lari-site.jpg','Dra. Larissa Munhoz','site','https://dralarimunhoz.github.io'],
 ['id','img/studio/id-ora.jpg','ORA Coworking de Saúde','identidade completa'],
 ['id','img/studio/id-ga.jpg','Dra. Gabrielle Aguiar','identidade completa'],
 ['id','img/studio/id-lari.jpg','Dra. Larissa Munhoz','identidade completa'],
@@ -325,26 +328,23 @@ const P=[
 ['id','img/studio/cc-aurora-2.jpg','Maison Aurora','moda feminina · conceito'],
 ['id','img/studio/cc-grao.jpg','Grão Nobre','cafeteria · conceito'],
 ['id','img/studio/cc-sorria.jpg','Sorria','odontologia · conceito'],
-['ret',['img/studio/ba-ga-antes.jpg','img/studio/ba-ga-depois.jpg'],'Dra. Gabrielle Aguiar','posicionamento de marca'],
-['ret',['img/studio/ba-lari-antes.jpg','img/studio/ba-lari-depois.jpg'],'Dra. Larissa Munhoz','posicionamento de marca'],
-['ret',['img/studio/ba-jully-antes.jpg','img/studio/ba-jully-depois.jpg'],'Jully','retrato + currículo'],
 ['mkt','img/studio/mat-catalogo.jpg','Catálogo 2026','catálogo de procedimentos'],
 ['mkt','img/studio/mat-reserve.jpg','La Réserve','grupo VIP · convite por indicação'],
 ['mkt','img/studio/mat-jogo.jpg','Jogo de Natal','jogo com ranking no site'],
 ['mkt','img/studio/mat-lips.jpg','Lips & Toxina Day','campanha de stories'],
 ['mkt','img/studio/mat-ebook.jpg','E-book e orientações','materiais para alunas e pacientes'],
 ['mkt','img/studio/mat-antesdepois.jpg','Antes e depois','tratamento de imagem clínica'],
-['site','img/studio/p-ga-site.jpg','Dra. Gabrielle Aguiar','site pessoal','https://dragabrielleaguiar.com.br'],
-['site','img/studio/p-ora-site.jpg','ORA Coworking','site','https://oracoworking.github.io'],
-['site','img/studio/p-lari-site.jpg','Dra. Larissa Munhoz','site','https://dralarimunhoz.github.io'],
-['pap','img/studio/fis2-ga-mesa.jpg','Dra. Gabrielle Aguiar','cartão com QR Code'],
-['pap','img/studio/fis2-ora-mao.jpg','ORA Coworking','cartão com hot stamping'],
-['pap','img/studio/fis2-lari-bolsa.jpg','Dra. Larissa Munhoz','cartão de visita'],
+['ret',['img/studio/ba-ga-antes.jpg','img/studio/ba-ga-depois.jpg'],'Dra. Gabrielle Aguiar','posicionamento de marca'],
+['ret',['img/studio/ba-lari-antes.jpg','img/studio/ba-lari-depois.jpg'],'Dra. Larissa Munhoz','posicionamento de marca'],
+['ret',['img/studio/ba-jully-antes.jpg','img/studio/ba-jully-depois.jpg'],'Jully','retrato + currículo'],
 ['pec','img/studio/fly-renan.jpg','Renan Machado','flyer de serviços'],
 ['pec','img/studio/fly-ora-promo.jpg','ORA Coworking','campanha de lançamento'],
 ['pec','img/studio/fly-ora-openhouse.jpg','ORA Coworking','open house'],
-['pec','img/studio/ad-agarcu-flyer.jpg','Aganjú Assessorias','flyer de serviços']];
-const T=[['all','Tudo'],['id','Identidade'],['ret','Retratos'],['mkt','Marketing para clínicas'],['site','Sites'],['pap','Papelaria'],['pec','Peças gráficas']];
+['pec','img/studio/ad-agarcu-flyer.jpg','Aganjú Assessorias','flyer de serviços'],
+['pap','img/studio/fis2-ga-mesa.jpg','Dra. Gabrielle Aguiar','cartão com QR Code'],
+['pap','img/studio/fis2-ora-mao.jpg','ORA Coworking','cartão com hot stamping'],
+['pap','img/studio/fis2-lari-bolsa.jpg','Dra. Larissa Munhoz','cartão de visita']];
+const T=[['all','Tudo'],['site','Sites'],['id','Identidade'],['mkt','Marketing para clínicas'],['ret','Retratos'],['pec','Peças para redes'],['pap','Papelaria']];
 const grid=document.getElementById('grid');
 const FEAT=['ORA Coworking de Saúde|identidade completa','Dra. Larissa Munhoz|identidade completa','Catálogo 2026|catálogo de procedimentos','Moraes & Lins|advocacia · conceito','ORA Coworking|site','Grão Nobre|cafeteria · conceito'];
 const PL=grid.dataset.feat?P.filter(p=>FEAT.includes(p[2]+'|'+p[3])):P;
