@@ -114,6 +114,11 @@ section{padding:110px 0;position:relative}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{font-family:var(--mono);font-size:.8rem;padding:11px 16px;border-radius:999px;border:1px solid var(--gb);background:var(--glass);transition:.2s}
 a.chip:hover{border-color:var(--gold);color:var(--gold2)}
+.agenda{margin-top:18px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;position:relative;overflow:hidden;border-color:rgba(214,176,112,.35)}
+.agenda h3{font-size:clamp(1.6rem,3vw,2.3rem);margin:12px 0 12px}
+.agenda p{color:var(--mute)}
+.agenda .chips{margin-top:4px}
+@media(max-width:860px){.agenda{grid-template-columns:1fr}}
 /* portfolio */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .tabs button{font-family:var(--mono);font-size:.78rem;padding:10px 16px;border-radius:999px;border:1px solid var(--gb);background:transparent;color:var(--mute);cursor:pointer;transition:.2s}
@@ -259,6 +264,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <section id="digital"><div class="orbs"><i style="width:480px;height:480px;background:#7fd3f0;left:-160px;top:40px;opacity:.14"></i></div><div class="wrap rv">
  <div class="head"><span class="label">soluções digitais</span><h2>Também cuidamos da sua <span class="it">imagem</span></h2><p>Para profissionais, clínicas, marcas e eventos: sites, identidade e conteúdo, com direção criativa, equipe e inteligência artificial trabalhando juntas.</p></div>
  <div class="svcs" id="svcs"></div>
+ <div class="agenda glass">
+  <div class="orbs"><i style="width:320px;height:320px;background:#d6b070;right:-100px;top:-120px;opacity:.22"></i></div>
+  <div style="position:relative"><span class="label">novo · agendas 2027</span><h3>Agendas personalizadas <span class="it">para o seu nicho</span></h3><p>Capa e miolo pensados para a sua rotina: horários, controle de clientes, finanças, metas e páginas especiais do seu ofício. Com o seu nome ou a sua marca.</p>
+  <div style="margin-top:22px"><a class="btn pri" data-wa="1" href="#">Quero a minha agenda</a></div></div>
+  <div class="chips" style="position:relative"><span class="chip">Saúde e estética</span><span class="chip">Advocacia</span><span class="chip">Terapeutas</span><span class="chip">Professores</span><span class="chip">Estudantes e concurseiros</span><span class="chip">Lideranças religiosas</span><span class="chip">Beleza e manicure</span><span class="chip">Empreendedoras</span><span class="chip">Empresas · brindes</span></div>
+ </div>
 </div></section>
 
 <section id="portfolio" style="padding-top:0"><div class="wrap rv">
