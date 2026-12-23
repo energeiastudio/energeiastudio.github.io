@@ -11,7 +11,7 @@ const PRODUTOS={
 /* Links fixos criados no app (Vendas → Checkout). Se existir, o botão vai direto para ele. */
 const LINKS={
  livro:'https://checkout.infinitepay.io/ora-coworking/kDEw1KbDUI',
- planner:'',
+ planner:'https://checkout.infinitepay.io/ora-coworking/YSZfBxqvhT',
  agenda:''
 };
 const IG='https://ig.me/m/energeiastudio';
