@@ -107,7 +107,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <p class="note" style="margin:-4px 0 14px;font-size:1.3rem;color:var(--ink)">Deixe essa lembrança para o seu filho.</p>
   <p class="lede">Abra no celular, toque na página e escreva. A foto sai da sua galeria, tudo fica salvo sozinho e, quando você quiser, o livro inteiro vira um PDF pronto para imprimir.</p>
   <div class="ctas"><a class="btn pri" data-buy href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Comprar agora · R$ 29,90</a><a class="btn gh" href="#por-dentro">Ver por dentro</a></div>
-  <p style="margin-top:12px;font-size:.88rem;color:var(--mute)">Pagamento por Pix ou cartão. Você recebe o acesso na hora, no seu e-mail.</p>
+  <p style="margin-top:12px;font-size:.88rem;color:var(--mute)">Pagamento seguro pela InfinitePay, no Pix ou no cartão. Logo depois, você já abre o seu livro.</p>
   <div class="swatch"><i style="background:var(--rose)"></i><i style="background:var(--mint)"></i><span>em rosa ou em verde, sempre com tons pastel</span></div>
  </div>
  <div class="pic"><img src="../img/digital/livro-hero.webp" alt="Capas do livro do bebê digital, uma rosa e uma verde, com o nome do bebê em letra cursiva" width="1400" height="1050"></div>
@@ -175,7 +175,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  <span class="k">dúvidas</span>
  <h2>Perguntas frequentes</h2>
  <div class="faq" style="text-align:left">
-  <details><summary>Como eu recebo o livro?</summary><p>Assim que o pagamento é aprovado, você recebe no seu e-mail o link do seu livro. É só abrir no celular e começar a preencher. Com Pix, chega na hora.</p></details>
+  <details><summary>Como eu recebo o livro?</summary><p>Assim que o pagamento é aprovado, você volta para uma página com o botão "Abrir meu livro". Salve esse link nos favoritos ou adicione à tela inicial do celular. Se precisar, é só chamar a gente no Direct que reenviamos.</p></details>
   <details><summary>Onde ficam salvas as fotos e o que eu escrevo?</summary><p>No seu próprio celular, com privacidade. Para não perder nada, o livro tem o botão "Salvar cópia de segurança": guarde a cópia no Google Drive, no iCloud ou no WhatsApp e, se trocar de aparelho, é só restaurar.</p></details>
   <details><summary>Precisa saber mexer em programa de edição?</summary><p>Não. É só tocar na página e escrever, como num caderno.</p></details>
   <details><summary>Posso imprimir?</summary><p>Sim. Quando quiser, você baixa o livro inteiro em PDF, já no tamanho 15 × 20 cm, e leva à gráfica de sua preferência.</p></details>
@@ -197,9 +197,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <footer><div class="wrap"><span><b style="letter-spacing:.2em;font-weight:500;color:var(--ink)">ENERGEIA</b> digital · produtos digitais e soluções para a sua marca</span><a href="https://www.instagram.com/energeiastudio" target="_blank" rel="noopener">@energeiastudio</a></div></footer>
 <a class="fab" data-buy href="#" aria-label="Comprar o livro do bebê por R$ 29,90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>R$ 29,90</a>
 <script>
-/* COLE AQUI o link de checkout da Kiwify do livro do bebê (ex.: https://pay.kiwify.com.br/XXXXXXX). Enquanto estiver vazio, o botão abre o Direct. */
-const CHECKOUT_LIVRO='';
-document.querySelectorAll('[data-buy]').forEach(a=>{a.href=CHECKOUT_LIVRO||'https://ig.me/m/energeiastudio';a.target='_blank';a.rel='noopener'});
+/* ===== PAGAMENTO · InfinitePay (Checkout Integrado) =====
+   Cole em IP_HANDLE a sua InfiniteTag, sem o $ (ex.: 'gabrielle-aguiar').
+   Enquanto estiver vazio, os botões de compra abrem o Direct do Instagram. */
+const IP_HANDLE='';
+const PRECO=2990; // em centavos: R$ 29,90
+const IG='https://ig.me/m/energeiastudio';
+async function comprar(a){
+ if(!IP_HANDLE){window.open(IG,'_blank','noopener');return}
+ const t=a.innerHTML;a.innerHTML='Abrindo o pagamento…';a.style.pointerEvents='none';
+ try{const r=await fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({handle:IP_HANDLE,order_nsu:'livro-'+Date.now().toString(36),redirect_url:new URL('obrigado-livro.html',location.href).href,itens:[{quantity:1,price:PRECO,description:'Livro do bebê digital'}]})});
+  const j=await r.json();if(j&&j.url){location.href=j.url;return}throw 0}
+ catch(e){a.innerHTML=t;a.style.pointerEvents='';window.open(IG,'_blank','noopener')}}
+document.querySelectorAll('[data-buy]').forEach(a=>{a.href='#comprar';a.addEventListener('click',e=>{e.preventDefault();comprar(a)})});
 const fab=document.querySelector('.fab');addEventListener('scroll',()=>fab.classList.toggle('on',scrollY>700),{passive:true});
 document.querySelectorAll('[data-ig]').forEach(a=>{a.href='https://ig.me/m/energeiastudio';a.target='_blank';a.rel='noopener'});</script>
 </body>
