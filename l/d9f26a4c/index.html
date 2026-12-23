@@ -206,7 +206,7 @@ A('pareco','Olá, mundo!','Me pareço com…','','olha eu aqui',['Olhos','Cabelo
 A('maos','Olá, mundo!','Essas são as minhas mãozinhas!','','carimbo das mãozinhas',['Data'],'');
 A('pes','Olá, mundo!','Esses são os meus pezinhos!','','carimbo dos pezinhos',['Data'],'');
 A('lembr','Olá, mundo!','Minhas lembranças','','pulseirinha e mechinha de cabelo',[],'O que guardamos de você');
-A('visitas','Olá, mundo!','Primeiras visitas','','quem veio me conhecer',[],'Quem veio e o que trouxe');
+A('visitas','Olá, mundo!','Primeiras visitas em casa','','quem veio me conhecer',['Data'],'Quem veio e o que trouxe');
 A('recados','Olá, mundo!','Recadinhos das primeiras visitas','de quem veio me conhecer','',null,'Escreva o seu recado e assine o seu nome','big');P[P.length-1].cap=null;
 A('saida','Olá, mundo!','Saída da maternidade','','indo para casa',['Data','Minha roupinha','Quem foi me buscar'],'');
 A('lar','Olá, mundo!','Meu lar, minha casa','','meu cantinho',['Data','Cidade'],'Os primeiros dias em casa');
@@ -231,7 +231,7 @@ A('amor','Para sempre','Escrito com amor','','',null,'Uma carta para você ler q
 (()=>{const INS=(after,arr)=>{const k=P.findIndex(p=>p.id===after);if(k<0)return;const st=P.length;arr.forEach(a=>{A(...a);if(a[7]==='big')P[P.length-1].cap=null});const nw=P.splice(st);P.splice(k+1,0,...nw)};
 const G1='Antes de você chegar',G2='Olá, mundo!',G3='Primeiros momentos';
 INS('barriga',[['desejos',G1,'Desejos e enjoos','','eu grávida',['Desejos','Enjoos'],'Como foi a gravidez']]);
-INS('cha',[['enxoval',G1,'Preparando o enxoval','','o enxoval',[],'O que preparamos para você'],['quarto',G1,'O seu quartinho','','o quartinho pronto',[],'Como ficou o seu cantinho'],['malinha',G1,'A malinha da maternidade','','a malinha pronta',['Data'],'O que levamos'],['cartaantes',G1,'Uma carta antes de você nascer','','',null,'Escreva aqui','big']]);
+INS('cha',[['enxoval',G1,'Preparando o enxoval','','o enxoval',[],'O que preparamos para você'],['quarto',G1,'O meu quartinho','','o quartinho pronto',[],'Como ficou o meu cantinho'],['malinha',G1,'A malinha da maternidade','','a malinha pronta',['Data'],'O que levamos'],['cartaantes',G1,'Uma carta antes de você nascer','','',null,'Escreva aqui','big']]);
 INS('nasci',[['primdia',G2,'Meu primeiro dia','','meu primeiro dia',['Data'],'Como foi'],['mundo',G2,'Como estava o mundo quando eu nasci','','',['Presidente do Brasil','Música do momento','Filme do momento','Preço do pão'],'Notícias e curiosidades da época','big']]);
 INS('lar',[['primnoite',G2,'Minha primeira noite em casa','','a primeira noite',['Data'],'Como foi']]);
 INS('avos',[['padrinhos',G2,'Meus padrinhos','','com a dinda e o dindo',['Madrinha','Padrinho'],'O que eles dizem de mim'],['batizado',G2,'Meu batizado','','o grande dia',['Data','Local'],'Como foi'],['pet',G2,'Meu bichinho de estimação','','nós dois',['Nome','Bichinho'],'Nossa amizade']]);
@@ -284,6 +284,10 @@ if(QV){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length-1
 /* ===== como se conheceram + dedicatórias ===== */
 if(!(typeof QV!=='undefined'&&QV)){const put=(after,list)=>{const st=P.length;list.forEach(a=>A(...a));const nw=P.splice(st);const k=P.findIndex(p=>p.id===after);P.splice(k<0?P.length:k+1,0,...nw)};
  {const k=P.findIndex(p=>p.id==='recados');if(k>=0){for(let n=3;n>=2;n--)P.splice(k+1,0,{...P[k],id:'recados'+n,s:'mais recadinhos'})}}
+ put('gravidos',[['primsaber','Antes de você chegar','Os primeiros a saber da gravidez','','a notícia',['Quem soube primeiro','Como contamos'],'Como cada um reagiu']]);
+ put('nasci',[['presentes','Olá, mundo!','Quem estava presente quando eu nasci','','o grande dia',['Na sala de parto','Esperando lá fora'],'Como foi esse momento']]);
+ {const k=P.findIndex(p=>p.id==='visitas');const st=P.length;A('maternidade','Olá, mundo!','Quem foi me visitar na maternidade','','minhas primeiras visitas',['Data'],'Quem veio e o que trouxe');const nw=P.splice(st);P.splice(k<0?P.length:k,0,...nw)}
+ {const mv=['visitas','recados','recados2','recados3'].map(id=>P.findIndex(p=>p.id===id)).filter(i=>i>=0);const pg=mv.map(i=>P[i]);for(const i of mv.sort((x,y)=>y-x))P.splice(i,1);const k=P.findIndex(p=>p.id==='primnoite');P.splice(k<0?P.length:k+1,0,...pg)}
  put('pais',[['conheceram','Antes de você chegar','Como a mamãe e o papai se conheceram','','nós dois',['Onde','Quando'],'Nossa história']]);
  const D8=[];for(let n=1;n<=8;n++)D8.push(['dedicat'+n,'Dedicatórias','Dedicatórias',n===1?'recados para você ler quando crescer':'','foto da dedicatória',['De','Data'],n===1?'Peça a amigos e familiares próximos que escrevam um recado para você ler quando tiver mais idade. Registre e adicione aqui':'O recado']);
  const k=P.findIndex(p=>p.id==='livre1');const st=P.length;D8.forEach(a=>A(...a));const nw=P.splice(st);P.splice(k<0?P.length:k,0,...nw)}
