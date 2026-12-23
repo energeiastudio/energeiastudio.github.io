@@ -105,6 +105,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .gemimgs{display:flex;gap:14px}.gemimgs img{width:50%;border-radius:8px;box-shadow:0 20px 34px -20px rgba(91,64,72,.6)}
 .gemimgs img:first-child{transform:rotate(-3deg)}.gemimgs img:last-child{transform:rotate(3deg)}
 @media(max-width:860px){.gem{grid-template-columns:1fr}}
+.deps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;text-align:left}
+.dep{position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px 30px 26px;margin:0}
+.dep .aspas{position:absolute;top:-6px;left:22px;font-family:var(--cv);font-size:5rem;line-height:1;color:#f2c6cf}
+.dep blockquote{margin:0;font-family:var(--sf);font-size:1.3rem;line-height:1.45;color:var(--ink)}
+.dep figcaption{margin-top:14px;font-size:.9rem;color:var(--mute)}.dep figcaption b{color:var(--ink);font-weight:500}
+@media(max-width:760px){.deps{grid-template-columns:1fr}}
 .story{max-width:780px;margin:auto;text-align:center}
 .story blockquote{font-family:var(--cv);font-size:clamp(2rem,5vw,2.8rem);line-height:1.25;margin:16px 0 14px;color:var(--ink)}
 .story .sig{color:var(--mute)}
@@ -216,11 +222,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  </ul>
 </div></section>
 
-<section style="padding-top:20px"><div class="wrap"><div class="story">
- <span class="k">por que eu criei</span>
- <blockquote>“Eu tenho o livro do bebê físico da minha filha e sei como é: a gente compra com tanto carinho e, na correria, ele fica pela metade. Eu queria um jeito de guardar tudo na hora, pelo celular, e ainda poder imprimir no final. Como não encontrei, eu criei.”</blockquote>
- <p class="sig">Gabrielle Aguiar · mãe e criadora do livro</p>
-</div></div></section>
+<section style="padding-top:20px"><div class="wrap center">
+ <span class="k">quem já usa</span>
+ <h2>O que estão dizendo</h2>
+ <div class="deps">
+  <figure class="dep"><span class="aspas" aria-hidden="true">“</span><blockquote>Genial! Eu estava me sentindo culpada por não ter tempo de imprimir fotos e completar o álbum do bebê e agora encontrei a solução perfeita. Depois que eu terminar de preencher, vou imprimir e guardar numa caixa personalizada para dar de presente para as minhas filhas.</blockquote><figcaption><b>Gabrielle</b> · mãe de duas meninas e criadora do livro</figcaption></figure>
+  <figure class="dep"><span class="aspas" aria-hidden="true">“</span><blockquote>Genial, estava procurando há tempos! Agora eu tenho um para as minhas netas e a minha filha tem os dela.</blockquote><figcaption><b>Mãe da Gabrielle</b> · avó coruja, foi ela quem deu a ideia do livro digital</figcaption></figure>
+ </div>
+</div></section>
 
 <section style="padding-top:10px"><div class="wrap"><div class="gift">
  <div><span class="k">um presente que fica</span><h2>Para o chá de bebê</h2><p class="lede">Um presente diferente, que a mamãe vai usar todos os dias e guardar para sempre. Dica: depois de imprimir, guarde o livro numa caixa de lembranças para entregar ao seu filho quando ele crescer.</p><div class="ctas"><a class="btn pri" data-buy="livro" href="#">Comprar para presentear</a></div></div>
