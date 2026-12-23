@@ -280,6 +280,11 @@ if(QV){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length-1
  for(let n=1;n<=2;n++)A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');
  big('amor','Para sempre','Escrito com amor','',null,null,'Uma carta para você ler quando crescer');
 }
+/* ===== como se conheceram + dedicatórias ===== */
+if(!(typeof QV!=='undefined'&&QV)){const put=(after,list)=>{const st=P.length;list.forEach(a=>A(...a));const nw=P.splice(st);const k=P.findIndex(p=>p.id===after);P.splice(k<0?P.length:k+1,0,...nw)};
+ put('pais',[['conheceram','Antes de você chegar','Como a mamãe e o papai se conheceram','','nós dois',['Onde','Quando'],'Nossa história']]);
+ const D8=[];for(let n=1;n<=8;n++)D8.push(['dedicat'+n,'Dedicatórias','Dedicatórias',n===1?'recados para você ler quando crescer':'','foto da dedicatória',['De','Data'],n===1?'Peça a amigos e familiares próximos que escrevam um recado para você ler quando tiver mais idade. Registre e adicione aqui':'O recado']);
+ const k=P.findIndex(p=>p.id==='livre1');const st=P.length;D8.forEach(a=>A(...a));const nw=P.splice(st);P.splice(k<0?P.length:k,0,...nw)}
 /* ===== mamãe e papai: uma página para cada ===== */
 if(!(typeof QV!=='undefined'&&QV)){[['dedic','Dedicatória da mamãe','Dedicatória do papai'],['cartaantes','Carta da mamãe antes de você nascer','Carta do papai antes de você nascer'],['amor','Escrito com amor pela mamãe','Escrito com amor pelo papai']].forEach(([id,tm,tp])=>{const k=P.findIndex(p=>p.id===id);if(k<0)return;P[k].t=tm;P.splice(k+1,0,{...P[k],id:id+'p',t:tp,f:[...P[k].f]})})}
 const ILLN={
