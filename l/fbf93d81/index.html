@@ -219,6 +219,20 @@ for(let m=1;m<=12;m++){A('mes'+m,'Mesversários','Estou com '+m+(m>1?' meses':' 
 for(let y=1;y<=5;y++){A('ano'+y,'Aniversários','Meu '+(y===1?'primeiro':y+'º')+' aniversário',y+(y>1?' aninhos':' aninho'),'minha festa',['Data','Peso','Medida','Gosto de','Não gosto de'],'Eu já sei, curiosidades e um breve relato')}
 for(let n=1;n<=4;n++){if(n<=2)A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');else{A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',null,'Escreva o que quiser','big');P[P.length-1].cap=null}}
 A('amor','Para sempre','Escrito com amor','','',null,'Uma carta para você ler quando crescer','big');P[P.length-1].cap=null;
+/* ===== páginas extras ===== */
+(()=>{const INS=(after,arr)=>{const k=P.findIndex(p=>p.id===after);if(k<0)return;const st=P.length;arr.forEach(a=>{A(...a);if(a[7]==='big')P[P.length-1].cap=null});const nw=P.splice(st);P.splice(k+1,0,...nw)};
+const G1='Antes de você chegar',G2='Olá, mundo!',G3='Primeiros momentos';
+const bm=[];for(let m=1;m<=9;m++)bm.push(['bm'+m,G1,'Barriga com '+m+(m>1?' meses':' mês'),'','a barriga da mamãe',['Data','Peso da mamãe'],'Como eu estava me sentindo']);
+INS('barriga',[...bm,['desejos',G1,'Desejos e enjoos','','eu grávida',['Desejos','Enjoos'],'Como foi a gravidez']]);
+INS('cha',[['enxoval',G1,'Preparando o enxoval','','o enxoval',[],'O que preparamos para você'],['quarto',G1,'O seu quartinho','','o quartinho pronto',[],'Como ficou o seu cantinho'],['malinha',G1,'A malinha da maternidade','','a malinha pronta',['Data'],'O que levamos'],['cartaantes',G1,'Uma carta antes de você nascer','','',null,'Escreva aqui','big']]);
+INS('nasci',[['primdia',G2,'Meu primeiro dia','','meu primeiro dia',['Data'],'Como foi'],['mundo',G2,'Como estava o mundo quando eu nasci','','',['Presidente do Brasil','Música do momento','Filme do momento','Preço do pão'],'Notícias e curiosidades da época','big']]);
+INS('lar',[['primnoite',G2,'Minha primeira noite em casa','','a primeira noite',['Data'],'Como foi']]);
+INS('avos',[['padrinhos',G2,'Meus padrinhos','','com a dinda e o dindo',['Madrinha','Padrinho'],'O que eles dizem de mim'],['batizado',G2,'Meu batizado','','o grande dia',['Data','Local'],'Como foi'],['pet',G2,'Meu bichinho de estimação','','nós dois',['Nome','Bichinho'],'Nossa amizade']]);
+INS('anonovo',[['rolar','Quando eu rolei pela primeira vez','Quem viu'],['sentar','Quando eu sentei sem apoio','Quem viu'],['mamar','Mamãe e eu: a amamentação','Até quando'],['sono','Como eu durmo','Como pego no sono'],['brinq','Meu brinquedo preferido','Qual é'],['musica','Minha música preferida','Qual é'],['carnaval','Meu primeiro Carnaval','Fantasia'],['diacri','Meu primeiro Dia das Crianças','Presente'],['junina','Minha primeira festa junina','Onde']].map(([id,t,k])=>[id,G3,t,'','',['Data',k],'Como foi']).concat([['vacinas',G3,'Minhas vacinas','','',['Pediatra'],'Vacinas, datas e como eu reagi','big'],['consultas',G3,'Minhas consultas','','',['Pediatra'],'Peso, altura e o que o pediatra disse','big']]));
+INS('ano5',[['crescer','Aniversários','Como eu cresci','altura e peso a cada ano','',['1 ano','2 anos','3 anos','4 anos','5 anos'],'Observações','big']]);
+const lv=[];for(let n=5;n<=8;n++)lv.push(n<=6?['livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser']:['livre'+n,'Páginas livres','Página livre','para usar como preferir','',null,'Escreva o que quiser','big']);
+for(let n=1;n<=3;n++)lv.push(['fav'+n,'Páginas livres','Minhas fotos favoritas','','uma foto especial',[],'Por que eu amo essa foto']);
+INS('livre4',lv)})();
 /* ===== versões contadas por outra pessoa (vovó, vovô, dinda, dindo) ===== */
 const QUEM=window.QUEM||'';
 const QV={'avo-f':{n:'Vovó',a:'a',sou:'vovó',pap:'avó'},'avo-m':{n:'Vovô',a:'o',sou:'vovô',pap:'avô'},'dinda':{n:'Dinda',a:'a',sou:'dinda',pap:'madrinha'},'dindo':{n:'Dindo',a:'o',sou:'dindo',pap:'padrinho'}}[QUEM];
@@ -236,15 +250,27 @@ if(QV){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length-1
  A('apelido','Olá, mundo!','O apelido que eu te dei','','',['Apelido'],'Por que eu te chamo assim');
  A('presente','Olá, mundo!','O primeiro presente que te dei','','o presente',['Data','O que era'],'Por que escolhi');
  if(!avo)A('batizado','Olá, mundo!','O seu batizado','','nós no batizado',['Data','Local'],'Como foi');
+ for(let m=1;m<=12;m++)A('vm'+m,'Seu primeiro ano','Você com '+m+(m>1?' meses':' mês'),'','nós dois',['Data','O que você já faz'],'O que vivemos juntos');
  [['banho','O primeiro banho que te dei'],['passeio','Nosso primeiro passeio juntos'],['dormiu','A primeira vez que você dormiu na casa d'+QV.a+' '+QV.sou],['natal','Nosso primeiro Natal juntos']].concat(avo?[['diaavos','Meu primeiro Dia dos Avós']]:[]).forEach(([id,t])=>A(id,'Nós dois',t,'','',['Data'],'Como foi'));
+ [['chamou','A primeira vez que você me chamou de '+QV.sou],['passo','O primeiro passinho que eu vi'],['palavra','A primeira palavrinha que eu ouvi'],['viagem','Nossa primeira viagem juntos'],['pascoa','Nossa primeira Páscoa juntos'],['carnaval','Nosso primeiro Carnaval juntos'],['junina','Nossa primeira festa junina'],['diacri','Seu primeiro Dia das Crianças comigo'],['anonovo','Nosso primeiro Ano Novo juntos'],['meuaniv','Meu aniversário com você']].forEach(([id,t])=>A(id,'Nós dois',t,'','',['Data'],'Como foi'));
+ A('comida','Nós dois','Nossa comida favorita','','',['Qual é'],'Quem prepara e quando a gente come');
+ big('lugares','Nós dois','Lugares que eu quero te levar','',null,null,'Escreva aqui');
  A('brincar','Nós dois','Nossas brincadeiras favoritas','','brincando juntos',[],'Do que a gente mais gosta de fazer');
  big('cancao','Nós dois','A canção que eu canto pra você','',null,null,'A letra e quando eu canto');
  if(avo){big('receita','Nós dois','Uma receita da família','',null,['Receita'],'Ingredientes e modo de fazer');big('tradicoes','Nós dois','Tradições da nossa família','',null,null,'O que a nossa família faz junto há gerações')}
  else big('promessas','Nós dois','Minhas promessas de '+QV.sou,'',null,null,'O que eu prometo pra você');
  A('momentos','Nós dois','Nossos momentos','','',[],'Tudo o que já vivemos juntos','big');P[P.length-1].cap=null;
  for(let y=1;y<=5;y++)A('ano'+y,'Aniversários','Seu '+(y===1?'primeiro':y+'º')+' aniversário',y+(y>1?' aninhos':' aninho'),'nós na sua festa',['Data','Presente que te dei'],'Como foi');
+ A('quemsou','Sobre mim','Quem sou eu','um pouco sobre '+(QV.a==='a'?'a sua':'o seu')+' '+QV.sou,'eu',['Nome','Nasci em','Cidade'],'Um pouco da minha história');
+ A('infancia','Sobre mim','Quando eu era criança','','eu pequenin'+(QV.a==='a'?'a':'o'),[],'Como era a minha infância');
+ if(avo)A('avosjuntos','Sobre mim','Seus avós','','vovó e vovô',['Juntos desde'],'Nossa história de amor');
+ A('familiaq','Sobre mim','Nossa família reunida','','todo mundo junto',[],'Quem é quem');
  big('sonho','Para sempre','O que eu sonho pra você','',null,null,'Escreva aqui');
  big('conselhos','Para sempre','Conselhos d'+QV.a+' '+QV.sou,'',null,null,'Para você guardar no coração');
+ big('carta15','Para sempre','Para os seus 15 anos','',null,null,'Uma carta para você abrir aos 15');
+ big('carta18','Para sempre','Para os seus 18 anos','',null,null,'Uma carta para você abrir aos 18');
+ for(let n=1;n<=3;n++)A('fav'+n,'Páginas livres','Nossas fotos favoritas','','uma foto especial',[],'Por que eu amo essa foto');
+ for(let n=3;n<=6;n++)A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');
  for(let n=1;n<=2;n++)A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');
  big('amor','Para sempre','Escrito com amor','',null,null,'Uma carta para você ler quando crescer');
 }
