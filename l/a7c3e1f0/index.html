@@ -26,6 +26,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,textarea{font:inherit;color:inherit;background:transparent;border:0;outline:none;width:100%;padding:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ed{outline:none;border-bottom:1px dashed rgba(0,0,0,.18);cursor:text;min-width:2em;display:inline-block}.ed:focus{border-bottom-color:currentColor;background:rgba(255,255,255,.5)}
 </style>
 </head>
 <body class="t-nahla e-eleg f-dancing">
@@ -320,16 +321,16 @@ const fd=(p,f,k)=>`<div class="fd"><label for="${p.id}-${ID(k)}">${esc(k)}</labe
 function page(p,i){const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
  if(p.ty==='cover')return `<section class="pg cover${info.gemeos?' gem':''}"><div class="sheet p1" style="--a:${ACC[0]}">${WIRE}<div class="in"><p class="kk">o livro ${esc(art())}</p><div class="nm"><input id="nome" value="${esc(info.nome)}" placeholder="Nome" aria-label="Nome do bebê"></div>${info.gemeos?`<p class="kk" style="margin:-1cqw 0">e</p><div class="nm"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê"></div>`:''}${QV?`<p class="kk" style="margin:1.2cqw 0 .5cqw">contado ${QV.a==='a'?'pela':'pelo'} ${QV.n}</p>`:''}${photo(p)}<p class="sb">${info.gemeos?'nascemos em':'nasci em'}</p><div class="nb"><input id="nasc" value="${esc(info.nasc)}" placeholder="dia, mês e ano" aria-label="Data de nascimento"></div></div><span class="ill" style="left:10cqw;top:4cqw;right:auto;bottom:auto">${ILL[IL[3]]}</span><span class="ill" style="top:4cqw;bottom:auto">${ILL[IL[4]]}</span><span class="ill" style="right:50%;margin-right:-8cqw;width:16cqw;height:16cqw">${ILL[IL[0]]}</span></div></section>`;
  const sub=[p.bb?((p.bb===1?info.nome:info.nome2)||('bebê '+p.bb)):'',p.s||''].filter(Boolean).join(' · ');
- const head=`<div class="lab"><h2>${esc(p.t)}</h2>${sub?`<small>${esc(sub)}</small>`:''}</div>`;
+ const ED=p.id.startsWith('livre');const head=`<div class="lab"><h2${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_h"`:''}>${esc(ED&&f._h||p.t)}</h2>${sub?`<small${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_s"`:''}>${esc(ED&&f._s||sub)}</small>`:''}</div>`;
  const dt=p.f.includes('Data'),rest=p.f.filter(k=>k!=='Data');
  const stk=dt?`<label class="stk"><span>no dia<input id="${p.id}-data" data-pg="${p.id}" data-k="Data" value="${esc(f.Data||'')}" placeholder="__/__/__" aria-label="Data"></span></label>`:'';
  const ill=`<span class="ill">${ILL[IL[i%IL.length]]}</span>`;
  if(p.ty==='tree'){let li=0;const t=(k)=>`<div class="leaf" style="--a:${ACC[(li++)%ACC.length]}"><label for="${p.id}-${ID(k)}">${esc(k)}</label><input id="${p.id}-${ID(k)}" data-pg="${p.id}" data-k="${esc(k)}" value="${esc(f[k]||'')}"></div>`;
   return `<section class="pg"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}<div class="tree"><div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Bisavó','Bisavô','Bisavó ','Bisavô '].map(t).join('')}</div><div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Avó materna','Avô materno','Avó paterna','Avô paterno'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr 1fr;padding:0 8cqw">${['Mamãe','Papai'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr;padding:0 22cqw">${t('Eu')}</div></div></div>${ill}</div></section>`}
- if(p.ty==='big'){return `<section class="pg big"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}<div class="nt">${rest.length?`<div class="fg">${rest.map(k=>fd(p,f,k)).join('')}</div>`:''}<span class="tl">${esc(p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}">${esc(f._t||'')}</textarea></div></div>${ill}</div></section>`}
+ if(p.ty==='big'){return `<section class="pg big"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}<div class="nt">${rest.length?`<div class="fg">${rest.map(k=>fd(p,f,k)).join('')}</div>`:''}<span class="tl${ED?' ed':''}"${ED?` contenteditable="true" spellcheck="false" data-pg="${p.id}" data-k="_l"`:''}>${esc(ED&&f._l||p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}">${esc(f._t||'')}</textarea></div></div>${ill}</div></section>`}
  const lines=p.tx?(rest.length>2?2:rest.length?3:5):0;
  return `<section class="pg"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}${photo(p)}
- ${rest.length||p.tx?`<div class="nt">${rest.length?`<div class="fg">${rest.slice(0,4).map(k=>fd(p,f,k)).join('')}</div>`:''}${p.tx?`<span class="tl">${esc(p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}" style="height:${lines*6}cqw">${esc(f._t||'')}</textarea>`:''}</div>`:''}</div>${stk}${ill}</div></section>`}
+ ${rest.length||p.tx?`<div class="nt">${rest.length?`<div class="fg">${rest.slice(0,4).map(k=>fd(p,f,k)).join('')}</div>`:''}${p.tx?`<span class="tl${ED?' ed':''}"${ED?` contenteditable="true" spellcheck="false" data-pg="${p.id}" data-k="_l"`:''}>${esc(ED&&f._l||p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}" style="height:${lines*6}cqw">${esc(f._t||'')}</textarea>`:''}</div>`:''}</div>${stk}${ill}</div></section>`}
 /* mesversário/aniversário têm 5 campos: mostra os 4 primeiros fora a data */
 const TW=['ola','nasci','pareco','maos','pes','lembr','mes1','mes2','mes3','mes4','mes5','mes6','mes7','mes8','mes9','mes10','mes11','mes12','ano1','ano2','ano3','ano4','ano5'];
 const ALL=()=>P.flatMap(p=>info.gemeos&&TW.includes(p.id)?[{...p,bb:1},{...p,id:p.id+'-b',bb:2}]:[p]);
@@ -345,12 +346,13 @@ function pn(){$('pn').textContent='página '+(cur()+1)+' de '+VP().length}
 $('deck').addEventListener('scroll',()=>{clearTimeout(pn.t);pn.t=setTimeout(pn,80)},{passive:true});
 function goTo(i){i=Math.max(0,Math.min(VP().length-1,i));$('deck').children[i]?.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})}
 $('pv').onclick=()=>goTo(cur()-1);$('nx').onclick=()=>goTo(cur()+1);
-document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowLeft')goTo(cur()-1);if(e.key==='ArrowRight')goTo(cur()+1)});
+document.addEventListener('keydown',e=>{if(e.target.isContentEditable&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.matches('input,textarea')||e.target.isContentEditable)return;if(e.key==='ArrowLeft')goTo(cur()-1);if(e.key==='ArrowRight')goTo(cur()+1)});
 function queue(id){dirty[id]=1;st('…');clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(id),700)}
 async function save(id){if(!dirty[id])return;if(!loaded){timers[id]=setTimeout(()=>save(id),1500);return}delete dirty[id];
  try{if(id==='_info')await db.doc('album/info').set({...info});else await db.doc('paginas/'+id).set(JSON.parse(JSON.stringify(D[id])));st('salvo')}catch(e){dirty[id]=1;st('não salvou')}}
 addEventListener('pagehide',()=>Object.keys(dirty).forEach(save));
 document.addEventListener('input',e=>{const t=e.target;
+ if(t.isContentEditable){const id=t.dataset.pg;if(!id)return;D[id]=D[id]||{};D[id].f=D[id].f||{};D[id].f[t.dataset.k]=t.textContent.trim();queue(id);return}
  if(t.id==='nome'||t.id==='nome2'){info[t.id]=t.value;$('ttl').textContent=tt();queue('_info');return}
  if(t.id==='nasc'){info.nasc=t.value;queue('_info');return}
  const id=t.dataset.pg;if(!id)return;D[id]=D[id]||{};D[id].f=D[id].f||{};D[id].f[t.dataset.k]=t.value;queue(id)});
@@ -403,7 +405,7 @@ $('pdf').onclick=async()=>{const b=$('pdf'),m=$('msg');b.disabled=true;
   const pr=$('print');const pdf=new window.jspdf.jsPDF({unit:'mm',format:[150,200]});
   const sheets=[...document.querySelectorAll('#deck .sheet')];/* só as páginas visíveis */
   for(let i=0;i<sheets.length;i++){m.textContent='Montando a página '+(i+1)+' de '+sheets.length+'…';
-   const c=sheets[i].cloneNode(true);c.style.width='600px';c.style.boxShadow='none';c.style.borderRadius='0';
+   const c=sheets[i].cloneNode(true);c.querySelectorAll('.ed').forEach(e=>{e.classList.remove('ed');e.removeAttribute('contenteditable')});c.style.width='600px';c.style.boxShadow='none';c.style.borderRadius='0';
    c.querySelectorAll('.wire,.chg,.em').forEach(x=>x.remove());
    const src=sheets[i].querySelectorAll('input,textarea'),dst=c.querySelectorAll('input,textarea');
    dst.forEach((x,k)=>{const v=src[k].value,dv=document.createElement('div');dv.className=x.className;dv.setAttribute('style',(x.getAttribute('style')||'')+';white-space:pre-wrap;overflow:hidden');dv.style.cssText+=getComputedStyle(src[k]).textAlign==='center'?';text-align:center':'';dv.textContent=v;if(x.tagName==='INPUT'){dv.style.fontFamily=getComputedStyle(src[k]).fontFamily;dv.style.fontSize=parseFloat(getComputedStyle(src[k]).fontSize)*600/sheets[i].clientWidth+'px';dv.style.color=getComputedStyle(src[k]).color;dv.style.minHeight='1em'}if(x.tagName==='TEXTAREA'){const lc=document.body.classList.contains('e-eleg')?'var(--l18)':'var(--c1)';dv.style.backgroundImage=`linear-gradient(transparent 34.6px,${lc} 34.6px)`;dv.style.backgroundSize='100% 36px';dv.style.backgroundRepeat='repeat';dv.style.lineHeight='36px';if(!dv.style.height)dv.style.minHeight=src[k].offsetHeight*600/sheets[i].clientWidth+'px'}x.replaceWith(dv)});
