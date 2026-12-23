@@ -8,6 +8,12 @@ const PRODUTOS={
  planner:{price:2990,description:'Planner 2027 digital'},
  agenda:{price:8990,description:'Agenda personalizada 2027 (impressa)'}
 };
+/* Links fixos criados no app (Vendas → Checkout). Se existir, o botão vai direto para ele. */
+const LINKS={
+ livro:'https://checkout.infinitepay.io/ora-coworking/kDEw1KbDUI',
+ planner:'',
+ agenda:''
+};
 const IG='https://ig.me/m/energeiastudio';
 function aviso(a,detalhe){
  let box=a.parentNode.querySelector('.pay-erro');
@@ -16,6 +22,7 @@ function aviso(a,detalhe){
 }
 async function comprar(a){
  const id=a.dataset.buy,p=PRODUTOS[id];if(!p){aviso(a,'produto '+id);return}
+ if(LINKS[id]){location.href=LINKS[id];return}
  const t=a.innerHTML;a.innerHTML='Abrindo o pagamento…';a.style.pointerEvents='none';
  try{
   const r=await fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},
