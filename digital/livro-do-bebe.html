@@ -88,14 +88,15 @@ section{padding:90px 0}
 .final{text-align:center;padding-bottom:110px}
 footer{border-top:1px solid var(--line);padding:30px 0 90px;font-size:.86rem;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.fab{position:fixed;right:18px;bottom:18px;z-index:30;min-height:54px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px -12px rgba(91,64,72,.7);font-size:.95rem}
+.fab{transition:opacity .3s,transform .3s;opacity:0;transform:translateY(20px);pointer-events:none;position:fixed;right:18px;bottom:18px;z-index:30;min-height:54px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px -12px rgba(91,64,72,.7);font-size:.95rem}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
 .fab svg{width:20px;height:20px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
  <a class="back" href="./">← <b>ENERGEIA</b> digital</a>
- <a class="btn pri" data-ig href="#">Quero o meu</a>
+ <a class="btn pri" data-buy href="#">Comprar · R$ 29,90</a>
 </div></header>
 
 <main>
@@ -103,8 +104,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  <div>
   <span class="k">livro do bebê digital</span>
   <h1>O livro do bebê mais fácil do mundo.</h1>
+  <p class="note" style="margin:-4px 0 14px;font-size:1.3rem;color:var(--ink)">Deixe essa lembrança para o seu filho.</p>
   <p class="lede">Abra no celular, toque na página e escreva. A foto sai da sua galeria, tudo fica salvo sozinho e, quando você quiser, o livro inteiro vira um PDF pronto para imprimir.</p>
-  <div class="ctas"><a class="btn pri" data-ig href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/></svg>Quero o meu livro</a><a class="btn gh" href="#por-dentro">Ver por dentro</a></div>
+  <div class="ctas"><a class="btn pri" data-buy href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Comprar agora · R$ 29,90</a><a class="btn gh" href="#por-dentro">Ver por dentro</a></div>
+  <p style="margin-top:12px;font-size:.88rem;color:var(--mute)">Pagamento por Pix ou cartão. Você recebe o acesso na hora, no seu e-mail.</p>
   <div class="swatch"><i style="background:var(--rose)"></i><i style="background:var(--mint)"></i><span>em rosa ou em verde, sempre com tons pastel</span></div>
  </div>
  <div class="pic"><img src="../img/digital/livro-hero.webp" alt="Capas do livro do bebê digital, uma rosa e uma verde, com o nome do bebê em letra cursiva" width="1400" height="1050"></div>
@@ -164,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></section>
 
 <section style="padding-top:10px"><div class="wrap"><div class="gift">
- <div><span class="k">um presente que fica</span><h2>Para o chá de bebê</h2><p class="lede">Um presente diferente, que a mamãe vai usar todos os dias e guardar para sempre. Podemos entregar o livro já com o nome do bebê na capa.</p><div class="ctas"><a class="btn pri" data-ig href="#">Quero dar de presente</a></div></div>
+ <div><span class="k">um presente que fica</span><h2>Para o chá de bebê</h2><p class="lede">Um presente diferente, que a mamãe vai usar todos os dias e guardar para sempre. Podemos entregar o livro já com o nome do bebê na capa.</p><div class="ctas"><a class="btn pri" data-buy href="#">Comprar para presentear</a></div></div>
  <img src="../img/digital/livro-nahla-pareco.jpg" alt="Página Me pareço com…" loading="lazy" width="720" height="960">
 </div></div></section>
 
@@ -172,7 +175,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  <span class="k">dúvidas</span>
  <h2>Perguntas frequentes</h2>
  <div class="faq" style="text-align:left">
-  <details><summary>Como eu recebo o livro?</summary><p>Depois da compra pelo Direct do Instagram, você recebe o seu acesso com um passo a passo simples. Em poucos minutos você já está preenchendo.</p></details>
+  <details><summary>Como eu recebo o livro?</summary><p>Assim que o pagamento é aprovado, você recebe no seu e-mail o link do seu livro. É só abrir no celular e começar a preencher. Com Pix, chega na hora.</p></details>
+  <details><summary>Onde ficam salvas as fotos e o que eu escrevo?</summary><p>No seu próprio celular, com privacidade. Para não perder nada, o livro tem o botão "Salvar cópia de segurança": guarde a cópia no Google Drive, no iCloud ou no WhatsApp e, se trocar de aparelho, é só restaurar.</p></details>
   <details><summary>Precisa saber mexer em programa de edição?</summary><p>Não. É só tocar na página e escrever, como num caderno.</p></details>
   <details><summary>Posso imprimir?</summary><p>Sim. Quando quiser, você baixa o livro inteiro em PDF, já no tamanho 15 × 20 cm, e leva à gráfica de sua preferência.</p></details>
   <details><summary>Tem para menino?</summary><p>O livro verde, com tons pastel, combina com qualquer bebê. Outras cores podem ser feitas por encomenda.</p></details>
@@ -182,14 +186,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <section class="final"><div class="wrap">
  <span class="k">vamos começar?</span>
- <h2>Guarde cada primeira vez</h2>
- <p class="lede" style="margin:0 auto 26px">Chame a gente no Direct do Instagram e garanta o livro do seu bebê.</p>
- <a class="btn pri" data-ig href="#">Chamar no Direct</a>
+ <h2>Deixe essa lembrança para o seu filho</h2>
+ <p class="lede" style="margin:0 auto 8px">Cada primeira vez guardada num livro só dele, para ler juntos quando ele crescer.</p>
+ <p style="font-family:var(--sf);font-size:2.2rem;font-weight:600;margin:6px 0 18px">R$ 29,90</p>
+ <a class="btn pri" data-buy href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Comprar agora</a>
+ <p style="margin-top:14px;font-size:.88rem;color:var(--mute)">Dúvidas? <a data-ig href="#" style="text-decoration:underline">Fale com a gente no Direct</a>.</p>
 </div></section>
 </main>
 
 <footer><div class="wrap"><span><b style="letter-spacing:.2em;font-weight:500;color:var(--ink)">ENERGEIA</b> digital · produtos digitais e soluções para a sua marca</span><a href="https://www.instagram.com/energeiastudio" target="_blank" rel="noopener">@energeiastudio</a></div></footer>
-<a class="fab" data-ig href="#" aria-label="Chamar no Direct do Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/></svg>Quero o meu</a>
-<script>document.querySelectorAll('[data-ig]').forEach(a=>{a.href='https://ig.me/m/energeiastudio';a.target='_blank';a.rel='noopener'});</script>
+<a class="fab" data-buy href="#" aria-label="Comprar o livro do bebê por R$ 29,90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>R$ 29,90</a>
+<script>
+/* COLE AQUI o link de checkout da Kiwify do livro do bebê (ex.: https://pay.kiwify.com.br/XXXXXXX). Enquanto estiver vazio, o botão abre o Direct. */
+const CHECKOUT_LIVRO='';
+document.querySelectorAll('[data-buy]').forEach(a=>{a.href=CHECKOUT_LIVRO||'https://ig.me/m/energeiastudio';a.target='_blank';a.rel='noopener'});
+const fab=document.querySelector('.fab');addEventListener('scroll',()=>fab.classList.toggle('on',scrollY>700),{passive:true});
+document.querySelectorAll('[data-ig]').forEach(a=>{a.href='https://ig.me/m/energeiastudio';a.target='_blank';a.rel='noopener'});</script>
 </body>
 </html>
