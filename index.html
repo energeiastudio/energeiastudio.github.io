@@ -245,7 +245,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 </div></section>
 
 <section id="portfolio"><div class="wrap rv">
- <div class="head"><span class="label">projetos recentes</span><h2><span class="it">Portfólio</span></h2><p>Uma seleção do que entregamos: identidade, imagem, sites, cartões e campanhas.</p></div>
+ <div class="head"><span class="label">projetos recentes</span><h2><span class="it">Portfólio</span></h2><p>Uma seleção do que entregamos: identidade, imagem, marketing para clínicas, sites, cartões e campanhas.</p></div>
  <div class="tabs" id="tabs"></div>
  <div class="grid" id="grid"></div>
 </div></section>
@@ -321,6 +321,7 @@ const C=[['Site','um site'],['Identidade visual','identidade visual'],['Cartões
 document.getElementById('chips').innerHTML=C.map(c=>`<a class="chip" target="_blank" rel="noopener" href="${wa('quero um orçamento para '+c[1]+'.')}">${c[0]} →</a>`).join('');
 const P=[
 ['id','img/studio/id-ora.jpg','ORA Coworking de Saúde','identidade completa'],
+['id','img/studio/id-ga.jpg','Dra. Gabrielle Aguiar','identidade completa'],
 ['id','img/studio/id-lari.jpg','Dra. Larissa Munhoz','identidade completa'],
 ['id','img/studio/cc-moraes.jpg','Moraes & Lins','advocacia · conceito'],
 ['id','img/studio/lg-renan.jpg','Renan Machado','logo · terapias'],
@@ -329,17 +330,26 @@ const P=[
 ['id','img/studio/cc-aurora-2.jpg','Maison Aurora','moda feminina · conceito'],
 ['id','img/studio/cc-grao.jpg','Grão Nobre','cafeteria · conceito'],
 ['id','img/studio/cc-sorria.jpg','Sorria','odontologia · conceito'],
+['ret',['img/studio/ba-ga-antes.jpg','img/studio/ba-ga-depois.jpg'],'Dra. Gabrielle Aguiar','posicionamento de marca'],
 ['ret',['img/studio/ba-lari-antes.jpg','img/studio/ba-lari-depois.jpg'],'Dra. Larissa Munhoz','posicionamento de marca'],
 ['ret',['img/studio/ba-jully-antes.jpg','img/studio/ba-jully-depois.jpg'],'Jully','retrato + currículo'],
+['mkt','img/studio/mat-catalogo.jpg','Catálogo 2026','catálogo de procedimentos'],
+['mkt','img/studio/mat-reserve.jpg','La Réserve','grupo VIP · convite por indicação'],
+['mkt','img/studio/mat-jogo.jpg','Jogo de Natal','jogo com ranking no site'],
+['mkt','img/studio/mat-lips.jpg','Lips & Toxina Day','campanha de stories'],
+['mkt','img/studio/mat-ebook.jpg','E-book e orientações','materiais para alunas e pacientes'],
+['mkt','img/studio/mat-antesdepois.jpg','Antes e depois','tratamento de imagem clínica'],
+['site','img/studio/p-ga-site.jpg','Dra. Gabrielle Aguiar','site pessoal','https://dragabrielleaguiar.com.br'],
 ['site','img/studio/p-ora-site.jpg','ORA Coworking','site','https://oracoworking.github.io'],
 ['site','img/studio/p-lari-site.jpg','Dra. Larissa Munhoz','site','https://dralarimunhoz.github.io'],
+['pap','img/studio/fis2-ga-mesa.jpg','Dra. Gabrielle Aguiar','cartão com QR Code'],
 ['pap','img/studio/fis2-ora-mao.jpg','ORA Coworking','cartão com hot stamping'],
 ['pap','img/studio/fis2-lari-bolsa.jpg','Dra. Larissa Munhoz','cartão de visita'],
 ['pec','img/studio/fly-renan.jpg','Renan Machado','flyer de serviços'],
 ['pec','img/studio/fly-ora-promo.jpg','ORA Coworking','campanha de lançamento'],
 ['pec','img/studio/fly-ora-openhouse.jpg','ORA Coworking','open house'],
 ['pec','img/studio/ad-agarcu-flyer.jpg','Aganjú Assessorias','flyer de serviços']];
-const T=[['all','Tudo'],['id','Identidade'],['ret','Retratos'],['site','Sites'],['pap','Papelaria'],['pec','Peças gráficas']];
+const T=[['all','Tudo'],['id','Identidade'],['ret','Retratos'],['mkt','Marketing para clínicas'],['site','Sites'],['pap','Papelaria'],['pec','Peças gráficas']];
 const grid=document.getElementById('grid');
 grid.innerHTML=P.map(p=>{const cap=`<figcaption><b>${p[2]}</b><span>${p[3]}</span></figcaption>`;
  if(p[0]==='ret')return `<figure class="pj" data-c="ret"><div class="cmp"><img src="${p[1][1]}" alt="${p[2]}: depois" loading="lazy"><div class="before"><img src="${p[1][0]}" alt="${p[2]}: antes" loading="lazy"></div><span class="lb l">antes</span><span class="lb r">depois</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div>${cap}</figure>`;
