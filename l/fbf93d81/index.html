@@ -193,27 +193,31 @@ A('menina','Antes de você chegar','Menina ou menino?','','a revelação',['Data
 A('nome','Antes de você chegar','A escolha do seu nome','','',['Outros nomes pensados','Quem escolheu'],'Por que escolhemos o seu nome',null);P[P.length-1].cap=null;P[P.length-1].ty='big';
 A('cha','Antes de você chegar','Um lindo presente','chá de bebê','meu chá de bebê',['Data','Onde'],'Presentes e pessoas especiais');
 A('ola','Olá, mundo!','Olá, mundo!','uma nova vida maravilhosa começa','minha primeira foto',['Data','Hora','Peso','Altura','Maternidade'],'');
-A('nasci','Olá, mundo!','Quando eu nasci','','o grande dia',['Cidade','Médico(a)','Signo'],'Como foi o dia em que eu nasci');
+A('nasci','Olá, mundo!','O grande dia chegou!','quando eu nasci','o grande dia',['Cidade','Médico(a)','Signo'],'Como foi o dia em que eu nasci');
 A('pareco','Olá, mundo!','Me pareço com…','','olha eu aqui',['Olhos','Cabelo','Nariz','Sorriso'],'');
 A('maos','Olá, mundo!','Essas são as minhas mãozinhas!','','carimbo das mãozinhas',['Data'],'');
 A('pes','Olá, mundo!','Esses são os meus pezinhos!','','carimbo dos pezinhos',['Data'],'');
 A('lembr','Olá, mundo!','Minhas lembranças','','pulseirinha e mechinha de cabelo',[],'O que guardamos de você');
 A('visitas','Olá, mundo!','Primeiras visitas','','quem veio me conhecer',[],'Quem veio e o que trouxe');
+A('recados','Olá, mundo!','Recadinhos das visitas','deixe aqui a sua mensagem','',null,'Escreva o seu recado e assine o seu nome','big');P[P.length-1].cap=null;
 A('saida','Olá, mundo!','Saída da maternidade','','indo para casa',['Data','Minha roupinha','Quem foi me buscar'],'');
-A('lar','Olá, mundo!','Lar, doce lar','','meu cantinho',['Data','Cidade'],'Os primeiros dias em casa');
+A('lar','Olá, mundo!','Meu lar, minha casa','','meu cantinho',['Data','Cidade'],'Os primeiros dias em casa');
 A('msgmae','Olá, mundo!','Mensagem da mamãe','','',null,'Escreva aqui','big');P[P.length-1].cap=null;
 A('msgpai','Olá, mundo!','Mensagem do papai','','',null,'Escreva aqui','big');P[P.length-1].cap=null;
 A('familia','Olá, mundo!','Minha família','','quem me ama',['Mamãe','Papai','Irmã(o)','Avós'],'Recados da família');
+A('avos','Olá, mundo!','Meus avós','','com os vovôs e as vovós',['Avó materna','Avô materno','Avó paterna','Avô paterno'],'O que eles dizem de mim');
 A('arvore','Olá, mundo!','Árvore genealógica','','',[],'','tree');P[P.length-1].cap=null;
 A('momentos','Primeiros momentos','Primeiros momentos','','',[],'Tudo o que vivemos nas primeiras semanas','big');P[P.length-1].cap=null;
+A('curios','Primeiros momentos','Curiosidades e primeiras vezes','','',null,'Manias, apelidos, coisas engraçadas e primeiras vezes','big');P[P.length-1].cap=null;
 [['cordao','Quem cuidou do meu cordão umbilical','Quem'],['unhas','Quem cortou minhas unhas pela primeira vez','Quem'],['fralda','Quem trocou minha fralda pela primeira vez','Quem'],
  ['banho','Meu primeiro banho','Quem me deu'],['sorriso','Meu primeiro sorriso','Para quem'],['passeio','Meu primeiro passeio','Onde'],['viagem','Minha primeira viagem','Para onde'],
  ['movim','Primeiros movimentos','O que fiz'],['engat','Quem me viu engatinhar pela primeira vez','Quem'],['passos','Meus primeiros passinhos','Quem me viu andar'],
- ['fruta','Minha primeira frutinha','Qual foi'],['palavra','Minhas primeiras palavrinhas','Qual foi'],['pediatra','Minha primeira ida ao pediatra','Pediatra'],
- ['dente','Meu primeiro dentinho','Qual'],['cabelo','Meu primeiro corte de cabelo','Onde'],['natal','Meu primeiro Natal','Onde']]
+ ['fruta','Minha primeira frutinha','Qual foi'],['papinha','Minha primeira papinha','Qual foi'],['palavra','Minhas primeiras palavrinhas','Qual foi'],['pediatra','Minha primeira ida ao pediatra','Pediatra'],
+ ['dente','Meus primeiros dentinhos','Qual nasceu primeiro'],['cabelo','Meu primeiro corte de cabelo','Onde'],['praia','Minha primeira aventura na praia','Onde'],['piscina','Minha primeira vez na piscina','Onde'],['escola','Meu primeiro dia na escola','Escola'],['diamaes','Meu primeiro Dia das Mães','Presente'],['diapais','Meu primeiro Dia dos Pais','Presente'],['pascoa','Minha primeira Páscoa','Onde'],['natal','Meu primeiro Natal','Onde'],['anonovo','Meu primeiro Ano Novo','Onde']]
  .forEach(([id,t,k])=>A(id,'Primeiros momentos',t,'','',['Data',k],'Como foi'));
-for(let m=1;m<=11;m++){A('mes'+m,'Mesversários','Estou com '+m+(m>1?' meses':' mês'),'','meu '+m+'º mesversário',['Data','Peso','Medida','Gosto de','Não gosto de'],'Eu já sei… e curiosidades')}
+for(let m=1;m<=12;m++){A('mes'+m,'Mesversários','Estou com '+m+(m>1?' meses':' mês'),'','meu '+m+'º mesversário',['Data','Peso','Medida','Gosto de','Não gosto de'],'Eu já sei… e curiosidades')}
 for(let y=1;y<=5;y++){A('ano'+y,'Aniversários','Meu '+(y===1?'primeiro':y+'º')+' aniversário',y+(y>1?' aninhos':' aninho'),'minha festa',['Data','Peso','Medida','Gosto de','Não gosto de'],'Eu já sei, curiosidades e um breve relato')}
+for(let n=1;n<=4;n++){if(n<=2)A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');else{A('livre'+n,'Páginas livres','Página livre','para usar como preferir','',null,'Escreva o que quiser','big');P[P.length-1].cap=null}}
 A('amor','Para sempre','Escrito com amor','','',null,'Uma carta para você ler quando crescer','big');P[P.length-1].cap=null;
 const ILLN={
 lion:'<svg viewBox="0 0 64 64"><g fill="#f2c29b" stroke="S" stroke-width="2">'+[0,40,80,120,160,200,240,280,320].map(a=>`<circle cx="${32+17*Math.cos(a*Math.PI/180)}" cy="${34+17*Math.sin(a*Math.PI/180)}" r="9"/>`).join('')+'</g><circle cx="32" cy="34" r="15" fill="#f9dcc0" stroke="S" stroke-width="2"/><circle cx="26" cy="31" r="1.8" fill="S"/><circle cx="38" cy="31" r="1.8" fill="S"/><path d="M29 37h6l-3 3z" fill="#e9a0a8" stroke="S" stroke-width="1.2"/><path d="M28 42q4 3 8 0" fill="none" stroke="S" stroke-width="1.5"/><circle cx="23" cy="37" r="2.5" fill="#f4b9c1"/><circle cx="41" cy="37" r="2.5" fill="#f4b9c1"/></svg>',
@@ -272,7 +276,7 @@ function page(p,i){const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
  return `<section class="pg"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}${photo(p)}
  ${rest.length||p.tx?`<div class="nt">${rest.length?`<div class="fg">${rest.slice(0,4).map(k=>fd(p,f,k)).join('')}</div>`:''}${p.tx?`<span class="tl">${esc(p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}" style="height:${lines*6}cqw">${esc(f._t||'')}</textarea>`:''}</div>`:''}</div>${stk}${ill}</div></section>`}
 /* mesversário/aniversário têm 5 campos: mostra os 4 primeiros fora a data */
-const TW=['ola','nasci','pareco','maos','pes','lembr','mes1','mes2','mes3','mes4','mes5','mes6','mes7','mes8','mes9','mes10','mes11','ano1','ano2','ano3','ano4','ano5'];
+const TW=['ola','nasci','pareco','maos','pes','lembr','mes1','mes2','mes3','mes4','mes5','mes6','mes7','mes8','mes9','mes10','mes11','mes12','ano1','ano2','ano3','ano4','ano5'];
 const ALL=()=>P.flatMap(p=>info.gemeos&&TW.includes(p.id)?[{...p,bb:1},{...p,id:p.id+'-b',bb:2}]:[p]);
 const VP=()=>ALL().filter(p=>!(info.ocultas||[]).includes(p.id));
 function art(){return info.art||'da'}
