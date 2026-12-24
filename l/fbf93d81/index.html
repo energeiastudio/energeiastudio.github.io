@@ -879,7 +879,7 @@ function page(p,i){if(p.ty==="cover"&&KC)return kcCover(p);if(p.ty==="cvprim")re
  const SC=(!rest.length&&!p.tx)?'':` sc sc${i%2}${rest.length>2?' sm':''}`;return `<section class="pg${!rest.length&&!p.tx?' solo':''}${SC}"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}${photo(p)}
  ${rest.length||p.tx?`<div class="nt">${dt&&SC?`<label class="ndate">no dia <input data-pg="${p.id}" data-k="Data" value="${esc(f.Data||'')}" placeholder="__/__/__" aria-label="Data"></label>`:''}${rest.length?`<div class="fg">${rest.slice(0,4).map(k=>fd(p,f,k)).join('')}</div>`:''}${p.tx?`<span class="tl${ED?' ed':''}"${ED?` contenteditable="true" spellcheck="false" data-pg="${p.id}" data-k="_l"`:''}>${esc(ED&&f._l||p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}" style="height:${lines*6}cqw">${esc(f._t||'')}</textarea>`:''}</div>`:''}</div>${stk}${ill}</div></section>`}
 /* mesversário/aniversário têm 5 campos: mostra os 4 primeiros fora a data */
-const TW=['ola','nasci','pareco','maos','pes','lembr','mes1','mes2','mes3','mes4','mes5','mes6','mes7','mes8','mes9','mes10','mes11','mes12','ano1','ano2','ano3','ano4','ano5'];
+const TW=['ola','nasci','pareco','maos','pes','lembr','mes1','mes2','mes3','mes4','mes5','mes6','mes7','mes8','mes9','mes10','mes11','mes12','ano1','ano2','ano3','ano4','ano5','conheci','colo','apelido','vm1','vm2','vm3','vm4','vm5','vm6','vm7','vm8','vm9','vm10','vm11','vm12'];
 const ALL=()=>P.flatMap(p=>info.gemeos&&TW.includes(p.id)?[{...p,bb:1},{...p,id:p.id+'-b',bb:2}]:[p]);
 const VP=()=>ALL().filter(p=>!(info.ocultas||[]).includes(p.id));
 function art(){return info.art||'da'}
