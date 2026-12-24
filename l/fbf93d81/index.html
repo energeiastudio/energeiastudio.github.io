@@ -205,6 +205,187 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 .stk{display:none!important}
 .cap .cdate{display:block;margin-top:.4cqw;font-family:"Cormorant Garamond",serif;font-style:normal;font-size:2.2cqw;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
 .cap .cdate input{width:18cqw;border:0;border-bottom:.2cqw dashed currentColor;background:transparent;font-family:"Caveat",cursive;font-size:3.8cqw;letter-spacing:0;text-transform:none;text-align:center;color:inherit;padding:0;margin-left:1cqw}
+.pg.sc .cap .cdate{display:none!important}
+.pg.sc .ndate{display:block;text-align:right;margin:-.6cqw 0 .6cqw;font-family:"Cormorant Garamond",serif;font-size:2.2cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.85}
+.pg.sc .ndate input{width:16cqw;border:0;border-bottom:.2cqw dashed currentColor;background:transparent;font-family:"Caveat",cursive;font-size:3.8cqw;letter-spacing:0;text-transform:none;text-align:center;color:#3f3a44;padding:0;margin-left:1cqw;outline:none}
+.pg.sc .nt{position:relative}
+.bgp .lab{min-height:var(--labh,0);box-sizing:border-box;padding:0 var(--labx,0);display:flex;flex-direction:column;justify-content:var(--labj,flex-start);align-items:center}
+.bgp .lab small{text-align:center}
+.bgp .nt{margin-top:2cqw!important;overflow:hidden}
+/* página colagem (scrapbook) */
+.scrap .sheet{background:#faf6ef!important}.scrap .sheet::before,.scrap .sheet::after{display:none!important}
+.scrap .in{height:auto!important}
+.scrap .sp{position:absolute;z-index:2;background:#fff;padding:1.6cqw;box-shadow:0 1.2cqw 2.4cqw -1.4cqw rgba(0,0,0,.35)}
+.scrap .sp .ph{aspect-ratio:1;border-radius:0!important;box-shadow:none!important;background:var(--a)}
+.scrap .sp.v .ph{aspect-ratio:4/5}
+.scrap .sp.at-tape::before{content:"";position:absolute;z-index:4;top:-2.2cqw;left:50%;width:15cqw;height:4.6cqw;margin-left:-7.5cqw;transform:rotate(-4deg);background:var(--c1);opacity:.85}
+.scrap .sp.at-pin::before{content:"";position:absolute;z-index:4;top:-1.8cqw;left:50%;margin-left:-2.3cqw;width:4.6cqw;height:4.6cqw;border-radius:50%;background:var(--a);box-shadow:inset -.7cqw -.7cqw 0 rgba(0,0,0,.14),0 .9cqw 1cqw -.3cqw rgba(0,0,0,.35)}
+.scrap .tn{position:absolute;z-index:3;background-color:var(--c4);background-image:linear-gradient(transparent calc(100% - .25cqw),#cdd9e6 0);background-size:100% 6cqw;background-position:0 2.6cqw;padding:2.4cqw 3cqw 1.6cqw;box-shadow:0 .8cqw 1.6cqw -1cqw rgba(0,0,0,.25);clip-path:polygon(0 3%,6% 0,13% 2%,21% 0,30% 3%,39% 1%,48% 3%,57% 0,66% 2%,75% 0,84% 3%,93% 1%,100% 3%,98% 20%,100% 40%,98% 60%,100% 80%,99% 97%,92% 100%,83% 97%,74% 100%,65% 98%,56% 100%,47% 97%,38% 100%,29% 98%,20% 100%,11% 97%,3% 100%,0 96%,2% 78%,0 58%,2% 38%,0 18%)}
+.scrap .tn textarea{display:block;width:100%;height:18cqw;border:0;background:transparent;resize:none;font-family:"Caveat",cursive;font-size:4.6cqw;line-height:6cqw;color:#3f3a44;padding:0;outline:none}
+.scrap .tn textarea::placeholder{color:#a79fa6}
+/* ===== estilo scrapbook nas páginas de foto ===== */
+.pg.sc .sheet{background:#faf6ef!important}
+.e-eleg .pg.sc .in{padding-top:3.6cqw}.e-eleg .pg.sc .lab{max-width:88cqw}.e-eleg .pg.sc .lab h2{font-size:calc(7.2cqw * var(--cvs));line-height:1}.e-eleg .pg.sc .lab::after{margin-top:1cqw}
+.pg.sc .sheet::after,.pg.sc .sheet::before{display:none!important}
+.pg.sc .pol{align-self:center!important;margin-top:3cqw!important;width:60cqw!important}
+.pg.sc .pol.fr-rect{width:68cqw!important}
+.pg.sc .pol.fr-polaroid{width:58cqw!important}
+.pg.sc .pol.fr-arch{width:54cqw!important}.pg.sc.sm .pol{width:50cqw!important}.pg.sc.sm .pol.fr-rect{width:68cqw!important}.pg.sc.sm .pol.fr-polaroid{width:48cqw!important}
+.pg.sc0 .pol:not(.fr-round){transform:rotate(-2deg)!important}
+.pg.sc1 .pol:not(.fr-round){transform:rotate(1.8deg)!important}
+.pg.sc .pol .cap{font-family:"Caveat",cursive!important;font-style:normal!important;font-size:4cqw!important}
+.pg.sc .stk{background:var(--c4)!important;transform:rotate(-6deg)!important;top:22cqw!important;left:4cqw!important;width:13cqw!important;height:13cqw!important;z-index:3!important}
+.pg.sc .ill2{display:none!important}
+.pg.sc .ill{display:none!important}
+.pg.sc .nt{position:relative;z-index:2;align-self:center;width:94%;margin-top:auto;margin-bottom:1cqw;background-color:var(--c4)!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:0 .9cqw 1.8cqw -1.1cqw rgba(0,0,0,.28)!important;padding:3cqw 4cqw 2.6cqw!important;transform:rotate(-1.2deg);clip-path:polygon(0 2%,5% 0,12% 1.5%,20% 0,29% 2%,38% .5%,47% 2%,56% 0,65% 1.5%,74% 0,83% 2%,92% .5%,100% 2%,98.5% 25%,100% 50%,98.5% 75%,99.5% 98%,91% 100%,82% 98%,73% 100%,64% 98.5%,55% 100%,46% 98%,37% 100%,28% 98.5%,19% 100%,10% 98%,2% 100%,0 97%,1.5% 75%,0 50%,1.5% 25%)}
+.pg.sc0 .nt{transform:rotate(1.2deg)}
+.pg.sc .fd{border-bottom:.25cqw solid #cdd9e6!important}
+.pg.sc .fd label,.pg.sc .tl{opacity:.65}
+.pg.sc .fd input{font-family:"Caveat",cursive!important;font-style:normal!important;font-size:4.6cqw!important;color:#3f3a44!important}
+.pg.sc .ta{font-family:"Caveat",cursive!important;font-style:normal!important;font-size:4.6cqw!important;line-height:6cqw!important;color:#3f3a44!important;background:linear-gradient(transparent calc(100% - .25cqw),#cdd9e6 0) 0 0/100% 6cqw!important}
+/* colagem 2: duas fotos, papel kraft, tag e faixa de título */
+.scrap2 .sheet{background:#faf6ef!important}.scrap2 .sheet::before,.scrap2 .sheet::after{display:none!important}
+.scrap2 .ging{position:absolute;left:8cqw;top:0;bottom:0;width:7cqw;opacity:.55;background-color:#fff;background-image:linear-gradient(90deg,var(--a) 50%,transparent 50%),linear-gradient(var(--a) 50%,transparent 50%);background-size:3cqw 3cqw;background-blend-mode:multiply}
+.scrap2 .sp2{position:absolute;z-index:2;width:44cqw;background:#fffdf8;padding:1.6cqw;box-shadow:0 1cqw 2cqw -1.2cqw rgba(0,0,0,.35)}
+.scrap2 .sp2 .ph{aspect-ratio:1;border-radius:0!important;box-shadow:none!important;background:var(--a)}
+.scrap2 .washi{position:absolute;z-index:4;top:-2.2cqw;left:50%;width:16cqw;height:4.4cqw;margin-left:-8cqw;opacity:.8;transform:rotate(-3deg)}
+.scrap2 .washi.w1{background-color:var(--a);background-image:linear-gradient(90deg,rgba(255,255,255,.55) 1cqw,transparent 1cqw);background-size:2.4cqw 100%}
+.scrap2 .washi.w2{background-color:var(--c1);background-image:linear-gradient(90deg,rgba(255,255,255,.5) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.5) 50%,transparent 50%);background-size:1.6cqw 1.6cqw}
+.scrap2 .kraft{position:absolute;z-index:3;width:27cqw;height:70cqw;box-sizing:border-box;background:var(--c3);padding:4cqw 2.4cqw 2cqw;box-shadow:0 .8cqw 1.6cqw -1cqw rgba(0,0,0,.3)}
+.scrap2 .kraft textarea{width:100%;height:58cqw;border:0;background:transparent;resize:none;font-family:"Caveat",cursive;font-size:4cqw;line-height:5cqw;color:#3f3a44;outline:none;padding:0}
+.scrap2 .kraft .hrt{display:block;text-align:center;color:#5b4b44;font-size:3cqw}
+.scrap2 .tag2{position:absolute;z-index:3;width:27cqw;box-sizing:border-box;background:var(--a);padding:2.4cqw 2cqw;clip-path:polygon(0 6%,20% 0,45% 5%,70% 0,100% 4%,97% 50%,100% 96%,75% 100%,50% 95%,25% 100%,0 96%,3% 50%)}
+.scrap2 .tag2 textarea{width:100%;height:9cqw;border:0;background:transparent;resize:none;font-family:"Caveat",cursive;font-size:4.2cqw;line-height:4.6cqw;text-align:center;color:#3f3a44;outline:none;padding:0}
+.scrap2 .s2fig{position:absolute;z-index:2;right:4cqw;top:76cqw;width:24cqw;max-height:22cqw;object-fit:contain;opacity:.9}
+.scrap2 .strip{position:absolute;z-index:3;left:19cqw;right:6cqw;top:113cqw;padding:2cqw 4cqw!important;text-align:center;background:var(--c4);padding:3cqw 4cqw;box-shadow:0 .8cqw 1.6cqw -1cqw rgba(0,0,0,.2);clip-path:polygon(0 8%,8% 0,30% 4%,55% 0,80% 5%,100% 0,98% 50%,100% 100%,75% 95%,50% 100%,25% 96%,3% 100%,1% 50%)}
+.scrap2 .s2t{margin:0;font-family:"Cormorant Garamond",serif;font-size:5.4cqw;line-height:1.05;color:var(--ink)}
+.scrap2 .s2s{margin:.6cqw 0 0;font-family:"Caveat",cursive;font-size:5cqw;color:var(--ink);opacity:.85}.scrap2 .s2s span{color:var(--a);filter:saturate(2)}
+.scrap2 .hs{position:absolute;z-index:2;color:var(--a);filter:saturate(2);font-size:4cqw}
+/* layouts: grade de 3 fotos, página mínima, lembranças */
+.grid3 .sheet,.mini .sheet,.memo .sheet{background:#faf6ef!important}
+.grid3 .sheet::before,.grid3 .sheet::after,.mini .sheet::before,.mini .sheet::after,.memo .sheet::before,.memo .sheet::after{display:none!important}
+.grid3 .gt{position:absolute;left:10cqw;right:6cqw;top:7cqw;text-align:center}
+.grid3 .gt h2{font-family:"Cormorant Garamond",serif!important;font-weight:500!important;font-size:6.4cqw!important;line-height:1.1;color:var(--ink);margin:0}
+.ghr{display:block;color:var(--a);filter:saturate(2.2);font-size:3.4cqw;margin-top:1cqw}
+.gp{position:absolute;z-index:2;background:#fff;padding:1.4cqw;box-shadow:0 .8cqw 1.8cqw -1cqw rgba(0,0,0,.28)}
+.gp .ph{width:100%;height:100%;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;background:var(--a)}
+.gp .em b{font-size:3.6cqw}
+.grid3 .gside{position:absolute;left:72cqw;top:70cqw;width:20cqw;height:38cqw;border:0;background:transparent;resize:none;font-family:"Caveat",cursive;font-size:4.4cqw;line-height:5.4cqw;color:var(--ink);outline:none;padding:0}
+.mini .mq{position:absolute;left:30cqw;right:7cqw;top:9cqw;margin:0;text-align:right;font-family:"Caveat",cursive;font-size:5.6cqw;line-height:1.15;color:var(--ink);transform:rotate(-3deg)}
+.mini .mta{position:absolute;left:14cqw;width:76cqw;box-sizing:border-box;top:30cqw;height:56cqw;border:0;resize:none;outline:none;padding:0;font-family:"Caveat",cursive;font-size:4.6cqw;line-height:6cqw;color:#3f3a44;background:linear-gradient(transparent calc(100% - .2cqw),rgba(0,0,0,.08) 0) 0 0/100% 6cqw}
+.mini .mfig{position:absolute;left:12cqw;bottom:7cqw;width:50cqw;max-height:38cqw;object-fit:contain;opacity:.55}
+.memo .lace{position:absolute;left:10cqw;top:30cqw;width:40cqw;height:40cqw;border-radius:50%;background:#fff;box-shadow:0 0 0 1.4cqw #fff,0 0 0 1.8cqw #eee6d8;border:.6cqw dotted #e3d8c4;opacity:.9}
+.memo .mp .ph{background:var(--a)}
+.memo .card{background:var(--c4)}
+.memo .mlbl{position:absolute;margin:0;font-family:"Caveat",cursive;font-size:5.2cqw;color:var(--ink)}
+.memo .mlbl.s{font-size:3.6cqw;width:34cqw;text-align:center;opacity:.8}
+.memo .mhand{position:absolute;z-index:3;border:0;background:transparent;resize:none;outline:none;padding:0;font-family:"Caveat",cursive;font-size:4.4cqw;line-height:5.4cqw;color:#3f3a44}
+.memo .env{position:absolute;z-index:3;left:18cqw;top:70cqw;width:32cqw;height:22cqw;background:var(--c3);transform:rotate(4deg);box-shadow:0 .8cqw 1.6cqw -1cqw rgba(0,0,0,.3);display:flex;align-items:flex-end;justify-content:center;padding-bottom:2.4cqw;box-sizing:border-box}
+.memo .env::before{content:"";position:absolute;left:0;right:0;top:0;height:12cqw;background:linear-gradient(to bottom right,transparent 49.5%,#c9ae86 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#c9ae86 50%) right/50% 100% no-repeat;transform:scaleY(-1)}
+.memo .env span{position:relative;font-family:"Caveat",cursive;font-size:4cqw;line-height:1.05;text-align:center;color:#4a3c30}
+.memo .flor{position:absolute;z-index:1;color:var(--a);filter:saturate(2);font-size:4.4cqw}
+/* layouts 2 */
+.lay .sheet{background:#faf6ef!important}.lay .sheet::before,.lay .sheet::after{display:none!important}
+.lay .lt{position:absolute;left:10cqw;right:6cqw;top:6cqw;text-align:center}
+.lay .lt h2{margin:0;font-family:var(--cv,"Great Vibes"),cursive;font-weight:400;font-size:7cqw;line-height:1.05;color:var(--ink)}
+.lay .lt small{display:block;font-family:"Caveat",cursive;font-size:4cqw;color:var(--ink);opacity:.7}
+.lay .lt .up{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase;font-size:2.4cqw}
+.lay .lt.left{text-align:left;right:46cqw}.lay .lt .pre{margin:0;font-family:"Caveat",cursive;font-size:5cqw;color:var(--ink)}
+.g12{position:absolute;background:#fff;padding:1.2cqw 1.2cqw 0;box-shadow:0 .6cqw 1.4cqw -.8cqw rgba(0,0,0,.3);text-align:center}
+.g12 span{display:block;font-family:"Caveat",cursive;font-size:3.4cqw;line-height:4.6cqw;color:var(--ink)}
+.gq .ph{width:100%;height:100%;border-radius:0!important;box-shadow:none!important;background:var(--a)}.gq .em b{font-size:2.6cqw}.gq .em{font-size:2cqw}
+.lay .boxes{position:absolute;left:12cqw;right:6cqw;top:84cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw}
+.scan .boxes{top:77cqw}
+.lay .bx{display:block;border:.25cqw solid rgba(0,0,0,.12);border-radius:1.4cqw;padding:1cqw 1.2cqw;text-align:center;background:#fff}
+.lay .bx span{display:block;font-family:"Cormorant Garamond",serif;font-size:2cqw;letter-spacing:.14em;text-transform:uppercase;opacity:.7;color:var(--ink)}
+.hin{width:100%;border:0;background:transparent;outline:none;padding:0;font-family:"Caveat",cursive;font-size:3.8cqw;color:#3f3a44;text-align:center}
+.lay .ll{position:absolute;left:13cqw;margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:3.4cqw;color:var(--ink);opacity:.8}
+.lay .lnz{position:absolute;left:13cqw;width:75cqw;box-sizing:border-box;border:0;resize:none;outline:none;padding:0;font-family:"Caveat",cursive;font-size:4.2cqw;line-height:6cqw;color:#3f3a44;background:linear-gradient(transparent calc(100% - .2cqw),rgba(0,0,0,.12) 0) 0 0/100% 6cqw}
+.gp.dark .ph{background:#3c3a40!important}.gp.dark .em{color:#ddd}
+.stx{position:absolute;z-index:3}
+.hand2{width:100%;height:14cqw;border:0;background:transparent;resize:none;outline:none;padding:0;font-family:"Caveat",cursive;font-size:4cqw;line-height:4.8cqw;color:#3f3a44;text-transform:uppercase;letter-spacing:.04em}
+.stx .arw{position:absolute;right:-4cqw;bottom:-2cqw;font-size:5cqw;color:var(--ink);opacity:.6}
+.diario .dh{position:absolute;left:12cqw;right:6cqw;top:6cqw;display:flex;gap:2cqw}
+.diario .db{flex:1;border:.25cqw solid rgba(0,0,0,.12);border-radius:2.4cqw;padding:1.4cqw 2cqw;background:#fff}
+.diario .wx{display:block;font-size:3.4cqw;letter-spacing:.4em;color:var(--ink);opacity:.6}
+.diario .dl{font-family:"Caveat",cursive;font-size:3.6cqw;color:var(--ink);margin-right:1cqw}
+.diario .hin{text-align:left}
+.diario .dloc{position:absolute;left:12cqw;right:6cqw;top:22cqw;display:flex;align-items:center;gap:1.4cqw;font-size:3.6cqw;color:var(--ink)}
+.diario .dloc .stars{margin-left:auto;color:#e6b85c;letter-spacing:.2em}
+.gp.tp::before,.gp.tp::after{content:"";position:absolute;z-index:4;width:12cqw;height:4cqw;background:var(--c1);opacity:.85}
+.gp.tp::before{left:-3cqw;top:2cqw;transform:rotate(-35deg)}.gp.tp::after{right:-3cqw;bottom:2cqw;transform:rotate(-35deg)}
+/* layouts 3: só fotos, diário com foto, só texto */
+.jornal .jt{position:absolute;left:14cqw;top:6cqw;margin:0;font-family:"Caveat",cursive;font-size:7cqw;color:var(--ink);transform:rotate(-1.5deg)}
+.jornal .jtx{position:absolute;left:14cqw;width:74cqw;top:76cqw;height:51cqw;box-sizing:border-box;border:0;resize:none;outline:none;padding:0;background:transparent;font-family:"Caveat",cursive;font-size:4.4cqw;line-height:5.6cqw;color:#3f3a44}
+.texto .kf{position:absolute;left:13cqw;right:6cqw;top:6cqw;height:78cqw;background:var(--c1);padding:4cqw;box-sizing:border-box;box-shadow:0 .8cqw 1.6cqw -1cqw rgba(0,0,0,.25)}
+.texto .kq{margin:0 0 2cqw;font-family:"Cormorant Garamond",serif;font-size:3.6cqw;letter-spacing:.12em;text-transform:uppercase;color:#4a3c30;border-bottom:.25cqw solid rgba(74,60,48,.4);padding-bottom:1.4cqw}
+.texto .ktx{width:100%;height:58cqw;border:0;resize:none;outline:none;padding:0;background:transparent;font-family:"Caveat",cursive;font-size:4.4cqw;line-height:5.6cqw;color:#3f3428;text-transform:uppercase;letter-spacing:.03em}
+.texto .kf2{position:absolute;left:13cqw;right:6cqw;top:89cqw;height:38cqw;background:var(--c4);padding:4cqw;box-sizing:border-box;box-shadow:0 .8cqw 1.6cqw -1cqw rgba(0,0,0,.2)}
+.texto .ktx2{width:100%;height:24cqw;border:0;resize:none;outline:none;padding:0;background:transparent;font-family:var(--cv,"Great Vibes"),cursive;font-size:5.6cqw;line-height:6.6cqw;color:var(--ink);text-align:center}
+.texto .sig{display:block;text-align:right}.texto .sig .hin{text-align:right;font-size:4.2cqw}
+
+/* ===== páginas estilo Canva (memórias, álbum, mês, lembranças) ===== */
+.cv .sheet{background:#faf6ef!important}.cv .sheet::before,.cv .sheet::after{display:none!important}
+.cv .ck{position:absolute;left:9cqw;right:4cqw;top:6.4cqw;margin:0;text-align:center;font-family:"Playfair Display",Georgia,serif;font-size:2.3cqw;letter-spacing:.34em;color:#b08a4e;text-transform:uppercase}
+.cv .ck b{font-weight:400;margin:0 2.2cqw;font-size:2.4cqw}
+.cv .ctl{position:absolute;left:9cqw;right:4cqw;top:10cqw;margin:0;text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:6.4cqw;line-height:1.1;color:var(--ink);opacity:.78;white-space:nowrap}
+.cvp{position:absolute;z-index:2;background:#fff;padding:1.8cqw 1.8cqw 6.4cqw;box-sizing:border-box;box-shadow:.7cqw .9cqw 0 rgba(0,0,0,.06)}
+.cvp .ph{width:100%;height:100%;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;background:var(--a);background-image:linear-gradient(rgba(255,255,255,0.62),rgba(255,255,255,0.62))!important}
+.cvp .em b{font-size:3.6cqw}.cvp .em{font-size:2.6cqw}
+.cvp.t1::before,.cvp.t2::before,.cvp.t3::before,.cvc::before{content:"";position:absolute;z-index:4;top:-2.4cqw;left:32%;width:15cqw;height:4.4cqw;transform:rotate(-5deg);opacity:.8}
+.cvp.t1::before,.cvc::before{background:var(--c3)}
+.cvp.t2::before{background:var(--b);transform:rotate(6deg);left:auto;right:26%}
+.cvp.t3::before{background:var(--c1);transform:rotate(-3deg)}
+.cvp .cvd{position:absolute;left:0;right:0;bottom:1.1cqw;text-align:center}
+.cvp .cvd .hin{width:60%;text-align:center;font-size:3.8cqw;border-bottom:.2cqw dashed rgba(0,0,0,.18)}
+.cvp .cvcap{position:absolute;left:0;right:0;bottom:1.4cqw;margin:0;text-align:center;font-family:"Playfair Display",Georgia,serif;font-size:3.6cqw;color:#b08a4e}
+.cvc{position:absolute;z-index:2;background:#fff;box-sizing:border-box;padding:3.6cqw 3.4cqw 1.6cqw;box-shadow:.6cqw .8cqw 0 rgba(0,0,0,.05)}
+.cvc label{display:flex;align-items:baseline;gap:1.4cqw;margin:0 0 .8cqw;font-family:"Jost",sans-serif;font-size:3cqw;color:var(--ink);opacity:.9}
+.cvc .hin{flex:1;text-align:left;font-size:4cqw;border-bottom:.2cqw dashed rgba(0,0,0,.25)}
+.cvn{position:absolute;z-index:2;box-sizing:border-box;border-radius:3cqw;background:var(--a);background-image:linear-gradient(rgba(255,255,255,0.60),rgba(255,255,255,0.60));padding:3cqw}
+.cvn p{margin:0 0 1cqw;text-align:center;font-family:"Playfair Display",Georgia,serif;font-size:3.4cqw;line-height:1.15;color:var(--ink);opacity:.75}
+.cvn textarea,.cvl textarea{width:100%;border:0;background:transparent;resize:none;outline:none;padding:0;font-family:"Caveat",cursive;font-size:4.2cqw;line-height:6cqw;color:#3f3a44}
+.cvn.gold{background:var(--b);background-image:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45))}.cvn.gold p{color:#b08a4e;opacity:1}
+.cvl{position:absolute;z-index:2;box-sizing:border-box}
+.cvl .cvlt{margin:0 0 1cqw;font-family:"Jost",sans-serif;font-size:3.2cqw;color:var(--ink);opacity:.75}
+.cvl textarea{background:linear-gradient(transparent calc(100% - .3cqw),var(--c3) 0) 0 0/100% 6cqw}
+.cvl.box{background:#fff;padding:3cqw 5cqw 4cqw}.cvl.box .cvlt{text-align:center;font-family:"Playfair Display",Georgia,serif;font-size:4.4cqw}
+.cvs{position:absolute;z-index:2;border-radius:2cqw;overflow:hidden}
+.cvs .ph{width:100%;height:100%;aspect-ratio:auto!important;border-radius:2cqw!important;box-shadow:none!important;background:var(--a);background-image:linear-gradient(rgba(255,255,255,0.65),rgba(255,255,255,0.65))!important}
+.cvs .em b,.cvo .em b{font-family:"Jost",sans-serif!important;font-weight:400!important;font-size:3cqw!important;color:var(--ink);opacity:.8}
+.cvs .em b,.cvo .em b{display:block;padding:0 1.5cqw;line-height:1.15}
+.cvo{position:absolute;z-index:2;border-radius:50%;overflow:hidden}
+.cvo .ph{width:100%;height:100%;aspect-ratio:auto!important;border-radius:50%!important;box-shadow:none!important;background:var(--a);background-image:linear-gradient(rgba(255,255,255,0.65),rgba(255,255,255,0.65))!important}
+.cvt{position:absolute;z-index:2;display:flex;background:#fff;box-shadow:.6cqw .8cqw 0 rgba(0,0,0,.05)}
+.cvt .tk{width:28%;border-right:.5cqw dashed var(--c3);position:relative}
+.cvt .tk .ph{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;background:var(--a);background-image:linear-gradient(rgba(255,255,255,0.55),rgba(255,255,255,0.55))!important}
+.cvt .tk .em b{font-family:"Playfair Display",Georgia,serif!important;font-size:2.8cqw!important;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:.7}.cvt .tk .em b{display:block;padding:0 2cqw;line-height:1.3}
+.cvt .tb{flex:1;padding:2.4cqw 4cqw}
+.cvt .tb h3{margin:0 0 1.2cqw;text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:4.6cqw;color:var(--ink);opacity:.78}
+.cvt label{display:flex;align-items:baseline;gap:1.4cqw;margin:0 0 .6cqw;white-space:nowrap;font-family:"Jost",sans-serif;font-size:3cqw;color:var(--ink)}
+.cvt .hin{flex:1;text-align:left;font-size:4cqw;border-bottom:.2cqw dashed rgba(0,0,0,.25)}
+
+/* ===== folhas padronizadas: mesmo fundo, mesma cor ===== */
+.sheet{background-color:#faf6ef!important;background-image:none!important}
+.sheet::before,.sheet::after{display:none!important}
+.pg .ph{background-color:var(--a)}
+
+.cvi{position:absolute;z-index:2}
+.cvi p{margin:0;white-space:nowrap;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:3.8cqw;color:var(--ink)}
+.cvi .hin{display:block;text-align:left;font-size:4cqw;border-bottom:.2cqw solid var(--c3);margin:0 0 4.4cqw}
+.cmk{position:absolute;z-index:2;box-sizing:border-box;text-align:center;padding:3cqw 1.6cqw 1cqw;box-shadow:.5cqw .7cqw 0 rgba(0,0,0,.05)}
+.cmk b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:8cqw;line-height:1;color:var(--ink);opacity:.45}
+.cmk span{display:block;font-family:"Jost",sans-serif;font-size:3.2cqw;color:var(--ink);opacity:.75;margin-bottom:.6cqw}
+.cmk textarea{width:100%;height:9cqw;border:0;background:transparent;resize:none;outline:none;padding:0;text-align:center;font-family:"Caveat",cursive;font-size:3.6cqw;line-height:4.4cqw;color:#3f3a44}
+.cmk textarea::placeholder{font-family:"Jost",sans-serif;font-style:italic;font-size:2.4cqw;color:var(--mute)}
+.cmk.t1::before,.crw.t1::before{content:"";position:absolute;z-index:4;top:-2.2cqw;left:22%;width:14cqw;height:4cqw;background:var(--c3);opacity:.85;transform:rotate(-4deg)}
+.crw{position:absolute;z-index:2;left:11cqw;width:79cqw;height:13.5cqw;box-sizing:border-box;display:flex;align-items:center;gap:3cqw;padding:0 5cqw;border-radius:1cqw;box-shadow:.4cqw .6cqw 0 rgba(0,0,0,.04)}
+.crw.t1::before{left:auto;right:-1cqw;top:-1.6cqw}
+.crw p{margin:0;width:30cqw;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:4.8cqw;color:var(--ink)}
+.crw .hin{flex:1;text-align:left;font-size:4.4cqw;border-bottom:.2cqw solid var(--c3)}
+.cst{position:absolute;z-index:2;box-sizing:border-box;padding:1.6cqw 3cqw;background:#fff;display:flex;align-items:baseline;gap:1.6cqw;box-shadow:.4cqw .6cqw 0 rgba(0,0,0,.04)}
+.cst p{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:3.8cqw;color:var(--ink)}
+.cst .hin{flex:1;text-align:left;font-size:4cqw;border-bottom:.2cqw dashed var(--c3)}
 </style>
 <div class="tools"><button class="btn" id="pdf">Baixar o livro em PDF</button><button class="btn l" id="idx2">Sumário</button><button class="btn l" id="pedir">Pedir recados</button><div class="sty" role="group" aria-label="Cor do livro"><span>Cor:</span><button data-cor="rosa" aria-label="Rosa" title="Rosa" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f2c6cf"></button><button data-cor="verde" aria-label="Verde" title="Verde" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#bfe3d2"></button><button data-cor="azul" aria-label="Azul" title="Azul" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#c9dcee"></button><button data-cor="lilas" aria-label="Lilás" title="Lilás" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#dccfec"></button><button data-cor="amarelo" aria-label="Amarelo" title="Amarelo" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f3e3b0"></button><button data-cor="pessego" aria-label="Pêssego" title="Pêssego" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f6d4c1"></button><button data-cor="areia" aria-label="Areia" title="Areia" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#e6dccf"></button></div>
 <div class="sty" role="group" aria-label="Bebê"><span>Bebê:</span><button data-bebe="menina">Menina</button><button data-bebe="menino">Menino</button></div>
@@ -336,6 +517,56 @@ if(!(typeof QV!=='undefined'&&QV)){const ins=(after,list)=>{const st=P.length;li
  ins('saida',[['saida2','Olá, mundo!','Saída da maternidade','mais fotos','indo para casa',[],'']])}
 /* ===== mamãe e papai: uma página para cada ===== */
 if(!(typeof QV!=='undefined'&&QV)){[['dedic','Dedicatória da mamãe','Dedicatória do papai'],['cartaantes','Carta da mamãe antes de você nascer','Carta do papai antes de você nascer'],['amor','Escrito com amor pela mamãe','Escrito com amor pelo papai']].forEach(([id,tm,tp])=>{const k=P.findIndex(p=>p.id===id);if(k<0)return;P[k].t=tm;P.splice(k+1,0,{...P[k],id:id+'p',t:tp,f:[...P[k].f]})})}
+/* ===== colagens e layouts ===== */
+if(!(typeof QV!=='undefined'&&QV)){
+{const k=P.findIndex(p=>p.id==='descoberta');const st=P.length;A('colagem1','Antes de você chegar','O dia em que descobri você','','',[],'','scrap');const nw=P.splice(st);P.splice(k<0?P.length:k+1,0,...nw)}
+{const k=P.findIndex(p=>p.id==='barriga');const st=P.length;A('ultra','Antes de você chegar','Lembranças do ultrassom','minhas primeiras fotos','Já tanto amor ♡',[],'Escreva aqui o que sentiu ao ver você pela primeira vez…','scrap2');const nw=P.splice(st);P.splice(k<0?P.length:k+1,0,...nw)}
+{const k=P.findIndex(p=>p.id==='cha');if(k>=0){const st=P.length;A('cha2','Antes de você chegar','Meu chá de bebê','mais lembranças','Que festa linda ♡',[],'Quem estava, o que mais marcou, os presentes…','scrap2');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='primnoite');if(k>=0){const st=P.length;A('casa2','Olá, mundo!','Meus primeiros dias em casa','nosso cantinho','Lar doce lar ♡',[],'Como foram os primeiros dias em casa…','scrap2');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='batizado');if(k>=0){const st=P.length;A('batizado2','Olá, mundo!','Meu batizado','mais lembranças','Abençoado(a) ♡',[],'Como foi o dia, quem estava, o que sentimos…','scrap2');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='natal');if(k>=0){const st=P.length;A('natal2','Primeiros momentos','Meu primeiro Natal','mais lembranças','Noite feliz ♡',[],'Onde passamos, quem estava, o presente que ganhei…','scrap2');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='praia');if(k>=0){const st=P.length;A('praia2','Primeiros momentos','Minha primeira vez na praia','mais lembranças','Pezinhos na areia ♡',[],'Como reagi ao mar e à areia…','scrap2');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='ano1');if(k>=0){const st=P.length;A('ano1b','Aniversários','Meu primeiro aniversário','mais lembranças da festa','1 aninho ♡',[],'O tema, o bolo, quem veio, o que mais marcou…','scrap2');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='cha2');if(k>=0){const st=P.length;A('cha3','Antes de você chegar','Meu chá de bebê','mais lembranças','Tanto carinho ♡',[],'Os presentes e as pessoas especiais…','scrap2');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='apresent');if(k>=0){const st=P.length;A('apresent2','Primeiros momentos','Minha primeira apresentação na escola','mais lembranças','Que orgulho ♡',[],'O figurino, a música, a reação da plateia…','scrap2');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='lembr');if(k>=0){const st=P.length;A('memo1','Olá, mundo!','Minhas lembranças','','',[],'','memo');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='pes');if(k>=0){const st=P.length;A('detalhes','Olá, mundo!','Pequenos detalhes','','Pequenos detalhes, grandes histórias',[],'','grid3');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='sorriso');if(k>=0){const st=P.length;A('sorrisos','Primeiros momentos','Meus primeiros sorrisos','','Cada sorriso, uma festa',[],'','grid3');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='movim');if(k>=0){const st=P.length;A('descobertas','Primeiros momentos','Minhas primeiras descobertas','','Tudo é novidade',[],'','grid3');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='descoberta');if(k>=0){const st=P.length;A('mdesc','Antes de você chegar','O dia em que descobrimos que você estava chegando…','','',[],'','mini');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='curios');if(k>=0){const st=P.length;A('mamo','Primeiros momentos','O que mais amamos em você…','','',[],'','mini');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='amorp');if(k>=0){const st=P.length;A('mlembra','Para sempre','Para você lembrar sempre…','','',[],'','mini');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='ola');if(k>=0){const st=P.length;A('ficha','Olá, mundo!','Olá, pequenininho(a)','bem-vindo(a) ao mundo','',[],'','ficha');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='ultra');if(k>=0){const st=P.length;A('scan1','Antes de você chegar','Meus ultrassons','esperando por você','',[],'','scan');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='scan1');if(k>=0){const st=P.length;A('scan2','Antes de você chegar','Meus ultrassons','esperando por você','',[],'','scan');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='gravidos');if(k>=0){const st=P.length;A('contamos','Antes de você chegar','A novidade!','como contamos','',[],'','story3');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='saida2');if(k>=0){const st=P.length;A('chegada','Olá, mundo!','Indo para casa','a chegada','',[],'','story3');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='mes12');if(k>=0){const st=P.length;A('cresci12','Mesversários','Eu crescendo…','do 1º ao 12º mês','',[],'','grid12');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='passeio');if(k>=0){const st=P.length;A('diario1','Primeiros momentos','Um dia especial','','',[],'','diario');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='viagem');if(k>=0){const st=P.length;A('diario2','Primeiros momentos','Uma aventura','','',[],'','diario');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='primdia');if(k>=0){const st=P.length;A('xj1','Olá, mundo!','Meu primeiro dia','','',[],'','jornal');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='primdia');if(k>=0){const st=P.length;A('xf1','Olá, mundo!','Mais fotos','meus primeiros dias','',[],'','fotos6');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='mes3');if(k>=0){const st=P.length;A('xt1','Mesversários','Uma carta para os seus 3 meses','Uma frase para guardar…','',[],'','texto');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='mes9');if(k>=0){const st=P.length;A('xt2','Mesversários','O que a mamãe quer lembrar','Uma frase para guardar…','',[],'','texto');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='escola');if(k>=0){const st=P.length;A('xj3','Primeiros momentos','Meu primeiro dia na escola','','',[],'','jornal');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='natal2');if(k>=0){const st=P.length;A('xf3','Primeiros momentos','Mais fotos','nosso Natal','',[],'','fotos6');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='ano1b');if(k>=0){const st=P.length;A('xf4','Aniversários','Mais fotos','minha festa de 1 aninho','',[],'','fotos6');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='ano2');if(k>=0){const st=P.length;A('ano2c','Aniversários','Meu 2º aniversário','mais lembranças da festa','2 aninhos ♡',[],'O tema, o bolo, quem veio, o que mais marcou…','scrap2');A('ano2f','Aniversários','Mais fotos','minha festa de 2 aninhos','',[],'','fotos6');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='ano3');if(k>=0){const st=P.length;A('ano3c','Aniversários','Meu 3º aniversário','mais lembranças da festa','3 aninhos ♡',[],'O tema, o bolo, quem veio, o que mais marcou…','scrap2');A('ano3f','Aniversários','Mais fotos','minha festa de 3 aninhos','',[],'','fotos6');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='ano4');if(k>=0){const st=P.length;A('ano4c','Aniversários','Meu 4º aniversário','mais lembranças da festa','4 aninhos ♡',[],'O tema, o bolo, quem veio, o que mais marcou…','scrap2');A('ano4f','Aniversários','Mais fotos','minha festa de 4 aninhos','',[],'','fotos6');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+{const k=P.findIndex(p=>p.id==='ano5');if(k>=0){const st=P.length;A('ano5c','Aniversários','Meu 5º aniversário','mais lembranças da festa','5 aninhos ♡',[],'O tema, o bolo, quem veio, o que mais marcou…','scrap2');A('ano5f','Aniversários','Mais fotos','minha festa de 5 aninhos','',[],'','fotos6');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
+}
+
+/* ===== páginas estilo Canva ===== */
+if(!(typeof QV!=='undefined'&&QV)){const put=(after,alt,a)=>{let k=P.findIndex(p=>p.id===after);if(k<0)k=P.findIndex(p=>p.id===alt);const st=P.length;A(...a);const nw=P.splice(st);P.splice(k<0?P.length:k+1,0,...nw)};
+ put('casa2','primnoite',['cvdias','Olá, mundo!','Nossos primeiros dias','','',[],'','cvdias']);
+ put('momentos','curios',['cvmom','Primeiros momentos','Pequenos grandes momentos','','',[],'','cvmom']);
+ put('diario1','passeio',['cvguard','Primeiros momentos','Guardados com carinho','','',[],'','cvguard']);
+ put('mes1','mes1',['cvmes','Mesversários','Meu primeiro mês','','',[],'','cvmes']);
+ put('cvguard','passeio',['cvprim','Primeiros momentos','Primeiras vezes','','',[],'','cvprim']);
+ put('cresci12','mes12',['cvmarcos','Mesversários','Meus marcos','','',[],'','cvmarcos']);
+ put('sono','mes3',['cvrot','Primeiros momentos','Minha rotina','','',[],'','cvrot']);
+ put('cha3','cha',['cvcha','Antes de você chegar','Meu chá de bebê','','',[],'','cvcha'])}
 const ILLN={
 lion:'<svg viewBox="0 0 64 64"><g fill="#f2c29b" stroke="S" stroke-width="2">'+[0,40,80,120,160,200,240,280,320].map(a=>`<circle cx="${32+17*Math.cos(a*Math.PI/180)}" cy="${34+17*Math.sin(a*Math.PI/180)}" r="9"/>`).join('')+'</g><circle cx="32" cy="34" r="15" fill="#f9dcc0" stroke="S" stroke-width="2"/><circle cx="26" cy="31" r="1.8" fill="S"/><circle cx="38" cy="31" r="1.8" fill="S"/><path d="M29 37h6l-3 3z" fill="#e9a0a8" stroke="S" stroke-width="1.2"/><path d="M28 42q4 3 8 0" fill="none" stroke="S" stroke-width="1.5"/><circle cx="23" cy="37" r="2.5" fill="#f4b9c1"/><circle cx="41" cy="37" r="2.5" fill="#f4b9c1"/></svg>',
 giraffe:'<svg viewBox="0 0 64 64"><path d="M26 60V30q-2-12 6-16 8 4 6 16v30z" fill="#f6dba9" stroke="S" stroke-width="2"/><ellipse cx="32" cy="16" rx="10" ry="8" fill="#f6dba9" stroke="S" stroke-width="2"/><path d="M27 8V3M37 8V3" stroke="S" stroke-width="2"/><circle cx="27" cy="3" r="2" fill="#e9b97c"/><circle cx="37" cy="3" r="2" fill="#e9b97c"/><circle cx="28" cy="15" r="1.5" fill="S"/><circle cx="36" cy="15" r="1.5" fill="S"/><circle cx="30" cy="36" r="3" fill="#e9b97c"/><circle cx="34" cy="46" r="3.5" fill="#e9b97c"/><circle cx="29" cy="54" r="2.5" fill="#e9b97c"/></svg>',
@@ -356,7 +587,7 @@ const TH=['verde','lilas'].includes(COR)?'jade':'nahla';
 const PS={rose:'#f2c6cf',peach:'#f6d4c1',butter:'#f3e3b0',sage:'#c6e0cc',blue:'#c9dcee',lilac:'#dccfec',mint:'#bfe3d2',sand:'#e6dccf'};
 const DOM={rosa:'rose',verde:'mint',azul:'blue',lilas:'lilac',amarelo:'butter',pessego:'peach',areia:'sand'}[COR]||'rose';
 const OUT=['peach','sage','blue','butter','lilac','rose','mint'].filter(k=>k!==DOM&&!(DOM==='mint'&&k==='sage'));
-const ACC=[0,1,2,3,4].flatMap(n=>[DOM,OUT[n%OUT.length]]).map(k=>PS[k]);
+const ACC=[DOM,OUT[0],DOM,OUT[1],DOM,DOM,OUT[2],DOM,OUT[3],DOM].map(k=>PS[k]);
 function fonte(v){v=['dancing','alex','sacramento','fraunces'].includes(v)?v:'dancing';['dancing','alex','sacramento','fraunces'].forEach(k=>document.body.classList.toggle('f-'+k,k===v));document.querySelectorAll('[data-fonte]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fonte===v))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fonte]');if(!b)return;info.fonte=b.dataset.fonte;fonte(info.fonte);queue('_info')});
 function sty(v){v=v==='fun'?'fun':'eleg';document.body.classList.toggle('e-eleg',v==='eleg');document.querySelectorAll('[data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===v))}
@@ -382,7 +613,124 @@ const fd=(p,f,k)=>`<div class="fd"><label for="${p.id}-${ID(k)}">${esc(k)}</labe
 const NEU=[['/img/fundos/f-aquarela.jpg','padding:10cqw 11cqw 10cqw 15cqw'],['/img/fundos/f-bolinhas.jpg','padding:10cqw 11cqw 10cqw 15cqw'],['/img/fundos/f-confete.jpg','padding:10cqw 11cqw 10cqw 15cqw'],['/img/fundos/f-pinceladas.jpg','padding:9cqw 30cqw 9cqw 14cqw']];const NEUI={};const PK=id=>/^recados\d$/.test(id)?'recados':/^dedicat\d$/.test(id)?'dedicat1':id==='msgpai'?'msgmae':/^(cartaantes|amor|dedic)p$/.test(id)?id.slice(0,-1):id;
 const FRC=[['arch','tape'],['round','pin'],['square','corners'],['rect','clip'],['polaroid','tape'],['arch','pin'],['square','clip'],['round','tape'],['rect','corners'],['polaroid','pin']];const FRI={};
 const frc=p=>{if(p.ty==='cover')return '';const c=FRC[(FRI[p.id]??=Object.keys(FRI).length)%FRC.length];return 'fr-'+c[0]+' at-'+c[1]};
-function page(p,i){const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
+function scrapPage(p,i){const d=D[p.id]||{},f=d.f||{};
+ const ph=(n,st,cls)=>{const sid=p.id+'-f'+n,sd=D[sid]||{};const img=sd.foto?`<img src="${PU(sd.foto)}" alt="Foto" loading="lazy"><span class="chg">trocar</span>`:`<span class="em"><span><b>toque aqui</b>para pôr a foto</span></span>`;return `<div class="sp ${cls}" style="${st}"><button class="ph" data-ph="${sid}" aria-label="Adicionar foto">${img}</button></div>`};
+ const nt=(k,st,ph)=>`<div class="tn" style="${st}"><textarea data-pg="${p.id}" data-k="${k}" placeholder="${esc(ph)}" aria-label="${esc(ph)}">${esc(f[k]||'')}</textarea></div>`;
+ return `<section class="pg scrap"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in"><div class="lab"><h2>${esc(p.t)}</h2></div></div>
+ ${ph(1,'left:8cqw;top:25cqw;width:45cqw;transform:rotate(-3deg)','v at-tape')}
+ ${nt('n1','right:6cqw;top:29cqw;width:37cqw;transform:rotate(2.5deg)','O dia em que descobri você…')}
+ ${ph(2,'right:7cqw;top:60cqw;width:43cqw;transform:rotate(3deg)','q at-pin')}
+ ${nt('n2','left:9cqw;top:86cqw;width:38cqw;transform:rotate(-2deg)','Nem acreditei quando vi…')}
+ ${nt('n3','right:9cqw;top:108cqw;width:34cqw;transform:rotate(1.5deg)','Mal posso esperar para…')}
+ </div></section>`}
+function scrapPage2(p,i){const d=D[p.id]||{},f=d.f||{};
+ const ph=(n,st,tape)=>{const sid=p.id+'-f'+n,sd=D[sid]||{};const img=sd.foto?`<img src="${PU(sd.foto)}" alt="Foto" loading="lazy"><span class="chg">trocar</span>`:`<span class="em"><span><b>toque aqui</b>para pôr a foto</span></span>`;return `<div class="sp2" style="${st}"><i class="washi ${tape}"></i><button class="ph" data-ph="${sid}" aria-label="Adicionar foto">${img}</button></div>`};
+ const st=window.ALB_IMGS?`<img class="s2fig" src="${ALB_IMGS[(i>>1)%ALB_IMGS.length]}" alt="">`:'';
+ return `<section class="pg scrap2"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<i class="ging"></i>
+ ${ph(1,'left:19cqw;top:8cqw;transform:rotate(-1.5deg)','w1')}
+ ${ph(2,'left:19cqw;top:61cqw;transform:rotate(1deg)','w2')}
+ <div class="kraft" style="left:67cqw;top:8cqw;transform:rotate(1.2deg)"><i class="washi w1"></i><textarea data-pg="${p.id}" data-k="n1" placeholder="${esc(p.tx||'Escreva aqui…')}">${esc(f.n1||'')}</textarea><span class="hrt">♡</span></div>
+ <div class="tag2" style="left:67cqw;top:86cqw;transform:rotate(-2deg)"><textarea data-pg="${p.id}" data-k="n2" placeholder="${esc(p.cap||'Já tanto amor ♡')}">${esc(f.n2||'')}</textarea></div>
+ <div class="strip"><p class="s2t">${esc(p.t)}</p><p class="s2s">${esc(p.s||'')} <span>♡</span></p></div>
+ </div></section>`}
+const PHX=(p,n,st,cls)=>{const sid=p.id+'-f'+n,sd=D[sid]||{};const img=sd.foto?`<img src="${PU(sd.foto)}" alt="Foto" loading="lazy"><span class="chg">trocar</span>`:`<span class="em"><span><b>toque aqui</b>para pôr a foto</span></span>`;return `<div class="${cls||'gp'}" style="${st}"><button class="ph" data-ph="${sid}" aria-label="Adicionar foto">${img}</button></div>`};
+const TXA=(p,k,ph,cls,st)=>{const f=(D[p.id]||{}).f||{};return `<textarea class="${cls}" style="${st||''}" data-pg="${p.id}" data-k="${k}" placeholder="${esc(ph)}" aria-label="${esc(ph)}">${esc(f[k]||'')}</textarea>`};
+function gridPage(p,i){return `<section class="pg grid3"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}
+ <div class="gt"><h2>${esc(p.t)}</h2><span class="ghr">♡</span></div>
+ ${PHX(p,1,'left:13cqw;top:27cqw;width:36cqw;height:36cqw')}${PHX(p,2,'left:52cqw;top:27cqw;width:36cqw;height:36cqw')}${PHX(p,3,'left:13cqw;top:66cqw;width:57cqw;height:46cqw')}
+ ${TXA(p,'n1',p.cap||'Pequenos detalhes, grandes histórias','gside')}
+ <span class="ghr" style="position:absolute;left:79cqw;top:112cqw">♡</span>
+ </div></section>`}
+function miniPage(p,i){const fig=window.ALB_IMGS?`<img class="mfig" src="${ALB_IMGS[(i*3)%ALB_IMGS.length]}" alt="">`:'';return `<section class="pg mini"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}
+ <p class="mq">${esc(p.t)}</p>${TXA(p,'n1','Escreva aqui…','mta')}${fig}</div></section>`}
+function memoPage(p,i){const f=(D[p.id]||{}).f||{};return `<section class="pg memo"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}
+ <div class="lace"></div>${PHX(p,1,'left:13cqw;top:9cqw;width:44cqw;height:33cqw;transform:rotate(-2deg)','gp mp')}
+ <p class="mlbl" style="left:62cqw;top:10cqw">Bem-vindo(a)!</p>
+ ${TXA(p,'nasc','Nasci em… às… com… kg','mhand','left:13cqw;top:47cqw;width:40cqw;height:16cqw')}
+ <div class="env"><span>minha primeira<br>mechinha</span></div>
+ ${PHX(p,2,'left:60cqw;top:22cqw;width:30cqw;height:30cqw;transform:rotate(3deg)','gp mp')}<p class="mlbl s" style="left:60cqw;top:54cqw">pulseirinha da maternidade</p>
+ ${PHX(p,3,'left:56cqw;top:66cqw;width:34cqw;height:34cqw;transform:rotate(-2deg)','gp mp card')}<p class="mlbl s" style="left:56cqw;top:102cqw">carimbo dos pezinhos</p>
+ ${TXA(p,'n2','Primeiro sorriso… música preferida…','mhand','left:13cqw;top:108cqw;width:76cqw;height:18cqw')}
+ <span class="flor" style="left:46cqw;top:70cqw">✿</span><span class="flor" style="left:84cqw;top:14cqw;font-size:3cqw">✿</span>
+ </div></section>`}
+const INP=(p,k,ph,st)=>{const f=(D[p.id]||{}).f||{};return `<input class="hin" style="${st||''}" data-pg="${p.id}" data-k="${k}" placeholder="${esc(ph)}" aria-label="${esc(ph)}" value="${esc(f[k]||'')}">`};
+function grid12Page(p,i){let h='';for(let n=0;n<12;n++){const c=n%3,r=Math.floor(n/3);const x=17+c*25,y=20+r*27;h+=`<div class="g12" style="left:${x}cqw;top:${y}cqw;transform:rotate(${[-2,1.5,-1,2][(n+r)%4]}deg)">${PHX(p,n+1,'position:relative;width:19cqw;height:19cqw;padding:0;box-shadow:none','gq')}<span>${n+1} ${n?'meses':'mês'}</span></div>`}
+ return `<section class="pg lay g12p"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="lt"><h2>${esc(p.t)}</h2><small>${esc(p.s||'')}</small></div>${h}</div></section>`}
+function fichaPage(p,i){const B=['Data','Hora','Peso','Altura','Cabelo','Olhos','Maternidade','Médico(a)'];
+ return `<section class="pg lay ficha"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="lt"><small class="up">${esc(p.s||'')}</small><h2>${esc(p.t)}</h2></div>
+ ${PHX(p,1,'left:24cqw;top:27cqw;width:52cqw;height:52cqw','gp')}
+ <div class="boxes">${B.map(k=>`<label class="bx"><span>${k}</span>${INP(p,k,'')}</label>`).join('')}</div>
+ <p class="ll" style="top:110cqw">o que sentimos ao te conhecer</p>${TXA(p,'n1','','lnz','top:114cqw;height:12cqw')}</div></section>`}
+function story3Page(p,i){const t=(k,ph,st,ar)=>`<div class="stx" style="${st}">${TXA(p,k,ph,'hand2')}<span class="arw">${ar}</span></div>`;
+ return `<section class="pg lay story3"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="lt left"><p class="pre">${esc(p.s||'')}</p><h2>${esc(p.t)}</h2><span class="ghr">♡</span></div>
+ ${PHX(p,1,'right:6cqw;top:8cqw;width:36cqw;height:36cqw','gp')}
+ ${t('n1','O que aconteceu primeiro…','left:12cqw;top:34cqw;width:40cqw','↗')}
+ ${PHX(p,2,'left:12cqw;top:52cqw;width:40cqw;height:34cqw','gp')}
+ ${t('n2','E depois…','right:6cqw;top:52cqw;width:36cqw','↙')}
+ ${PHX(p,3,'right:6cqw;top:90cqw;width:36cqw;height:36cqw','gp')}
+ ${t('n3','E então…','left:12cqw;top:92cqw;width:40cqw','↗')}</div></section>`}
+function scanPage(p,i){return `<section class="pg lay scan"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="lt"><small class="up">${esc(p.s||'')}</small><h2>${esc(p.t)}</h2></div>
+ ${PHX(p,1,'left:20cqw;top:26cqw;width:60cqw;height:46cqw','gp dark')}
+ <div class="boxes b3">${['Data','Semanas','Tamanho','Peso'].map(k=>`<label class="bx"><span>${k}</span>${INP(p,k,'')}</label>`).join('')}</div>
+ <p class="ll" style="top:100cqw">reação da mamãe e do papai</p>${TXA(p,'n1','','lnz','top:104cqw;height:24cqw')}</div></section>`}
+function diarioPage(p,i){return `<section class="pg lay diario"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}
+ <div class="dh"><div class="db"><span class="wx">☀ ☁ ☂ ❄</span><span class="dl">Data:</span>${INP(p,'Data','','width:22cqw')}</div><div class="db t"><span class="dl">Título:</span>${INP(p,'Titulo',p.t,'width:30cqw')}</div></div>
+ <div class="dloc"><span>⌖</span>${INP(p,'Onde','Onde foi…','width:46cqw')}<span class="stars">★ ★ ★ ★ ★</span></div>
+ ${PHX(p,1,'left:13cqw;top:31cqw;width:75cqw;height:50cqw','gp tp')}
+ <p class="ll" style="top:86cqw">♙ Quem estava:</p>${TXA(p,'n1','','lnz','top:90cqw;height:12cqw')}
+ <p class="ll" style="top:104cqw">✎ A história desse dia:</p>${TXA(p,'n2','','lnz','top:108cqw;height:18cqw')}</div></section>`}
+function fotos6Page(p,i){const g=PHX;return `<section class="pg lay fotos6"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}
+ ${INP(p,'t1',p.s||'escreva aqui…','position:absolute;left:14cqw;top:7cqw;width:44cqw;text-align:left;font-size:4.4cqw')}
+ ${g(p,1,'left:14cqw;top:13cqw;width:42cqw;height:52cqw','gp')}${g(p,2,'left:14cqw;top:69cqw;width:42cqw;height:52cqw','gp')}
+ ${g(p,3,'left:62cqw;top:9cqw;width:28cqw;height:26cqw','gp')}${g(p,4,'left:62cqw;top:38cqw;width:28cqw;height:26cqw','gp')}${g(p,5,'left:62cqw;top:67cqw;width:28cqw;height:26cqw','gp')}${g(p,6,'left:62cqw;top:96cqw;width:28cqw;height:26cqw','gp')}
+ </div></section>`}
+function jornalPage(p,i){return `<section class="pg lay jornal"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}
+ <p class="jt">${esc(p.t)}</p>${PHX(p,1,'left:14cqw;top:17cqw;width:74cqw;height:50cqw','gp')}
+ ${INP(p,'Data','hora · data','position:absolute;left:14cqw;top:70cqw;width:40cqw;text-align:left;font-size:3.6cqw')}
+ ${TXA(p,'n1','Escreva aqui como foi esse dia…','jtx')}</div></section>`}
+function textoPage(p,i){return `<section class="pg lay texto"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}
+ <div class="kf"><p class="kq">${esc(p.t)}</p>${TXA(p,'n1','','ktx')}</div>
+ <div class="kf2">${TXA(p,'n2',p.s||'Uma frase para guardar…','ktx2')}<span class="sig">${INP(p,'ass','assinatura','width:30cqw')}</span></div></div></section>`}
+
+const CVB=(p,n,lbl,sm)=>{const sid=p.id+'-f'+n,sd=D[sid]||{};return `<button class="ph" data-ph="${sid}" aria-label="${esc(lbl||'Adicionar foto')}">${sd.foto?`<img src="${PU(sd.foto)}" alt="Foto" loading="lazy"><span class="chg">trocar</span>`:`<span class="em"><span><b>${esc(lbl||'toque aqui')}</b>${sm?'':'para pôr a foto'}</span></span>`}</button>`};
+const CVH=(k,t)=>`<p class="ck"><b>✦</b>${esc(k)}<b>✦</b></p><h2 class="ctl">${esc(t)}</h2>`;
+const CVW=(p,i,h)=>`<section class="pg cv"><div class="sheet" style="--a:${ACC[0]};--b:${ACC[(i%4)*2+1]}">${WIRE}${h}</div></section>`;
+const NOME1=()=>(info.nome||'').trim().split(/\s+/)[0]||'';
+function cvDias(p,i){return CVW(p,i,CVH('memórias',p.t)+
+ `<div class="cvp t1" style="left:10cqw;top:22cqw;width:42cqw;height:52cqw;transform:rotate(-3.5deg)">${CVB(p,1)}</div>`+
+ `<div class="cvp t2" style="left:51cqw;top:33cqw;width:37cqw;height:45cqw;transform:rotate(4deg)">${CVB(p,2)}</div>`+
+ `<div class="cvp t3" style="left:13cqw;top:82cqw;width:34cqw;height:42cqw;transform:rotate(2deg)">${CVB(p,3)}</div>`+
+ `<div class="cvc" style="left:51cqw;top:84cqw;width:38cqw;transform:rotate(-2deg)"><label>data:${INP(p,'Data','')}</label><label>peso:${INP(p,'Peso','')}</label><label>local:${INP(p,'Local','')}</label></div>`+
+ `<div class="cvn" style="left:54cqw;top:111cqw;width:33cqw;height:17cqw;padding:2.4cqw 3cqw;transform:rotate(1.5deg)"><p>um pedacinho<br>da nossa história</p>${TXA(p,'n1','','','height:8cqw')}</div>`)}
+function cvMom(p,i){let h='';const R=[-2,2.5,1.5,-2.5,-1,2];for(let n=0;n<6;n++){const c=n%2,r=Math.floor(n/2);h+=`<div class="cvp ${['t1','t2','t2','t3','t3','t1'][n]}" style="left:${c?52:11}cqw;top:${22+r*37}cqw;width:37cqw;height:33cqw;transform:rotate(${R[n]}deg)">${CVB(p,n+1)}<div class="cvd">${INP(p,'d'+(n+1),'__/__/__')}</div></div>`}
+ return CVW(p,i,CVH('álbum',p.t)+h)}
+function cvMes(p,i){const nm=NOME1();return CVW(p,i,CVH(nm||'meu mês',p.t)+
+ `<div class="cvp t1" style="left:11cqw;top:22cqw;width:79cqw;height:58cqw;padding-bottom:9cqw">${CVB(p,1,'a foto do mês')}<p class="cvcap">${esc(nm?nm+', 1 mês':'1 mês')}</p></div>`+
+ `<div class="cvl" style="left:12cqw;top:85cqw;width:77cqw"><p class="cvlt">momentos favoritos</p>${TXA(p,'n1','','','height:24cqw')}</div>`+
+ ['selo','bilhete','foto','lembrança'].map((l,n)=>`<div class="cvs" style="left:${11+n*20}cqw;top:115cqw;width:17cqw;height:13cqw;transform:rotate(${[-2,1.5,-1,2][n]}deg)">${CVB(p,n+2,l,1)}</div>`).join(''))}
+function cvGuard(p,i){const nm=NOME1();return CVW(p,i,CVH('lembranças',p.t)+
+ `<div class="cvt" style="left:10cqw;top:21cqw;width:81cqw;height:24cqw"><div class="tk">${CVB(p,1,'cole o bilhete',1)}</div><div class="tb"><h3>Meu primeiro passeio</h3><label>onde fomos:${INP(p,'Onde fomos','')}</label><label>quem estava:${INP(p,'Quem estava','')}</label></div></div>`+
+ `<div class="cvp t1" style="left:10cqw;top:51cqw;width:39cqw;height:38cqw;padding-bottom:8cqw;transform:rotate(-2deg)">${CVB(p,2)}<p class="cvcap">um cartão ou carta</p></div>`+
+ `<div class="cvn gold" style="left:53cqw;top:52cqw;width:38cqw;height:16cqw;transform:rotate(1.5deg)"><p>frase do dia</p>${TXA(p,'frase','“ ”','','height:6cqw;text-align:center')}</div>`+
+ `<div class="cvo" style="left:53cqw;top:71cqw;width:18cqw;height:18cqw">${CVB(p,3,'mechinha de cabelo',1)}</div>`+
+ `<div class="cvo" style="left:73cqw;top:71cqw;width:18cqw;height:18cqw">${CVB(p,4,'pulseirinha',1)}</div>`+
+ `<div class="cvl box" style="left:10cqw;top:95cqw;width:81cqw;height:33cqw;box-shadow:.6cqw .8cqw 0 rgba(0,0,0,.05)"><p class="cvlt">Cartas para ${esc(nm||'você')}</p>${TXA(p,'cartas','','','height:24cqw')}</div>`)}
+
+function cvPrim(p,i){const it=['primeira risada','primeira papinha','primeiro dentinho'];return CVW(p,i,CVH('memórias',p.t)+
+ `<div class="cvp t1" style="left:10cqw;top:22cqw;width:39cqw;height:42cqw;transform:rotate(-4deg)">${CVB(p,1,'primeiro sorriso')}<div class="cvd">${INP(p,'d1','__/__/__')}</div></div>`+
+ `<div class="cvp t2" style="left:52cqw;top:25cqw;width:38cqw;height:42cqw;transform:rotate(4deg)">${CVB(p,2,'primeiro banho')}<div class="cvd">${INP(p,'d2','__/__/__')}</div></div>`+
+ `<div class="cvp t3" style="left:47cqw;top:76cqw;width:35cqw;height:40cqw;transform:rotate(-2deg)">${CVB(p,3,'primeiro passeio')}<div class="cvd">${INP(p,'d3','__/__/__')}</div></div>`+
+ `<div class="cvi" style="left:11cqw;top:76cqw;width:34cqw">${it.map(t=>`<p>${t}</p>${INP(p,t,'quando e como foi')}`).join('')}</div>`)}
+function cvMarcos(p,i){let h='';for(let n=0;n<12;n++){const c=n%3,r=Math.floor(n/3);h+=`<div class="cmk${[0,2,4,6,8,10].includes(n)?' t1':''}" style="left:${11+c*27}cqw;top:${22+r*27}cqw;width:24cqw;height:24cqw;background:${(n+r)%3===1?ACC[(n%4)*2+1]:'#fff'};transform:rotate(${[-2,1.5,-1,2,-1.5,1][n%6]}deg)"><b>${n+1}</b><span>${n?'meses':'mês'}</span>${TXA(p,'m'+(n+1),'peso · altura · novidades','')}</div>`}
+ return CVW(p,i,CVH('mês a mês',p.t)+h)}
+function cvRotina(p,i){const R=['Acordo às','Mamadas','Sonecas','Banho','Passeio','Durmo às'];return CVW(p,i,CVH('dia a dia',p.t)+
+ R.map((t,n)=>`<div class="crw${n%2?'':' t1'}" style="top:${22+n*16}cqw;background:${n%2?'#fff':(n%4?'var(--b)':'var(--c2)')};transform:rotate(${n%2?.6:-.8}deg)"><p>${t}</p>${INP(p,t,'')}</div>`).join('')+
+ `<div class="cst" style="left:16cqw;top:122cqw;width:68cqw;background:transparent;box-shadow:none"><p>Meu cheirinho favorito:</p>${INP(p,'Cheirinho','')}</div>`)}
+function cvCha(p,i){const box=(k,t,l,tp)=>`<div class="cvl box cvp ${tp}" style="left:${l}cqw;top:84cqw;width:37cqw;height:43cqw;padding:3cqw 4cqw;transform:rotate(${l<40?-1.2:1.4}deg)"><p class="cvlt">${t}</p>${TXA(p,k,'','','height:32cqw')}</div>`;return CVW(p,i,CVH('dia de festa',p.t)+
+ `<div class="cvp t2" style="left:10cqw;top:23cqw;width:41cqw;height:46cqw;transform:rotate(-2.5deg)">${CVB(p,1,'foto do chá')}</div>`+
+ [['Data','Data:'],['Local','Local:'],['Tema','Tema:']].map(([k,l],n)=>`<div class="cst" style="left:56cqw;top:${28+n*11}cqw;width:34cqw;transform:rotate(${[1.5,-1,1][n]}deg)"><p>${l}</p>${INP(p,k,'')}</div>`).join('')+
+ box('conv','Convidados',10,'t1')+box('pres','Presentes recebidos',52,'t2'))}
+function page(p,i){if(p.ty==="cvprim")return cvPrim(p,i);if(p.ty==="cvmarcos")return cvMarcos(p,i);if(p.ty==="cvrot")return cvRotina(p,i);if(p.ty==="cvcha")return cvCha(p,i);if(p.ty==="cvdias")return cvDias(p,i);if(p.ty==="cvmom")return cvMom(p,i);if(p.ty==="cvmes")return cvMes(p,i);if(p.ty==="cvguard")return cvGuard(p,i);if(p.ty==='fotos6')return fotos6Page(p,i);if(p.ty==='jornal')return jornalPage(p,i);if(p.ty==='texto')return textoPage(p,i);if(p.ty==='grid12')return grid12Page(p,i);if(p.ty==='ficha')return fichaPage(p,i);if(p.ty==='story3')return story3Page(p,i);if(p.ty==='scan')return scanPage(p,i);if(p.ty==='diario')return diarioPage(p,i);if(p.ty==='grid3')return gridPage(p,i);if(p.ty==='mini')return miniPage(p,i);if(p.ty==='memo')return memoPage(p,i);if(p.ty==='scrap')return scrapPage(p,i);if(p.ty==='scrap2')return scrapPage2(p,i);const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
  if(p.ty==='cover')return `<section class="pg cover${info.gemeos?' gem':''}"><div class="sheet p1" style="--a:${ACC[0]}">${WIRE}<div class="in"><p class="kk">o livro ${esc(art())}</p><div class="nm"><input id="nome" value="${esc(info.nome)}" placeholder="Nome" aria-label="Nome do bebê"></div>${info.gemeos?`<p class="kk" style="margin:-1cqw 0">e</p><div class="nm"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê"></div>`:''}${QV?`<p class="kk" style="margin:1.2cqw 0 .5cqw">contado ${QV.a==='a'?'pela':'pelo'} ${QV.n}</p>`:''}${photo(p)}<p class="sb">${info.gemeos?'nascemos em':'nasci em'}</p><div class="nb"><input id="nasc" value="${esc(info.nasc)}" placeholder="dia, mês e ano" aria-label="Data de nascimento"></div></div><span class="ill" style="left:10cqw;top:4cqw;right:auto;bottom:auto">${ILL[IL[3]]}</span><span class="ill" style="top:4cqw;bottom:auto">${ILL[IL[4]]}</span><span class="ill" style="right:50%;margin-right:-8cqw;width:16cqw;height:16cqw">${ILL[IL[0]]}</span></div></section>`;
  const sub=[p.bb?((p.bb===1?info.nome:info.nome2)||('bebê '+p.bb)):'',p.s||''].filter(Boolean).join(' · ');
  const ED=p.id.startsWith('livre');const head=`<div class="lab"><h2${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_h"`:''}>${esc(ED&&f._h||p.t)}</h2>${sub?`<small${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_s"`:''}>${esc(ED&&f._s||sub)}</small>`:''}</div>`;
@@ -393,8 +741,8 @@ function page(p,i){const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
   return `<section class="pg"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}<div class="tree"><div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Bisavó','Bisavô','Bisavó ','Bisavô '].map(t).join('')}</div><div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Avó materna','Avô materno','Avó paterna','Avô paterno'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr 1fr;padding:0 8cqw">${['Mamãe','Papai'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr;padding:0 22cqw">${t('Eu')}</div></div></div>${ill}</div></section>`}
  if(p.ty==='big'){const BG=!p.id.startsWith('dedic')&&!p.id.startsWith('livre')?NEU[(NEUI[PK(p.id)]??=Object.keys(NEUI).length)%NEU.length]:null;return `<section class="pg big${BG?' bgp':''}"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}${BG?`<img class="bigbg" src="${BG[0]}" alt="">`:''}<div class="in"${BG?` style="${BG[1]}"`:''}>${head}<div class="nt">${rest.length?`<div class="fg">${rest.map(k=>fd(p,f,k)).join('')}</div>`:''}<span class="tl${ED?' ed':''}"${ED?` contenteditable="true" spellcheck="false" data-pg="${p.id}" data-k="_l"`:''}>${esc(ED&&f._l||p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}">${esc(f._t||'')}</textarea></div></div>${BG?'':ill}</div></section>`}
  const lines=p.tx?(rest.length>2?2:rest.length?3:5):0;
- return `<section class="pg${!rest.length&&!p.tx?' solo':''}"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}${photo(p)}
- ${rest.length||p.tx?`<div class="nt">${rest.length?`<div class="fg">${rest.slice(0,4).map(k=>fd(p,f,k)).join('')}</div>`:''}${p.tx?`<span class="tl${ED?' ed':''}"${ED?` contenteditable="true" spellcheck="false" data-pg="${p.id}" data-k="_l"`:''}>${esc(ED&&f._l||p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}" style="height:${lines*6}cqw">${esc(f._t||'')}</textarea>`:''}</div>`:''}</div>${stk}${ill}</div></section>`}
+ const SC=(!rest.length&&!p.tx)?'':` sc sc${i%2}${rest.length>2?' sm':''}`;return `<section class="pg${!rest.length&&!p.tx?' solo':''}${SC}"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}${photo(p)}
+ ${rest.length||p.tx?`<div class="nt">${dt&&SC?`<label class="ndate">no dia <input data-pg="${p.id}" data-k="Data" value="${esc(f.Data||'')}" placeholder="__/__/__" aria-label="Data"></label>`:''}${rest.length?`<div class="fg">${rest.slice(0,4).map(k=>fd(p,f,k)).join('')}</div>`:''}${p.tx?`<span class="tl${ED?' ed':''}"${ED?` contenteditable="true" spellcheck="false" data-pg="${p.id}" data-k="_l"`:''}>${esc(ED&&f._l||p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}" style="height:${lines*6}cqw">${esc(f._t||'')}</textarea>`:''}</div>`:''}</div>${stk}${ill}</div></section>`}
 /* mesversário/aniversário têm 5 campos: mostra os 4 primeiros fora a data */
 const TW=['ola','nasci','pareco','maos','pes','lembr','mes1','mes2','mes3','mes4','mes5','mes6','mes7','mes8','mes9','mes10','mes11','mes12','ano1','ano2','ano3','ano4','ano5'];
 const ALL=()=>P.flatMap(p=>info.gemeos&&TW.includes(p.id)?[{...p,bb:1},{...p,id:p.id+'-b',bb:2}]:[p]);
@@ -402,7 +750,10 @@ const VP=()=>ALL().filter(p=>!(info.ocultas||[]).includes(p.id));
 function art(){return info.art||'da'}
 function nomes(){return info.gemeos?[info.nome,info.nome2].filter(Boolean).join(' e '):info.nome}
 function tt(){const n=nomes();return (n?'Livro '+art()+' '+n:'Meu livro')+(QV?' · contado '+(QV.a==='a'?'pela':'pelo')+' '+QV.n:'')}
-function render(){const v=VP();$('deck').innerHTML=v.map(page).join('');
+function fitSc(){document.querySelectorAll('.pg.sc').forEach(pg=>{const sh=pg.querySelector('.sheet'),nt=pg.querySelector('.nt'),pol=pg.querySelector('.pol');if(!sh||!nt||!pol)return;pol.style.removeProperty('width');const W=sh.getBoundingClientRect().width;if(!W)return;let w=pol.getBoundingClientRect().width/W*100;const lim=()=>sh.getBoundingClientRect().bottom-W*0.02;let n=0;while(n++<30&&w>30&&nt.getBoundingClientRect().bottom>lim()){w-=2;pol.style.setProperty('width',w+'cqw','important')}})}
+function fitBg(){document.querySelectorAll('.bgp .lab h2').forEach(h=>{h.style.fontSize='';const lab=h.parentElement;const max=parseFloat(getComputedStyle(lab).minHeight)||0;let fs=parseFloat(getComputedStyle(h).fontSize);const lh=()=>h.getBoundingClientRect().height;let n=0;while(n++<40&&fs>8&&(h.scrollWidth>h.clientWidth+1||(max&&lh()>max*0.62)||lh()>fs*2.4)){fs-=1;h.style.setProperty('font-size',fs+'px','important')}})}
+addEventListener('resize',()=>{fitBg();fitSc()});if(document.fonts)document.fonts.ready.then(()=>{fitBg();fitSc()});if(document.fonts)document.fonts.ready.then(()=>fitBg());
+function render(){const v=VP();$('deck').innerHTML=v.map(page).join('');setTimeout(fitBg,0);setTimeout(fitSc,30);
  [...$('deck').children].forEach((sec,i)=>{if(v[i].ty==='cover')return;const b=document.createElement('button');b.className='del';b.dataset.del=v[i].id;b.textContent='excluir esta página';sec.appendChild(b)});$('ttl').textContent=tt();pn()}
 function st(t){$('st').textContent=t}
 function cur(){return Math.round($('deck').scrollLeft/$('deck').clientWidth)}
