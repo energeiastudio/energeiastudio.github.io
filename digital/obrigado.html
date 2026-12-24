@@ -31,7 +31,7 @@ function ok(){
  if(!prod.l){box.innerHTML=`<p class="k">pagamento confirmado</p><h1>Obrigada!</h1><p>Recebemos o pedido da sua <b>agenda personalizada 2027</b>. Agora é a parte mais gostosa: chame a gente no Direct para escolher a capa, o miolo do seu nicho, o seu nome ou a sua marca, e combinar o envio.</p><a class="btn" href="${IG}" target="_blank" rel="noopener">Personalizar no Direct</a><p>Tenha em mãos o comprovante do pagamento.</p>`;return}
  let u=new URL(prod.l,location.href).href,vt='';
  if(prod===P.livro){let v='pais',c='';try{v=localStorage.getItem('compra-versao')||'pais';c=localStorage.getItem('compra-capa')||''}catch(_){}
-  const VS={pais:['ZmJmOTNkODE=','da mamãe e do papai'],'avo-f':['YTdjM2UxZjA=','da vovó'],'avo-m':['YjJkOTRlNmE=','do vovô'],dinda:['YzVlODFiM2Q=','da dinda'],dindo:['ZDlmMjZhNGM=','do dindo'],padrinhos:['ZTJjODNmNWI=','dos padrinhos'],mae:['YmE2MDc1MzI=','só da mamãe'],pai:['MzIzNTAwYjA=','só do papai']};const x=VS[v]||VS.pais;
+  const VS={pais:['ZmJmOTNkODE=','da mamãe e do papai'],'avo-f':['YTdjM2UxZjA=','da vovó'],'avo-m':['YjJkOTRlNmE=','do vovô'],dinda:['YzVlODFiM2Q=','da dinda'],dindo:['ZDlmMjZhNGM=','do dindo'],avos:['N2YxYzlhNGU=','dos avós'],padrinhos:['ZTJjODNmNWI=','dos padrinhos'],mae:['YmE2MDc1MzI=','só da mamãe'],pai:['MzIzNTAwYjA=','só do papai']};const x=VS[v]||VS.pais;
   u=new URL('../l/'+atob(x[0])+'/'+(c?'?capa='+encodeURIComponent(c):''),location.href).href;vt=' Versão <b>'+x[1]+'</b>.'}
  box.innerHTML=`<p class="k">pagamento confirmado</p><h1>Obrigada!</h1><p>${prod.txt}${vt} <b>Salve este link</b>: é por ele que você vai abrir sempre.</p>
  <a class="btn" href="${u}">${prod.bt}</a><br><button class="btn gh" id="cp">Copiar o link</button>
