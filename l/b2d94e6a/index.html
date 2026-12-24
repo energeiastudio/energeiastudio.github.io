@@ -101,7 +101,7 @@ try{var c=localStorage.getItem("livro-cor-avo-m")||"rosa";document.body.classNam
 .leaf input{text-align:center;font-family:"Caveat",cursive;font-size:4cqw;color:var(--pen);height:5cqw}
 </style>
 <div id="hi" hidden style="max-width:520px;margin:10px auto 0;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--c3);font-size:.92rem;line-height:1.45;color:var(--ink);position:relative;margin-left:14px;margin-right:14px">
- <b style="font-family:'Great Vibes',cursive;font-weight:400;font-size:1.7rem">Bem-vinda ao seu livro!</b><br>Toque nos espaços para escrever e na foto para escolher da galeria. Tudo fica salvo sozinho neste aparelho. Arraste para o lado para virar a página.<br><span style="color:var(--mute)">Dica: no navegador, toque em compartilhar e em "Adicionar à Tela de Início" para abrir o livro como um app.</span>
+ <b style="font-family:'Great Vibes',cursive;font-weight:400;font-size:1.7rem">Bem-vinda ao seu livro!</b><br>Toque nos espaços para escrever e na foto para escolher da galeria. Tudo fica salvo sozinho neste aparelho. Arraste para o lado para virar a página.<br><span style="color:var(--mute)">Dica: ponha o livro na Tela de Início do celular, como um app. <button type="button" onclick="document.getElementById('inst').click()" style="border:0;background:none;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer">Ver como fazer no iPhone e no Android</button></span>
  <button id="hix" style="position:absolute;top:6px;right:8px;width:40px;height:40px;font-size:1.1rem" aria-label="Fechar">✕</button></div>
 <main class="deck" id="deck"></main>
 <p class="pn" id="pn"></p>
@@ -421,14 +421,24 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 .kcb{border:2px solid transparent;border-radius:12px;background:#fff;padding:4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem;color:var(--ink)}
 .kcb.on{border-color:var(--ink)}.kcb img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block}
 .kcb b{font-weight:500}.kci{width:100%;aspect-ratio:3/4;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--c1);font-size:.8rem}
+.bkb{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:560px;margin:0 auto;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 16px 40px -14px rgba(0,0,0,.35);display:none}
+.bkb.on{display:block}.bkb p{margin:0 0 10px;font-size:.92rem;color:var(--ink);line-height:1.45}.bkb div{display:flex;gap:8px;flex-wrap:wrap}.bkb .btn{min-height:42px}
+.ins{border:1px solid var(--c3);border-radius:16px;padding:10px 14px;margin-top:10px}.ins h3{margin:2px 0 4px;font-family:"Baloo 2",sans-serif;font-size:1.1rem;color:var(--ink)}.ins ol{margin:0;padding-left:20px;line-height:1.6;color:var(--ink);font-size:.93rem}.ins.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 </style>
 <div class="tools"><button class="btn" id="pdf">Baixar o livro em PDF</button><button class="btn l" id="idx2">Sumário</button><button class="btn l" id="kcbtn">Escolher capa</button><button class="btn l" id="pedir">Pedir recados</button><div class="sty" role="group" aria-label="Cor do livro"><span>Cor:</span><button data-cor="rosa" aria-label="Rosa" title="Rosa" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f2c6cf"></button><button data-cor="verde" aria-label="Verde" title="Verde" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#bfe3d2"></button><button data-cor="azul" aria-label="Azul" title="Azul" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#c9dcee"></button><button data-cor="lilas" aria-label="Lilás" title="Lilás" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#dccfec"></button><button data-cor="amarelo" aria-label="Amarelo" title="Amarelo" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f3e3b0"></button><button data-cor="pessego" aria-label="Pêssego" title="Pêssego" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f6d4c1"></button><button data-cor="areia" aria-label="Areia" title="Areia" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#e6dccf"></button></div>
 <div class="sty" role="group" aria-label="Bebê"><span>Bebê:</span><button data-bebe="menina">Menina</button><button data-bebe="menino">Menino</button></div>
 <div class="sty" role="group" aria-label="Gêmeos"><span>Gêmeos:</span><button data-bebe="gem-meninas">Duas meninas</button><button data-bebe="gem-casal">Casal</button><button data-bebe="gem-meninos">Dois meninos</button></div>
 <div class="sty" role="group" aria-label="Letra dos títulos"><span>Letra:</span><button data-fonte="dancing" style="font-family:'Dancing Script';font-size:1.1rem">Manuscrita</button><button data-fonte="alex" style="font-family:'Alex Brush';font-size:1.25rem">Caligrafia</button><button data-fonte="sacramento" style="font-family:'Sacramento';font-size:1.3rem">Delicada</button><button data-fonte="fraunces" style="font-family:'Fraunces';font-style:italic">Clássica</button></div>
 <div class="sty" role="group" aria-label="Estilo do livro"><span>Estilo do livro:</span><button data-sty="eleg" aria-pressed="true">Elegante</button><button data-sty="fun" aria-pressed="false">Divertido</button></div><p class="msg" id="msg">Todas as páginas têm o mesmo tamanho (15 × 20 cm) para imprimir e encadernar.</p>
-<div class="sty"><button id="bk">Salvar cópia de segurança</button><button id="rs">Restaurar cópia</button></div>
-<p class="msg">Seu livro fica salvo neste aparelho, no navegador. Faça uma cópia de segurança de vez em quando e, se trocar de celular, é só restaurar.</p><input type="file" id="rsf" accept="application/json,.json" hidden></div>
+<div class="sty"><button id="bk">Salvar cópia no Drive, iCloud ou WhatsApp</button><button id="rs">Restaurar cópia</button><button id="inst">Pôr na Tela de Início</button></div>
+<p class="msg">Seu livro fica salvo neste aparelho, sozinho, mesmo fechando o navegador. Uma vez por mês, salve uma cópia no Drive, no iCloud ou no WhatsApp: se perder ou trocar de celular, é só abrir o link no aparelho novo e tocar em Restaurar cópia.</p><input type="file" id="rsf" accept="application/json,.json" hidden></div>
+<div class="bkb" id="bkb" role="status"><p><b>Que tal salvar uma cópia do livro?</b> Se o celular for perdido, a cópia é o que guarda as suas fotos e lembranças.</p><div><button class="btn" id="bkgo">Salvar cópia</button><button class="btn l" id="bkno">Depois</button></div></div>
+<div class="ov" id="instov" role="dialog" aria-label="Pôr na Tela de Início"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Pôr na Tela de Início</h2><button class="ib" id="instx" aria-label="Fechar">✕</button></div>
+<p style="color:var(--mute);margin:6px 0 12px;font-size:.92rem">O livro vira um ícone no celular, como um aplicativo, e abre sempre no mesmo lugar, com tudo salvo.</p>
+<button class="btn" id="instgo" style="display:none;width:100%;margin-bottom:12px">Instalar agora</button>
+<div class="ins" id="ins-ios"><h3>iPhone</h3><ol><li>Abra o livro no <b>Safari</b>.</li><li>Toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima ⬆︎), na barra de baixo.</li><li>Role e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. Pronto: o ícone do livro aparece junto dos seus apps.</li></ol><p class="msg">No Chrome do iPhone: toque em Compartilhar ⬆︎, na barra de endereço, e em Adicionar à Tela de Início.</p></div>
+<div class="ins" id="ins-and"><h3>Android</h3><ol><li>Abra o livro no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos ⋮</b>, no canto de cima.</li><li>Toque em <b>Adicionar à tela inicial</b> (em alguns celulares aparece <b>Instalar app</b>).</li><li>Confirme em <b>Adicionar</b> ou <b>Instalar</b>. O ícone do livro aparece na tela inicial.</li></ol></div>
+<p class="msg" style="margin-top:10px">Abra sempre pelo ícone. Assim o livro fica sempre no mesmo lugar, com tudo o que você já preencheu.</p></div></div>
 <div class="ov" id="kcov" role="dialog" aria-label="Escolher capa"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Escolha a capa</h2><button class="ib" id="kcx" aria-label="Fechar">✕</button></div><p style="color:var(--mute);margin:6px 0 0;font-size:.9rem">O nome e a data entram sozinhos. As páginas de dentro ficam na cor da capa.</p><div id="kcl"></div></div></div>
 <div class="ov" id="ov" role="dialog" aria-label="Sumário"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Sumário</h2><button class="ib" id="cx" aria-label="Fechar">✕</button></div><div id="list"></div></div></div>
 <input type="file" id="file" accept="image/*" hidden>
@@ -884,12 +894,29 @@ $('bk').onclick=async()=>{const m=$('msg');m.textContent='Preparando a cópia…
  for(const k of await tx('kv','readonly',o=>o.getAllKeys()))kv[k]=await tx('kv','readonly',o=>o.get(k));
  for(const k of await tx('fotos','readonly',o=>o.getAllKeys()))fotos[k]=await b64(await tx('fotos','readonly',o=>o.get(k)));
  const data=new Blob([JSON.stringify({v:1,cor:localStorage.getItem('livro-cor-avo-m')||'rosa',capa:localStorage.getItem('livro-capa')||'',kv,fotos})],{type:'application/json'});
- await LOCAL.dl.save({filename:'copia-livro-'+(nomes()||'bebe').toLowerCase().replace(/[^a-z0-9]+/gi,'-')+'.json',data});m.textContent='Cópia salva! Guarde esse arquivo no Google Drive, no iCloud ou no WhatsApp.'}catch(e){m.textContent='Não consegui fazer a cópia agora.'}};
+ const fn='copia-livro-'+(nomes()||'bebe').toLowerCase().replace(/[^a-z0-9]+/gi,'-')+'.json';
+ try{localStorage.setItem('livro-bk-at',String(Date.now()));localStorage.setItem('livro-bk-fotos',String(Object.keys(fotos).length))}catch(_){}
+ let shared=false;try{const file=new File([data],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Cópia do livro do bebê',text:'Cópia de segurança do livro do bebê. Guarde no Drive, no iCloud ou no WhatsApp.'});shared=true}}catch(e){if(e&&e.name==='AbortError'){m.textContent='Cópia não enviada. Toque de novo quando quiser.';return}}
+ if(!shared)await LOCAL.dl.save({filename:fn,data});
+ m.textContent=shared?'Cópia enviada! Se perder o celular, é com ela que você recupera o livro.':'Cópia salva! Guarde esse arquivo no Google Drive, no iCloud ou no WhatsApp.';bkHide()}catch(e){m.textContent='Não consegui fazer a cópia agora.'}};
 $('rs').onclick=()=>{$('rsf').value='';$('rsf').click()};
 $('rsf').addEventListener('change',async()=>{const f=$('rsf').files[0];if(!f)return;const m=$('msg');try{const j=JSON.parse(await f.text());if(!j.kv)throw 0;
  for(const k in j.kv)await tx('kv','readwrite',o=>o.put(j.kv[k],k));
  for(const k in j.fotos){const b=await (await fetch(j.fotos[k])).blob();await tx('fotos','readwrite',o=>o.put(b,k))}
  try{if(typeof j.capa==='string')localStorage.setItem('livro-capa',j.capa);localStorage.setItem('livro-cor-avo-m',['rosa','verde','azul','lilas','amarelo','pessego','areia'].includes(j.cor)?j.cor:'rosa')}catch(_){}m.textContent='Livro restaurado!';setTimeout(()=>location.reload(),600)}catch(e){m.textContent='Esse arquivo não é uma cópia do livro.'}});
+
+/* lembrete de cópia e Tela de Início */
+function bkHide(){$('bkb').classList.remove('on')}
+async function bkCheck(){try{if(!loaded)return setTimeout(bkCheck,2000);const n=(await tx('fotos','readonly',o=>o.getAllKeys())).length;const now=Date.now(),at=+localStorage.getItem('livro-bk-at')||0,nf=+localStorage.getItem('livro-bk-fotos')||0,sz=+localStorage.getItem('livro-bk-snooze')||0;
+ if(n<3||now<sz)return;if(!at||now-at>30*864e5||n-nf>=15)$('bkb').classList.add('on')}catch(_){}}
+setTimeout(bkCheck,5000);
+$('bkgo').onclick=()=>{bkHide();$('bk').click()};
+$('bkno').onclick=()=>{bkHide();try{localStorage.setItem('livro-bk-snooze',String(Date.now()+7*864e5))}catch(_){}};
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(STANDALONE)$('inst').style.display='none';
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('instgo').style.display=''});
+$('instgo').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(_){}instEv=null;$('instgo').style.display='none';$('instov').classList.remove('on')};
+$('inst').onclick=()=>{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),and=/android/i.test(navigator.userAgent);$('ins-ios').classList.toggle('on',ios);$('ins-and').classList.toggle('on',and);const box=$('instov').querySelector('.box');if(and)box.insertBefore($('ins-and'),$('ins-ios'));$('instov').classList.add('on')};
+$('instx').onclick=()=>$('instov').classList.remove('on');$('instov').addEventListener('click',e=>{if(e.target.id==='instov')$('instov').classList.remove('on')});
 /* PDF para imprimir */
 const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 $('pdf').onclick=async()=>{const b=$('pdf'),m=$('msg');b.disabled=true;
