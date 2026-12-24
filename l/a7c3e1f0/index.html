@@ -36,7 +36,8 @@ input,textarea{font:inherit;color:inherit;background:transparent;border:0;outlin
 </style>
 </head>
 <body class="t-nahla e-eleg f-dancing">
-<script>try{var qc=new URLSearchParams(location.search).get("capa"),CM={"xadrez-bege":"areia","listras-rosa":"rosa","listras-azul":"azul","coroa-rosa":"rosa","coroa-azul":"azul","fazendinha-rosa":"rosa","fazendinha-azul":"azul","ursinho-rosa":"rosa","ursinho-azul":"azul","safari-rosa":"rosa","safari-azul":"azul","sereia-verde":"verde","sereia-azul":"azul"};if(qc!==null&&!localStorage.getItem("livro-capa-ok")){if(CM[qc]){localStorage.setItem("livro-capa",qc);localStorage.setItem("livro-cor-avo-f",CM[qc])}localStorage.setItem("livro-capa-ok","1")}}catch(e){}
+<script>window.QUEM="avo-f"</script>
+<script>try{var qc=new URLSearchParams(location.search).get("capa"),CM={"xadrez-bege":"areia","listras-rosa":"rosa","listras-azul":"azul","coroa-rosa":"rosa","coroa-azul":"azul","fazendinha-rosa":"rosa","fazendinha-azul":"azul","ursinho-rosa":"rosa","ursinho-azul":"azul","safari-rosa":"rosa","safari-azul":"azul","sereia-verde":"verde","sereia-azul":"azul"};if(qc!==null&&!localStorage.getItem("livro-capa-avo-f-ok")){if(CM[qc]){localStorage.setItem("livro-capa-avo-f",qc);localStorage.setItem("livro-cor-avo-f",CM[qc])}localStorage.setItem("livro-capa-avo-f-ok","1")}}catch(e){}
 try{var c=localStorage.getItem("livro-cor-avo-f")||"rosa";document.body.className=({rosa:"t-nahla",verde:"t-jade"}[c]||("t-"+c))+" e-eleg f-dancing"}catch(e){}</script>
 <style>
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -372,7 +373,7 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 .pg .ph{background-color:var(--a)}
 
 .cvi{position:absolute;z-index:2}
-.cvi p{margin:0;white-space:nowrap;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:3.8cqw;color:var(--ink)}
+.cvi p{margin:0;line-height:1.15;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:3.8cqw;color:var(--ink)}
 .cvi .hin{display:block;text-align:left;font-size:4cqw;border-bottom:.2cqw solid var(--c3);margin:0 0 4.4cqw}
 .cmk{position:absolute;z-index:2;box-sizing:border-box;text-align:center;padding:3cqw 1.6cqw 1cqw;box-shadow:.5cqw .7cqw 0 rgba(0,0,0,.05)}
 .cmk b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:8cqw;line-height:1;color:var(--ink);opacity:.45}
@@ -603,6 +604,40 @@ if(!(typeof QV!=='undefined'&&QV)){
 {const k=P.findIndex(p=>p.id==='ano5');if(k>=0){const st=P.length;A('ano5c','Aniversários','Meu 5º aniversário','mais lembranças da festa','5 aninhos ♡',[],'O tema, o bolo, quem veio, o que mais marcou…','scrap2');A('ano5f','Aniversários','Mais fotos','minha festa de 5 aninhos','',[],'','fotos6');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
 }
 
+
+/* ===== versões avós e padrinhos: visual novo ===== */
+if(typeof QV!=='undefined'&&QV){const avo=QUEM.startsWith('avo'),SOU=QV.sou,DA='d'+QV.a+' '+SOU,G1='Nós dois';
+ const put=(after,list)=>{let k=P.findIndex(p=>p.id===after);const st=P.length;list.forEach(a=>{A(...a.slice(0,8));if(a[8])P[P.length-1].lb=a[8];if(a[7]==='big')P[P.length-1].cap=null});const nw=P.splice(st);P.splice(k<0?P.length:k+1,0,...nw)};
+ put('conheci',[['qconheci2','Olá, mundo!','O dia em que te conheci','mais lembranças','Amor à primeira vista ♡',[],'Como foi te ver pela primeira vez, o que eu senti, o que eu disse…','scrap2'],['qconhecif','Olá, mundo!','Mais fotos','o dia em que te conheci','',[],'','fotos6']]);
+ put('colo',[['qdias','Olá, mundo!','Nossos primeiros dias juntos','','',[],'','cvdias'],['qprim','Olá, mundo!','Primeiras vezes com '+(QV.a==='a'?'a ':'o ')+SOU,'','',[],'','cvprim',['primeiro colo','primeiro banho','primeiro passeio','primeira viagem','primeiro presente','primeira noite na casa '+DA]]]);
+ put('presente',[['presente2','Olá, mundo!','O primeiro presente que te dei','mais lembranças','Com todo carinho ♡',[],'Por que escolhi, como você reagiu…','scrap2']]);
+ put('banho',[['banho2',G1,'O primeiro banho que te dei','mais lembranças','Cheirinho de bebê ♡',[],'Como foi, se você chorou ou adorou…','scrap2']]);
+ put('passeio',[['passeio2',G1,'Nosso primeiro passeio juntos','mais lembranças','Nós dois por aí ♡',[],'Aonde fomos, o que você viu, como se comportou…','scrap2'],['qdia',G1,'Um dia especial com '+(QV.a==='a'?'a ':'o ')+SOU,'','',[],'','diario'],['qguard',G1,'Guardados com carinho','','',[],'','cvguard',['Nosso primeiro passeio','uma lembrancinha','foto nossa']]]);
+ put('dormiu',[['dormiu2',G1,'A primeira noite na casa '+DA,'mais lembranças','Boa noite, meu amor ♡',[],'Como foi a noite, o que jantamos, a história que eu contei…','scrap2']]);
+ put('natal',[['natal2',G1,'Nosso primeiro Natal juntos','mais lembranças','Noite feliz ♡',[],'Onde passamos, quem estava, o presente que te dei…','scrap2']]);
+ put('viagem',[['viagem2',G1,'Nossa primeira viagem juntos','mais lembranças','Pé na estrada ♡',[],'Para onde fomos, como foi a viagem, o que mais marcou…','scrap2'],['viagemf',G1,'Mais fotos','nossa primeira viagem','',[],'','fotos6']]);
+ put('momentos',[['qmom',G1,'Pequenos grandes momentos','','',[],'','cvmom'],['qhist',G1,'Nossa história','como tudo aconteceu','',[],'','story3']]);
+ put('vm1',[['qmes','Seu primeiro ano','Nosso primeiro mês juntos','','',[],'','cvmes']]);
+ put('vm12',[['qmarcos','Seu primeiro ano','Nossos marcos','','',[],'','cvmarcos'],['qcresci','Seu primeiro ano','Você crescendo…','do 1º ao 12º mês','',[],'','grid12']]);
+ for(let y=5;y>=1;y--)put('ano'+y,[['ano'+y+'c','Aniversários','Seu '+(y===1?'primeiro':y+'º')+' aniversário','mais lembranças da festa',y+(y>1?' aninhos':' aninho')+' ♡',[],'O tema, o bolo, o que eu te dei, o que mais marcou…','scrap2'],['ano'+y+'f','Aniversários','Mais fotos','a sua festa de '+y+(y>1?' aninhos':' aninho'),'',[],'','fotos6']]);
+ if(avo){put('tradicoes',[['aprendi','Nós dois','O que eu aprendi sendo '+SOU,'',null,null,'Escreva aqui','big'],['sofaco','Nós dois','Coisas que só '+(QV.a==='a'?'a ':'o ')+SOU+' faz','',null,null,'Os mimos, as manias e os segredos que só a gente tem','big']])}
+ else{put('batizado',[['batizado2','Olá, mundo!','O seu batizado','mais lembranças','Abençoado(a) ♡',[],'Como foi o dia, quem estava, o que eu senti…','scrap2']]);put('promessas',[['aventuras','Nós dois','Nossas aventuras','passeios com '+(QV.a==='a'?'a ':'o ')+SOU,'',[],'','fotos6'],['sempre','Nós dois','O que '+(QV.a==='a'?'a ':'o ')+SOU+' sempre vai fazer por você','',null,null,'Escreva aqui','big']])}
+ put('chamou',[['chamou2',G1,'A primeira vez que você me chamou de '+SOU,'mais lembranças','Meu nome mais bonito ♡',[],'Como você falou, onde estávamos, o que eu senti…','scrap2']]);
+ put('passo',[['passo2',G1,'O primeiro passinho que eu vi','mais lembranças','Um passo de cada vez ♡',[],'Onde foi, para onde você andou, quem viu junto…','scrap2']]);
+ put('palavra',[['palavra2',G1,'A primeira palavrinha que eu ouvi','mais lembranças','Que voz linda ♡',[],'Qual foi a palavra e como você disse…','scrap2']]);
+ put('pascoa',[['pascoa2',G1,'Nossa primeira Páscoa juntos','mais lembranças','Caça aos ovinhos ♡',[],'Onde passamos, o ovo que te dei, quem estava…','scrap2']]);
+ put('junina',[['junina2',G1,'Nossa primeira festa junina','mais lembranças','Arraiá ♡',[],'A roupinha, as comidas, a quadrilha…','scrap2']]);
+ put('natal2',[['natalf',G1,'Mais fotos','nosso primeiro Natal','',[],'','fotos6']]);
+ if(avo)put('diaavos',[['diaavos2',G1,'Meu primeiro Dia dos Avós','mais lembranças','Melhor presente ♡',[],'O que fizemos juntos, o que você me deu…','scrap2']]);
+ put('qconhecif',[['qconhecij','Olá, mundo!','O dia em que te conheci','','',[],'','jornal']]);
+ put('pareco',[['qdetalhes','Olá, mundo!','Pequenos detalhes seus','','Pequenos detalhes que eu amo',[],'','grid3']]);
+ put('apelido',[['qamo','Olá, mundo!','O que eu mais amo em você…','','',[],'','mini']]);
+ put('dormiu2',[['qvisita',G1,'Quando você vem me visitar','o que a gente faz','',[],'','story3']]);
+ put('lugares',[['qlugares',G1,'Lugares em que já fomos juntos','','',[],'','fotos6']]);
+ put('fav3',[['qfav4','Páginas livres','Nossas fotos favoritas','mais fotos','',[],'','fotos6']]);
+ put('qfrase',[['qfrase2','Para sempre','Uma frase sua que eu nunca vou esquecer','Uma frase para guardar…','',[],'','texto']]);
+ put('sonho',[['qfrase','Para sempre','Uma frase para você guardar','Uma frase para guardar…','',[],'','texto']]);
+}
 /* ===== páginas estilo Canva ===== */
 if(!(typeof QV!=='undefined'&&QV)){const put=(after,alt,a)=>{let k=P.findIndex(p=>p.id===after);if(k<0)k=P.findIndex(p=>p.id===alt);const st=P.length;A(...a);const nw=P.splice(st);P.splice(k<0?P.length:k+1,0,...nw)};
  put('casa2','primnoite',['cvdias','Olá, mundo!','Nossos primeiros dias','','',[],'','cvdias']);
@@ -755,17 +790,17 @@ function cvMes(p,i){const nm=NOME1();return CVW(p,i,CVH(nm||'meu mês',p.t)+
  `<div class="cvl" style="left:12cqw;top:85cqw;width:77cqw"><p class="cvlt">momentos favoritos</p>${TXA(p,'n1','','','height:24cqw')}</div>`+
  ['selo','bilhete','foto','lembrança'].map((l,n)=>`<div class="cvs" style="left:${11+n*20}cqw;top:115cqw;width:17cqw;height:13cqw;transform:rotate(${[-2,1.5,-1,2][n]}deg)">${CVB(p,n+2,l,1)}</div>`).join(''))}
 function cvGuard(p,i){const nm=NOME1();return CVW(p,i,CVH('lembranças',p.t)+
- `<div class="cvt" style="left:10cqw;top:21cqw;width:81cqw;height:24cqw"><div class="tk">${CVB(p,1,'cole o bilhete',1)}</div><div class="tb"><h3>Meu primeiro passeio</h3><label>onde fomos:${INP(p,'Onde fomos','')}</label><label>quem estava:${INP(p,'Quem estava','')}</label></div></div>`+
+ `<div class="cvt" style="left:10cqw;top:21cqw;width:81cqw;height:24cqw"><div class="tk">${CVB(p,1,'cole o bilhete',1)}</div><div class="tb"><h3>${esc((p.lb&&p.lb[0])||'Meu primeiro passeio')}</h3><label>onde fomos:${INP(p,'Onde fomos','')}</label><label>quem estava:${INP(p,'Quem estava','')}</label></div></div>`+
  `<div class="cvp t1" style="left:10cqw;top:51cqw;width:39cqw;height:38cqw;padding-bottom:8cqw;transform:rotate(-2deg)">${CVB(p,2)}<p class="cvcap">um cartão ou carta</p></div>`+
  `<div class="cvn gold" style="left:53cqw;top:52cqw;width:38cqw;height:16cqw;transform:rotate(1.5deg)"><p>frase do dia</p>${TXA(p,'frase','“ ”','','height:6cqw;text-align:center')}</div>`+
- `<div class="cvo" style="left:53cqw;top:71cqw;width:18cqw;height:18cqw">${CVB(p,3,'mechinha de cabelo',1)}</div>`+
- `<div class="cvo" style="left:73cqw;top:71cqw;width:18cqw;height:18cqw">${CVB(p,4,'pulseirinha',1)}</div>`+
+ `<div class="cvo" style="left:53cqw;top:71cqw;width:18cqw;height:18cqw">${CVB(p,3,(p.lb&&p.lb[1])||'mechinha de cabelo',1)}</div>`+
+ `<div class="cvo" style="left:73cqw;top:71cqw;width:18cqw;height:18cqw">${CVB(p,4,(p.lb&&p.lb[2])||'pulseirinha',1)}</div>`+
  `<div class="cvl box" style="left:10cqw;top:95cqw;width:81cqw;height:33cqw;box-shadow:.6cqw .8cqw 0 rgba(0,0,0,.05)"><p class="cvlt">Cartas para ${esc(nm||'você')}</p>${TXA(p,'cartas','','','height:24cqw')}</div>`)}
 
-function cvPrim(p,i){const it=['primeira risada','primeira papinha','primeiro dentinho'];return CVW(p,i,CVH('memórias',p.t)+
- `<div class="cvp t1" style="left:10cqw;top:22cqw;width:39cqw;height:42cqw;transform:rotate(-4deg)">${CVB(p,1,'primeiro sorriso')}<div class="cvd">${INP(p,'d1','__/__/__')}</div></div>`+
- `<div class="cvp t2" style="left:52cqw;top:25cqw;width:38cqw;height:42cqw;transform:rotate(4deg)">${CVB(p,2,'primeiro banho')}<div class="cvd">${INP(p,'d2','__/__/__')}</div></div>`+
- `<div class="cvp rd" style="left:50cqw;top:76cqw;width:37cqw;height:37cqw">${CVB(p,3,'primeiro passeio')}<div class="cvd">${INP(p,'d3','__/__/__')}</div></div>`+
+function cvPrim(p,i){const L=p.lb||['primeiro sorriso','primeiro banho','primeiro passeio','primeira risada','primeira papinha','primeiro dentinho'],it=L.slice(3);return CVW(p,i,CVH('memórias',p.t)+
+ `<div class="cvp t1" style="left:10cqw;top:22cqw;width:39cqw;height:42cqw;transform:rotate(-4deg)">${CVB(p,1,L[0])}<div class="cvd">${INP(p,'d1','__/__/__')}</div></div>`+
+ `<div class="cvp t2" style="left:52cqw;top:25cqw;width:38cqw;height:42cqw;transform:rotate(4deg)">${CVB(p,2,L[1])}<div class="cvd">${INP(p,'d2','__/__/__')}</div></div>`+
+ `<div class="cvp rd" style="left:50cqw;top:76cqw;width:37cqw;height:37cqw">${CVB(p,3,L[2])}<div class="cvd">${INP(p,'d3','__/__/__')}</div></div>`+
  `<div class="cvi" style="left:11cqw;top:76cqw;width:34cqw">${it.map(t=>`<p>${t}</p>${INP(p,t,'quando e como foi')}`).join('')}</div>`)}
 function cvMarcos(p,i){let h='';for(let n=0;n<12;n++){const c=n%3,r=Math.floor(n/3);h+=`<div class="cmk${[0,2,4,6,8,10].includes(n)?' t1':''}" style="left:${11+c*27}cqw;top:${22+r*27}cqw;width:24cqw;height:24cqw;background:${(n+r)%3===1?ACC[(n%4)*2+1]:'#fff'};transform:rotate(${[-2,1.5,-1,2,-1.5,1][n%6]}deg)"><b>${n+1}</b><span>${n?'meses':'mês'}</span>${TXA(p,'m'+(n+1),'peso · altura · novidades','')}</div>`}
  return CVW(p,i,CVH('mês a mês',p.t)+h)}
@@ -791,7 +826,7 @@ const KCS={
 'safari-azul':{n:'Safári azul',cor:'azul',mono:{cx:50,top:14.7,top2:17.5,fs:50.8,fs2:43.3,col:'#a9c7d6',op:.7,bottom:62,ratio:.5},nm:{top:25,h:20,l:13.3,r:13.3,fs:16,col:'#245a78'},k:{t:'LIVRO DO BEBÊ',top:13,fs:3.67,ls:.32,col:'#245a78'},s:{top:68.3,fs:2.67,col:'#245a78'},d:{top:72.3,fs:4.33,col:'#245a78'}},
 'sereia-verde':{n:'Sereia verde',cor:'verde',nm:{top:33.3,h:25,l:25,r:25,fs:18.3,col:'#3f7f7a'},k:{t:'LIVRO DO BEBÊ',top:31,fs:2.5,ls:.3,col:'#3f7f7a'},s:{top:58.7,fs:2.33,col:'#3f7f7a'},d:{top:63,fs:4.33,col:'#3f7f7a'}},
 'sereia-azul':{n:'Sereia azul',cor:'azul',nm:{top:33.3,h:25,l:25,r:25,fs:18.3,col:'#2f5f86'},k:{t:'LIVRO DO BEBÊ',top:31,fs:2.5,ls:.3,col:'#2f5f86'},s:{top:58.7,fs:2.33,col:'#2f5f86'},d:{top:63,fs:4.33,col:'#2f5f86'}}};
-const KCID=(()=>{try{return localStorage.getItem('livro-capa')||''}catch(e){return ''}})();const KC=KCS[KCID]||null;
+const KCID=(()=>{try{return localStorage.getItem('livro-capa-avo-f')||''}catch(e){return ''}})();const KC=KCS[KCID]||null;
 const INI=n=>(n||'').trim().split(/\s+/).filter(w=>w&&!/^(de|da|do|das|dos|e)$/i.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('');
 function kcCover(p){const c=KC,b=(o,x)=>`left:${o.l??0}cqw;right:${o.r??0}cqw;top:${o.top}cqw;${x||''}`;
  const nmS=`font-size:${c.nm.fs}cqw;color:${c.nm.col};${c.nm.pf?'font-family:\'Playfair Display\',Georgia,serif;text-transform:uppercase;letter-spacing:.02em':'font-family:\'Great Vibes\',cursive'}`;
@@ -818,7 +853,7 @@ function fitKc(){const c=KC;if(!c)return;const sh=document.querySelector('.kc .s
  inp.style.transform=`translate(${dx}px,${dy}px)`}
 document.addEventListener('input',e=>{if(e.target.id==='nome'&&KC)fitKc()});addEventListener('resize',()=>fitKc());if(document.fonts)document.fonts.ready.then(()=>fitKc());
 function kcPick(){const box=$('kcl');box.innerHTML=`<button class="kcb${KC?'':' on'}" data-kc=""><span class="kci kc0">ilustrada<br>(original)</span><b>Capa ilustrada</b></button>`+Object.entries(KCS).map(([k,v])=>`<button class="kcb${k===KCID?' on':''}" data-kc="${k}"><img src="/img/capas/mini/${k}.webp" alt="" loading="lazy"><b>${esc(v.n)}</b></button>`).join('');$('kcov').classList.add('on')}
-document.addEventListener('click',e=>{if(e.target.closest('#kcbtn')){kcPick();return}if(e.target.closest('#kcx')||e.target.id==='kcov'){$('kcov').classList.remove('on');return}const b=e.target.closest('[data-kc]');if(!b)return;const k=b.dataset.kc;try{localStorage.setItem('livro-capa',k);if(KCS[k])localStorage.setItem('livro-cor-avo-f',KCS[k].cor)}catch(_){}location.reload()});
+document.addEventListener('click',e=>{if(e.target.closest('#kcbtn')){kcPick();return}if(e.target.closest('#kcx')||e.target.id==='kcov'){$('kcov').classList.remove('on');return}const b=e.target.closest('[data-kc]');if(!b)return;const k=b.dataset.kc;try{localStorage.setItem('livro-capa-avo-f',k);if(KCS[k])localStorage.setItem('livro-cor-avo-f',KCS[k].cor)}catch(_){}location.reload()});
 function page(p,i){if(p.ty==="cover"&&KC)return kcCover(p);if(p.ty==="cvprim")return cvPrim(p,i);if(p.ty==="cvmarcos")return cvMarcos(p,i);if(p.ty==="cvrot")return cvRotina(p,i);if(p.ty==="cvcha")return cvCha(p,i);if(p.ty==="cvdias")return cvDias(p,i);if(p.ty==="cvmom")return cvMom(p,i);if(p.ty==="cvmes")return cvMes(p,i);if(p.ty==="cvguard")return cvGuard(p,i);if(p.ty==='fotos6')return fotos6Page(p,i);if(p.ty==='jornal')return jornalPage(p,i);if(p.ty==='texto')return textoPage(p,i);if(p.ty==='grid12')return grid12Page(p,i);if(p.ty==='ficha')return fichaPage(p,i);if(p.ty==='story3')return story3Page(p,i);if(p.ty==='scan')return scanPage(p,i);if(p.ty==='diario')return diarioPage(p,i);if(p.ty==='grid3')return gridPage(p,i);if(p.ty==='mini')return miniPage(p,i);if(p.ty==='memo')return memoPage(p,i);if(p.ty==='scrap')return scrapPage(p,i);if(p.ty==='scrap2')return scrapPage2(p,i);const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
  if(p.ty==='cover')return `<section class="pg cover${info.gemeos?' gem':''}"><div class="sheet p1" style="--a:${ACC[0]}">${WIRE}<div class="in"><p class="kk">o livro ${esc(art())}</p><div class="nm"><input id="nome" value="${esc(info.nome)}" placeholder="Nome" aria-label="Nome do bebê"></div>${info.gemeos?`<p class="kk" style="margin:-1cqw 0">e</p><div class="nm"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê"></div>`:''}${QV?`<p class="kk" style="margin:1.2cqw 0 .5cqw">contado ${QV.a==='a'?'pela':'pelo'} ${QV.n}</p>`:''}${photo(p)}<p class="sb">${info.gemeos?'nascemos em':'nasci em'}</p><div class="nb"><input id="nasc" value="${esc(info.nasc)}" placeholder="dia, mês e ano" aria-label="Data de nascimento"></div></div><span class="ill" style="left:10cqw;top:4cqw;right:auto;bottom:auto">${ILL[IL[3]]}</span><span class="ill" style="top:4cqw;bottom:auto">${ILL[IL[4]]}</span><span class="ill" style="right:50%;margin-right:-8cqw;width:16cqw;height:16cqw">${ILL[IL[0]]}</span></div></section>`;
  const sub=[p.bb?((p.bb===1?info.nome:info.nome2)||('bebê '+p.bb)):'',p.s||''].filter(Boolean).join(' · ');
@@ -893,9 +928,9 @@ const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result)
 $('bk').onclick=async()=>{const m=$('msg');m.textContent='Preparando a cópia…';try{const kv={},fotos={};
  for(const k of await tx('kv','readonly',o=>o.getAllKeys()))kv[k]=await tx('kv','readonly',o=>o.get(k));
  for(const k of await tx('fotos','readonly',o=>o.getAllKeys()))fotos[k]=await b64(await tx('fotos','readonly',o=>o.get(k)));
- const data=new Blob([JSON.stringify({v:1,cor:localStorage.getItem('livro-cor-avo-f')||'rosa',capa:localStorage.getItem('livro-capa')||'',kv,fotos})],{type:'application/json'});
+ const data=new Blob([JSON.stringify({v:1,cor:localStorage.getItem('livro-cor-avo-f')||'rosa',capa:localStorage.getItem('livro-capa-avo-f')||'',kv,fotos})],{type:'application/json'});
  const fn='copia-livro-'+(nomes()||'bebe').toLowerCase().replace(/[^a-z0-9]+/gi,'-')+'.json';
- try{localStorage.setItem('livro-bk-at',String(Date.now()));localStorage.setItem('livro-bk-fotos',String(Object.keys(fotos).length))}catch(_){}
+ try{localStorage.setItem('livro-bk-avo-f-at',String(Date.now()));localStorage.setItem('livro-bk-avo-f-fotos',String(Object.keys(fotos).length))}catch(_){}
  let shared=false;try{const file=new File([data],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Cópia do livro do bebê',text:'Cópia de segurança do livro do bebê. Guarde no Drive, no iCloud ou no WhatsApp.'});shared=true}}catch(e){if(e&&e.name==='AbortError'){m.textContent='Cópia não enviada. Toque de novo quando quiser.';return}}
  if(!shared)await LOCAL.dl.save({filename:fn,data});
  m.textContent=shared?'Cópia enviada! Se perder o celular, é com ela que você recupera o livro.':'Cópia salva! Guarde esse arquivo no Google Drive, no iCloud ou no WhatsApp.';bkHide()}catch(e){m.textContent='Não consegui fazer a cópia agora.'}};
@@ -903,15 +938,15 @@ $('rs').onclick=()=>{$('rsf').value='';$('rsf').click()};
 $('rsf').addEventListener('change',async()=>{const f=$('rsf').files[0];if(!f)return;const m=$('msg');try{const j=JSON.parse(await f.text());if(!j.kv)throw 0;
  for(const k in j.kv)await tx('kv','readwrite',o=>o.put(j.kv[k],k));
  for(const k in j.fotos){const b=await (await fetch(j.fotos[k])).blob();await tx('fotos','readwrite',o=>o.put(b,k))}
- try{if(typeof j.capa==='string')localStorage.setItem('livro-capa',j.capa);localStorage.setItem('livro-cor-avo-f',['rosa','verde','azul','lilas','amarelo','pessego','areia'].includes(j.cor)?j.cor:'rosa')}catch(_){}m.textContent='Livro restaurado!';setTimeout(()=>location.reload(),600)}catch(e){m.textContent='Esse arquivo não é uma cópia do livro.'}});
+ try{if(typeof j.capa==='string')localStorage.setItem('livro-capa-avo-f',j.capa);localStorage.setItem('livro-cor-avo-f',['rosa','verde','azul','lilas','amarelo','pessego','areia'].includes(j.cor)?j.cor:'rosa')}catch(_){}m.textContent='Livro restaurado!';setTimeout(()=>location.reload(),600)}catch(e){m.textContent='Esse arquivo não é uma cópia do livro.'}});
 
 /* lembrete de cópia e Tela de Início */
 function bkHide(){$('bkb').classList.remove('on')}
-async function bkCheck(){try{if(!loaded)return setTimeout(bkCheck,2000);const n=(await tx('fotos','readonly',o=>o.getAllKeys())).length;const now=Date.now(),at=+localStorage.getItem('livro-bk-at')||0,nf=+localStorage.getItem('livro-bk-fotos')||0,sz=+localStorage.getItem('livro-bk-snooze')||0;
+async function bkCheck(){try{if(!loaded)return setTimeout(bkCheck,2000);const n=(await tx('fotos','readonly',o=>o.getAllKeys())).length;const now=Date.now(),at=+localStorage.getItem('livro-bk-avo-f-at')||0,nf=+localStorage.getItem('livro-bk-avo-f-fotos')||0,sz=+localStorage.getItem('livro-bk-avo-f-snooze')||0;
  if(n<3||now<sz)return;if(!at||now-at>30*864e5||n-nf>=15)$('bkb').classList.add('on')}catch(_){}}
 setTimeout(bkCheck,5000);
 $('bkgo').onclick=()=>{bkHide();$('bk').click()};
-$('bkno').onclick=()=>{bkHide();try{localStorage.setItem('livro-bk-snooze',String(Date.now()+7*864e5))}catch(_){}};
+$('bkno').onclick=()=>{bkHide();try{localStorage.setItem('livro-bk-avo-f-snooze',String(Date.now()+7*864e5))}catch(_){}};
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(STANDALONE)$('inst').style.display='none';
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('instgo').style.display=''});
 $('instgo').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(_){}instEv=null;$('instgo').style.display='none';$('instov').classList.remove('on')};

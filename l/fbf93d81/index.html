@@ -372,7 +372,7 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 .pg .ph{background-color:var(--a)}
 
 .cvi{position:absolute;z-index:2}
-.cvi p{margin:0;white-space:nowrap;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:3.8cqw;color:var(--ink)}
+.cvi p{margin:0;line-height:1.15;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:3.8cqw;color:var(--ink)}
 .cvi .hin{display:block;text-align:left;font-size:4cqw;border-bottom:.2cqw solid var(--c3);margin:0 0 4.4cqw}
 .cmk{position:absolute;z-index:2;box-sizing:border-box;text-align:center;padding:3cqw 1.6cqw 1cqw;box-shadow:.5cqw .7cqw 0 rgba(0,0,0,.05)}
 .cmk b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:8cqw;line-height:1;color:var(--ink);opacity:.45}
@@ -603,6 +603,40 @@ if(!(typeof QV!=='undefined'&&QV)){
 {const k=P.findIndex(p=>p.id==='ano5');if(k>=0){const st=P.length;A('ano5c','Aniversários','Meu 5º aniversário','mais lembranças da festa','5 aninhos ♡',[],'O tema, o bolo, quem veio, o que mais marcou…','scrap2');A('ano5f','Aniversários','Mais fotos','minha festa de 5 aninhos','',[],'','fotos6');const nw=P.splice(st);P.splice(k+1,0,...nw)}}
 }
 
+
+/* ===== versões avós e padrinhos: visual novo ===== */
+if(typeof QV!=='undefined'&&QV){const avo=QUEM.startsWith('avo'),SOU=QV.sou,DA='d'+QV.a+' '+SOU,G1='Nós dois';
+ const put=(after,list)=>{let k=P.findIndex(p=>p.id===after);const st=P.length;list.forEach(a=>{A(...a.slice(0,8));if(a[8])P[P.length-1].lb=a[8];if(a[7]==='big')P[P.length-1].cap=null});const nw=P.splice(st);P.splice(k<0?P.length:k+1,0,...nw)};
+ put('conheci',[['qconheci2','Olá, mundo!','O dia em que te conheci','mais lembranças','Amor à primeira vista ♡',[],'Como foi te ver pela primeira vez, o que eu senti, o que eu disse…','scrap2'],['qconhecif','Olá, mundo!','Mais fotos','o dia em que te conheci','',[],'','fotos6']]);
+ put('colo',[['qdias','Olá, mundo!','Nossos primeiros dias juntos','','',[],'','cvdias'],['qprim','Olá, mundo!','Primeiras vezes com '+(QV.a==='a'?'a ':'o ')+SOU,'','',[],'','cvprim',['primeiro colo','primeiro banho','primeiro passeio','primeira viagem','primeiro presente','primeira noite na casa '+DA]]]);
+ put('presente',[['presente2','Olá, mundo!','O primeiro presente que te dei','mais lembranças','Com todo carinho ♡',[],'Por que escolhi, como você reagiu…','scrap2']]);
+ put('banho',[['banho2',G1,'O primeiro banho que te dei','mais lembranças','Cheirinho de bebê ♡',[],'Como foi, se você chorou ou adorou…','scrap2']]);
+ put('passeio',[['passeio2',G1,'Nosso primeiro passeio juntos','mais lembranças','Nós dois por aí ♡',[],'Aonde fomos, o que você viu, como se comportou…','scrap2'],['qdia',G1,'Um dia especial com '+(QV.a==='a'?'a ':'o ')+SOU,'','',[],'','diario'],['qguard',G1,'Guardados com carinho','','',[],'','cvguard',['Nosso primeiro passeio','uma lembrancinha','foto nossa']]]);
+ put('dormiu',[['dormiu2',G1,'A primeira noite na casa '+DA,'mais lembranças','Boa noite, meu amor ♡',[],'Como foi a noite, o que jantamos, a história que eu contei…','scrap2']]);
+ put('natal',[['natal2',G1,'Nosso primeiro Natal juntos','mais lembranças','Noite feliz ♡',[],'Onde passamos, quem estava, o presente que te dei…','scrap2']]);
+ put('viagem',[['viagem2',G1,'Nossa primeira viagem juntos','mais lembranças','Pé na estrada ♡',[],'Para onde fomos, como foi a viagem, o que mais marcou…','scrap2'],['viagemf',G1,'Mais fotos','nossa primeira viagem','',[],'','fotos6']]);
+ put('momentos',[['qmom',G1,'Pequenos grandes momentos','','',[],'','cvmom'],['qhist',G1,'Nossa história','como tudo aconteceu','',[],'','story3']]);
+ put('vm1',[['qmes','Seu primeiro ano','Nosso primeiro mês juntos','','',[],'','cvmes']]);
+ put('vm12',[['qmarcos','Seu primeiro ano','Nossos marcos','','',[],'','cvmarcos'],['qcresci','Seu primeiro ano','Você crescendo…','do 1º ao 12º mês','',[],'','grid12']]);
+ for(let y=5;y>=1;y--)put('ano'+y,[['ano'+y+'c','Aniversários','Seu '+(y===1?'primeiro':y+'º')+' aniversário','mais lembranças da festa',y+(y>1?' aninhos':' aninho')+' ♡',[],'O tema, o bolo, o que eu te dei, o que mais marcou…','scrap2'],['ano'+y+'f','Aniversários','Mais fotos','a sua festa de '+y+(y>1?' aninhos':' aninho'),'',[],'','fotos6']]);
+ if(avo){put('tradicoes',[['aprendi','Nós dois','O que eu aprendi sendo '+SOU,'',null,null,'Escreva aqui','big'],['sofaco','Nós dois','Coisas que só '+(QV.a==='a'?'a ':'o ')+SOU+' faz','',null,null,'Os mimos, as manias e os segredos que só a gente tem','big']])}
+ else{put('batizado',[['batizado2','Olá, mundo!','O seu batizado','mais lembranças','Abençoado(a) ♡',[],'Como foi o dia, quem estava, o que eu senti…','scrap2']]);put('promessas',[['aventuras','Nós dois','Nossas aventuras','passeios com '+(QV.a==='a'?'a ':'o ')+SOU,'',[],'','fotos6'],['sempre','Nós dois','O que '+(QV.a==='a'?'a ':'o ')+SOU+' sempre vai fazer por você','',null,null,'Escreva aqui','big']])}
+ put('chamou',[['chamou2',G1,'A primeira vez que você me chamou de '+SOU,'mais lembranças','Meu nome mais bonito ♡',[],'Como você falou, onde estávamos, o que eu senti…','scrap2']]);
+ put('passo',[['passo2',G1,'O primeiro passinho que eu vi','mais lembranças','Um passo de cada vez ♡',[],'Onde foi, para onde você andou, quem viu junto…','scrap2']]);
+ put('palavra',[['palavra2',G1,'A primeira palavrinha que eu ouvi','mais lembranças','Que voz linda ♡',[],'Qual foi a palavra e como você disse…','scrap2']]);
+ put('pascoa',[['pascoa2',G1,'Nossa primeira Páscoa juntos','mais lembranças','Caça aos ovinhos ♡',[],'Onde passamos, o ovo que te dei, quem estava…','scrap2']]);
+ put('junina',[['junina2',G1,'Nossa primeira festa junina','mais lembranças','Arraiá ♡',[],'A roupinha, as comidas, a quadrilha…','scrap2']]);
+ put('natal2',[['natalf',G1,'Mais fotos','nosso primeiro Natal','',[],'','fotos6']]);
+ if(avo)put('diaavos',[['diaavos2',G1,'Meu primeiro Dia dos Avós','mais lembranças','Melhor presente ♡',[],'O que fizemos juntos, o que você me deu…','scrap2']]);
+ put('qconhecif',[['qconhecij','Olá, mundo!','O dia em que te conheci','','',[],'','jornal']]);
+ put('pareco',[['qdetalhes','Olá, mundo!','Pequenos detalhes seus','','Pequenos detalhes que eu amo',[],'','grid3']]);
+ put('apelido',[['qamo','Olá, mundo!','O que eu mais amo em você…','','',[],'','mini']]);
+ put('dormiu2',[['qvisita',G1,'Quando você vem me visitar','o que a gente faz','',[],'','story3']]);
+ put('lugares',[['qlugares',G1,'Lugares em que já fomos juntos','','',[],'','fotos6']]);
+ put('fav3',[['qfav4','Páginas livres','Nossas fotos favoritas','mais fotos','',[],'','fotos6']]);
+ put('qfrase',[['qfrase2','Para sempre','Uma frase sua que eu nunca vou esquecer','Uma frase para guardar…','',[],'','texto']]);
+ put('sonho',[['qfrase','Para sempre','Uma frase para você guardar','Uma frase para guardar…','',[],'','texto']]);
+}
 /* ===== páginas estilo Canva ===== */
 if(!(typeof QV!=='undefined'&&QV)){const put=(after,alt,a)=>{let k=P.findIndex(p=>p.id===after);if(k<0)k=P.findIndex(p=>p.id===alt);const st=P.length;A(...a);const nw=P.splice(st);P.splice(k<0?P.length:k+1,0,...nw)};
  put('casa2','primnoite',['cvdias','Olá, mundo!','Nossos primeiros dias','','',[],'','cvdias']);
@@ -755,17 +789,17 @@ function cvMes(p,i){const nm=NOME1();return CVW(p,i,CVH(nm||'meu mês',p.t)+
  `<div class="cvl" style="left:12cqw;top:85cqw;width:77cqw"><p class="cvlt">momentos favoritos</p>${TXA(p,'n1','','','height:24cqw')}</div>`+
  ['selo','bilhete','foto','lembrança'].map((l,n)=>`<div class="cvs" style="left:${11+n*20}cqw;top:115cqw;width:17cqw;height:13cqw;transform:rotate(${[-2,1.5,-1,2][n]}deg)">${CVB(p,n+2,l,1)}</div>`).join(''))}
 function cvGuard(p,i){const nm=NOME1();return CVW(p,i,CVH('lembranças',p.t)+
- `<div class="cvt" style="left:10cqw;top:21cqw;width:81cqw;height:24cqw"><div class="tk">${CVB(p,1,'cole o bilhete',1)}</div><div class="tb"><h3>Meu primeiro passeio</h3><label>onde fomos:${INP(p,'Onde fomos','')}</label><label>quem estava:${INP(p,'Quem estava','')}</label></div></div>`+
+ `<div class="cvt" style="left:10cqw;top:21cqw;width:81cqw;height:24cqw"><div class="tk">${CVB(p,1,'cole o bilhete',1)}</div><div class="tb"><h3>${esc((p.lb&&p.lb[0])||'Meu primeiro passeio')}</h3><label>onde fomos:${INP(p,'Onde fomos','')}</label><label>quem estava:${INP(p,'Quem estava','')}</label></div></div>`+
  `<div class="cvp t1" style="left:10cqw;top:51cqw;width:39cqw;height:38cqw;padding-bottom:8cqw;transform:rotate(-2deg)">${CVB(p,2)}<p class="cvcap">um cartão ou carta</p></div>`+
  `<div class="cvn gold" style="left:53cqw;top:52cqw;width:38cqw;height:16cqw;transform:rotate(1.5deg)"><p>frase do dia</p>${TXA(p,'frase','“ ”','','height:6cqw;text-align:center')}</div>`+
- `<div class="cvo" style="left:53cqw;top:71cqw;width:18cqw;height:18cqw">${CVB(p,3,'mechinha de cabelo',1)}</div>`+
- `<div class="cvo" style="left:73cqw;top:71cqw;width:18cqw;height:18cqw">${CVB(p,4,'pulseirinha',1)}</div>`+
+ `<div class="cvo" style="left:53cqw;top:71cqw;width:18cqw;height:18cqw">${CVB(p,3,(p.lb&&p.lb[1])||'mechinha de cabelo',1)}</div>`+
+ `<div class="cvo" style="left:73cqw;top:71cqw;width:18cqw;height:18cqw">${CVB(p,4,(p.lb&&p.lb[2])||'pulseirinha',1)}</div>`+
  `<div class="cvl box" style="left:10cqw;top:95cqw;width:81cqw;height:33cqw;box-shadow:.6cqw .8cqw 0 rgba(0,0,0,.05)"><p class="cvlt">Cartas para ${esc(nm||'você')}</p>${TXA(p,'cartas','','','height:24cqw')}</div>`)}
 
-function cvPrim(p,i){const it=['primeira risada','primeira papinha','primeiro dentinho'];return CVW(p,i,CVH('memórias',p.t)+
- `<div class="cvp t1" style="left:10cqw;top:22cqw;width:39cqw;height:42cqw;transform:rotate(-4deg)">${CVB(p,1,'primeiro sorriso')}<div class="cvd">${INP(p,'d1','__/__/__')}</div></div>`+
- `<div class="cvp t2" style="left:52cqw;top:25cqw;width:38cqw;height:42cqw;transform:rotate(4deg)">${CVB(p,2,'primeiro banho')}<div class="cvd">${INP(p,'d2','__/__/__')}</div></div>`+
- `<div class="cvp rd" style="left:50cqw;top:76cqw;width:37cqw;height:37cqw">${CVB(p,3,'primeiro passeio')}<div class="cvd">${INP(p,'d3','__/__/__')}</div></div>`+
+function cvPrim(p,i){const L=p.lb||['primeiro sorriso','primeiro banho','primeiro passeio','primeira risada','primeira papinha','primeiro dentinho'],it=L.slice(3);return CVW(p,i,CVH('memórias',p.t)+
+ `<div class="cvp t1" style="left:10cqw;top:22cqw;width:39cqw;height:42cqw;transform:rotate(-4deg)">${CVB(p,1,L[0])}<div class="cvd">${INP(p,'d1','__/__/__')}</div></div>`+
+ `<div class="cvp t2" style="left:52cqw;top:25cqw;width:38cqw;height:42cqw;transform:rotate(4deg)">${CVB(p,2,L[1])}<div class="cvd">${INP(p,'d2','__/__/__')}</div></div>`+
+ `<div class="cvp rd" style="left:50cqw;top:76cqw;width:37cqw;height:37cqw">${CVB(p,3,L[2])}<div class="cvd">${INP(p,'d3','__/__/__')}</div></div>`+
  `<div class="cvi" style="left:11cqw;top:76cqw;width:34cqw">${it.map(t=>`<p>${t}</p>${INP(p,t,'quando e como foi')}`).join('')}</div>`)}
 function cvMarcos(p,i){let h='';for(let n=0;n<12;n++){const c=n%3,r=Math.floor(n/3);h+=`<div class="cmk${[0,2,4,6,8,10].includes(n)?' t1':''}" style="left:${11+c*27}cqw;top:${22+r*27}cqw;width:24cqw;height:24cqw;background:${(n+r)%3===1?ACC[(n%4)*2+1]:'#fff'};transform:rotate(${[-2,1.5,-1,2,-1.5,1][n%6]}deg)"><b>${n+1}</b><span>${n?'meses':'mês'}</span>${TXA(p,'m'+(n+1),'peso · altura · novidades','')}</div>`}
  return CVW(p,i,CVH('mês a mês',p.t)+h)}
