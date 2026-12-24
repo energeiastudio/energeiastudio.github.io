@@ -426,6 +426,29 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 .bkb{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:560px;margin:0 auto;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 16px 40px -14px rgba(0,0,0,.35);display:none}
 .bkb.on{display:block}.bkb p{margin:0 0 10px;font-size:.92rem;color:var(--ink);line-height:1.45}.bkb div{display:flex;gap:8px;flex-wrap:wrap}.bkb .btn{min-height:42px}
 .ins{border:1px solid var(--c3);border-radius:16px;padding:10px 14px;margin-top:10px}.ins h3{margin:2px 0 4px;font-family:"Baloo 2",sans-serif;font-size:1.1rem;color:var(--ink)}.ins ol{margin:0;padding-left:20px;line-height:1.6;color:var(--ink);font-size:.93rem}.ins.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+/* ===== estilo scrapbook (livro inteiro ou só uma página) ===== */
+.e-eleg .pg.s-scrap .sheet,.pg.s-scrap .sheet{background-color:#f6efe2!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23a08566' fill-opacity='.3'/%3E%3C/svg%3E")!important;background-size:4.2cqw 4.2cqw!important;background-repeat:repeat!important}
+.pg.s-scrap .sheet::before{border:.32cqw dashed var(--a)!important;border-radius:1.4cqw!important;inset:3cqw 3cqw 3cqw 6.6cqw!important;opacity:.9}
+.pg.s-scrap .sheet::after{content:""!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%23e8b4a8'%3E%3Cpath d='M30 8l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z'/%3E%3Cpath d='M92 70c-6-9-20-3-14 8l14 13 14-13c6-11-8-17-14-8z' opacity='.8'/%3E%3C/g%3E%3Cg fill='%23d9c08a'%3E%3Ccircle cx='70' cy='22' r='3'/%3E%3Ccircle cx='18' cy='70' r='2.4'/%3E%3Cpath d='M100 20l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain!important;width:22cqw!important;height:22cqw!important;right:3cqw!important;bottom:2cqw!important;opacity:.85!important}
+.pg.s-scrap .pol{background:#fff!important;padding:2.2cqw 2.2cqw 6cqw!important;box-shadow:0 1.6cqw 3cqw -1cqw rgba(60,40,30,.35)!important;transform:rotate(-2.2deg)!important;position:relative}
+.pg.s-scrap .pol::before{content:"";position:absolute;left:50%;top:-2.2cqw;width:20cqw;height:5cqw;margin-left:-10cqw;background:var(--a);opacity:.78;transform:rotate(3deg);z-index:3;box-shadow:0 .3cqw .6cqw rgba(0,0,0,.08)}
+.pg.s-scrap [data-ph]:not(.pol [data-ph]){box-shadow:0 0 0 1.3cqw #fff,0 2cqw 3cqw -1cqw rgba(60,40,30,.35)!important}
+.pg.s-scrap textarea,.pg.s-scrap .ta{background-color:#fffdf8!important;box-shadow:0 .9cqw 1.8cqw -.6cqw rgba(60,40,30,.28)!important;border-radius:.5cqw;transform:rotate(-.5deg)}
+.pg.s-scrap h2{background-image:linear-gradient(transparent 58%,var(--a) 58%,var(--a) 92%,transparent 92%);display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 1cqw}
+.pgtool{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px auto 0;max-width:520px}
+.pgtool button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--c3);background:#fff;color:var(--ink);font-size:.82rem}
+.pgtool button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#expov .box{max-width:520px}
+#expc{display:block;margin:10px auto 6px;width:min(72vw,300px);height:auto;border-radius:12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);touch-action:none;cursor:grab;background:#eee}
+#expov .xr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+#expov .xr button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--c3);background:#fff;color:var(--ink);font-size:.82rem}
+#expov .xr button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#expov .hint{text-align:center;font-size:.8rem;color:var(--mute);margin:2px 0 6px}
+#expov input[type=range]{width:100%;accent-color:var(--ink)}
+#expov .go{display:block;width:100%;min-height:48px;border-radius:999px;background:var(--ink);color:#fff;font-size:1rem;margin-top:10px;border:0}
+#expov label.mk input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink)}
+#expov label.mk{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.84rem;color:var(--ink);margin-top:6px}
+
 </style>
 <div class="tools"><button class="btn" id="pdf">Baixar o livro em PDF</button><button class="btn l" id="idx2">Sumário</button><button class="btn l" id="kcbtn">Escolher capa</button><button class="btn l" id="pedir">Pedir recados</button><div class="sty" role="group" aria-label="Cor do livro"><span>Cor:</span><button data-cor="rosa" aria-label="Rosa" title="Rosa" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f2c6cf"></button><button data-cor="verde" aria-label="Verde" title="Verde" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#bfe3d2"></button><button data-cor="azul" aria-label="Azul" title="Azul" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#c9dcee"></button><button data-cor="lilas" aria-label="Lilás" title="Lilás" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#dccfec"></button><button data-cor="amarelo" aria-label="Amarelo" title="Amarelo" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f3e3b0"></button><button data-cor="pessego" aria-label="Pêssego" title="Pêssego" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f6d4c1"></button><button data-cor="areia" aria-label="Areia" title="Areia" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#e6dccf"></button></div>
 <div class="sty" role="group" aria-label="Bebê"><span>Bebê:</span><button data-bebe="menina">Menina</button><button data-bebe="menino">Menino</button></div>
@@ -433,7 +456,7 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 <div class="sty" role="group" aria-label="Gêmeos ou irmãos"><span>Gêmeos ou irmãos:</span><button data-bebe="gem-meninas">Duas meninas</button><button data-bebe="gem-casal">Casal</button><button data-bebe="gem-meninos">Dois meninos</button></div>
 <div class="sty" id="irmrow" role="group" aria-label="Irmãos"><span>Datas:</span><button data-irm="0">Mesmo dia (gêmeos)</button><button data-irm="1">Irmãos, datas diferentes</button></div>
 <div class="sty" role="group" aria-label="Letra dos títulos"><span>Letra:</span><button data-fonte="dancing" style="font-family:'Dancing Script';font-size:1.1rem">Manuscrita</button><button data-fonte="alex" style="font-family:'Alex Brush';font-size:1.25rem">Caligrafia</button><button data-fonte="sacramento" style="font-family:'Sacramento';font-size:1.3rem">Delicada</button><button data-fonte="fraunces" style="font-family:'Fraunces';font-style:italic">Clássica</button></div>
-<div class="sty" role="group" aria-label="Estilo do livro"><span>Estilo do livro:</span><button data-sty="eleg" aria-pressed="true">Elegante</button><button data-sty="fun" aria-pressed="false">Divertido</button></div><p class="msg" id="msg">Todas as páginas têm o mesmo tamanho (15 × 20 cm) para imprimir e encadernar.</p>
+<div class="sty" role="group" aria-label="Estilo do livro"><span>Estilo do livro:</span><button data-sty="eleg" aria-pressed="true">Elegante</button><button data-sty="fun" aria-pressed="false">Divertido</button><button data-sty="scrap" aria-pressed="false">Scrapbook</button></div><p class="msg" id="msg">Todas as páginas têm o mesmo tamanho (15 × 20 cm) para imprimir e encadernar.</p>
 <div class="sty"><button id="bk">Salvar cópia no Drive, iCloud ou WhatsApp</button><button id="rs">Restaurar cópia</button><button id="inst">Pôr na Tela de Início</button></div>
 <p class="msg">Seu livro fica salvo neste aparelho, sozinho, mesmo fechando o navegador. Uma vez por mês, salve uma cópia no Drive, no iCloud ou no WhatsApp: se perder ou trocar de celular, é só abrir o link no aparelho novo e tocar em Restaurar cópia.</p><input type="file" id="rsf" accept="application/json,.json" hidden></div>
 <div class="bkb" id="bkb" role="status"><p><b>Que tal salvar uma cópia do livro?</b> Se o celular for perdido, a cópia é o que guarda as suas fotos e lembranças.</p><div><button class="btn" id="bkgo">Salvar cópia</button><button class="btn l" id="bkno">Depois</button></div></div>
@@ -691,8 +714,10 @@ const OUT=['peach','sage','blue','butter','lilac','rose','mint'].filter(k=>k!==D
 const ACC=[DOM,OUT[0],DOM,OUT[1],DOM,DOM,OUT[2],DOM,OUT[3],DOM].map(k=>PS[k]);
 function fonte(v){v=['dancing','alex','sacramento','fraunces'].includes(v)?v:'dancing';['dancing','alex','sacramento','fraunces'].forEach(k=>document.body.classList.toggle('f-'+k,k===v));document.querySelectorAll('[data-fonte]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fonte===v))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fonte]');if(!b)return;info.fonte=b.dataset.fonte;fonte(info.fonte);queue('_info')});
-function sty(v){v=v==='fun'?'fun':'eleg';document.body.classList.toggle('e-eleg',v==='eleg');document.querySelectorAll('[data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===v))}
+function sty(v){v=v==='fun'?'fun':v==='scrap'?'scrap':'eleg';document.body.classList.toggle('e-eleg',v!=='fun');document.body.classList.toggle('e-scrap',v==='scrap');if(typeof scrapMark==='function')scrapMark();document.querySelectorAll('[data-sty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===v))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sty]');if(!b)return;info.estilo=b.dataset.sty;sty(info.estilo);queue('_info')});
+function scrapOn(id){const s=(D[id]||{}).sty;return s==='scrap'||(info.estilo==='scrap'&&s!=='plain')}
+function scrapMark(){const v=VP();[...$('deck').children].forEach((sec,i)=>{if(!v[i])return;const on=v[i].ty!=='cover'&&scrapOn(v[i].id);sec.classList.toggle('s-scrap',on);const b=sec.querySelector('[data-pst]');if(b){b.classList.toggle('on',on);b.textContent=on?'✂︎ Scrapbook nesta página: sim':'✂︎ Scrapbook nesta página: não'}})}
 const ILL=Object.fromEntries(Object.entries(TH==='jade'?ILLJ:ILLN).map(([k,v])=>[k,v.replace(/S"/g,getComputedStyle(document.body).getPropertyValue('--ink').trim()+'"')]));
 const IL=Object.keys(ILL);
 const ID=s=>s.normalize('NFD').replace(/[^a-z0-9]/gi,'').toLowerCase();
@@ -927,7 +952,7 @@ function fitSc(){document.querySelectorAll('.pg.sc').forEach(pg=>{const sh=pg.qu
 function fitBg(){document.querySelectorAll('.bgp .lab h2').forEach(h=>{h.style.fontSize='';const lab=h.parentElement;const max=parseFloat(getComputedStyle(lab).minHeight)||0;let fs=parseFloat(getComputedStyle(h).fontSize);const lh=()=>h.getBoundingClientRect().height;let n=0;while(n++<40&&fs>8&&(h.scrollWidth>h.clientWidth+1||(max&&lh()>max*0.62)||lh()>fs*2.4)){fs-=1;h.style.setProperty('font-size',fs+'px','important')}})}
 addEventListener('resize',()=>{fitBg();fitSc()});if(document.fonts)document.fonts.ready.then(()=>{fitBg();fitSc()});if(document.fonts)document.fonts.ready.then(()=>fitBg());
 function render(){const v=VP();$('deck').innerHTML=v.map(page).join('');setTimeout(fitKc,0);setTimeout(fitBg,0);setTimeout(fitSc,30);
- [...$('deck').children].forEach((sec,i)=>{if(v[i].ty==='cover')return;const b=document.createElement('button');b.className='del';b.dataset.del=v[i].id;b.textContent='excluir esta página';sec.appendChild(b)});$('ttl').textContent=tt();pn()}
+ [...$('deck').children].forEach((sec,i)=>{const tl=document.createElement('div');tl.className='pgtool';tl.innerHTML=(v[i].ty==='cover'?'':`<button type="button" data-pst="${v[i].id}"></button>`)+`<button type="button" data-exp="${i}">⤴︎ Exportar para o Instagram</button>`;sec.appendChild(tl);if(v[i].ty==='cover')return;const b=document.createElement('button');b.className='del';b.dataset.del=v[i].id;b.textContent='excluir esta página';sec.appendChild(b)});$('ttl').textContent=tt();pn();scrapMark()}
 function st(t){$('st').textContent=t}
 function cur(){return Math.round($('deck').scrollLeft/$('deck').clientWidth)}
 function pn(){$('pn').textContent='página '+(cur()+1)+' de '+VP().length}
@@ -1022,6 +1047,52 @@ $('pdf').onclick=async()=>{const b=$('pdf'),m=$('msg');b.disabled=true;
   const blob=pdf.output('blob'),name=(nomes()?tt():'Livro do bebê')+'.pdf';
   if(dl){await dl.save({filename:name,data:blob});m.textContent='Pronto! Seu livro foi salvo em PDF.'}else m.textContent='O download não está disponível neste aparelho.';
  }catch(e){m.textContent='Não consegui gerar o PDF agora. Tente de novo.'}b.disabled=false};
+/* ===== scrapbook por página e exportar para o Instagram ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pst]');if(!b)return;const id=b.dataset.pst;const d=D[id]||(D[id]={});const on=scrapOn(id);
+ if(info.estilo==='scrap'){if(on)d.sty='plain';else delete d.sty}else{if(on)delete d.sty;else d.sty='scrap'}queue(id);scrapMark()});
+async function sheetCanvas(sheet){if(!window.html2canvas)await load('../../js/html2canvas.min.js');const pr=$('print');
+ const c=sheet.cloneNode(true);c.querySelectorAll('.ed').forEach(e=>{e.classList.remove('ed');e.removeAttribute('contenteditable')});c.style.width='600px';c.style.boxShadow='none';c.style.borderRadius='0';
+ c.querySelectorAll('.wire,.chg,.em').forEach(x=>x.remove());
+ const src=sheet.querySelectorAll('input,textarea'),dst=c.querySelectorAll('input,textarea');
+ dst.forEach((x,k)=>{const v=src[k].value,dv=document.createElement('div');dv.className=x.className;dv.setAttribute('style',(x.getAttribute('style')||'')+';white-space:pre-wrap;overflow:hidden');if(getComputedStyle(src[k]).textAlign==='center')dv.style.textAlign='center';dv.textContent=v;const cs=getComputedStyle(src[k]);if(x.tagName==='INPUT'){dv.style.fontFamily=cs.fontFamily;dv.style.fontWeight=cs.fontWeight;dv.style.fontSize=parseFloat(cs.fontSize)*600/sheet.clientWidth+'px';dv.style.color=cs.color;dv.style.minHeight='1em';dv.style.lineHeight=cs.lineHeight;if(src[k].style.transform)dv.style.transform=src[k].style.transform.replace(/(-?[\d.]+)px/g,(m,n)=>(parseFloat(n)*600/sheet.clientWidth)+'px')}if(x.tagName==='TEXTAREA'){const bs=getComputedStyle(document.body),lc=(bs.getPropertyValue(document.body.classList.contains('e-eleg')?'--l18':'--c1')||'#ddd').trim();dv.style.setProperty('background','transparent','important');dv.style.borderBottom='1.5px solid '+lc;dv.style.lineHeight='36px';if(!dv.style.height)dv.style.minHeight=src[k].offsetHeight*600/sheet.clientWidth+'px'}x.replaceWith(dv)});
+ pr.innerHTML='';const wr=document.createElement('section');wr.className=sheet.parentNode.className;wr.style.cssText='padding:0;margin:0;width:600px';wr.appendChild(c);pr.appendChild(wr);if(wr.classList.contains('s-scrap'))c.style.setProperty('background-size','25px 25px','important');await new Promise(r=>setTimeout(r,80));
+ const cv=await window.html2canvas(c,{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false});pr.innerHTML='';return cv}
+const EXF={feed:[1080,1350,'Post no feed'],quad:[1080,1080,'Quadrado'],story:[1080,1920,'Story'],pag:[1200,1600,'Página inteira']};
+const EX={img:null,fmt:'feed',z:1,ox:0,oy:0,bg:'cor',mk:true,blur:null};
+function expUI(){let o=$('expov');if(o)return o;o=document.createElement('div');o.className='ov';o.id='expov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Exportar esta página');
+ o.innerHTML=`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Exportar esta página</h2><button class="ib" id="expx" aria-label="Fechar">✕</button></div>
+ <div class="xr" id="exfmt">${Object.entries(EXF).map(([k,v])=>`<button type="button" data-xf="${k}">${v[2]}</button>`).join('')}</div>
+ <canvas id="expc" width="1080" height="1350"></canvas><p class="hint" id="exhint">Arraste a página para ajustar. Use a barra para aproximar ou afastar.</p>
+ <input type="range" id="exz" min="0.6" max="2.4" step="0.01" value="1" aria-label="Aproximar ou afastar">
+ <div class="xr" id="exbg"><span style="font-size:.82rem;color:var(--mute);align-self:center">Fundo:</span><button type="button" data-xb="cor">Cor do livro</button><button type="button" data-xb="blur">Desfocado</button><button type="button" data-xb="branco">Branco</button></div>
+ <label class="mk"><input type="checkbox" id="exmk" checked> Marquinha discreta "Livro do Bebê"</label>
+ <button class="go" id="exgo" type="button">Salvar ou compartilhar</button><p class="hint" id="exmsg" style="margin-top:8px"></p></div>`;
+ document.body.appendChild(o);
+ o.addEventListener('click',e=>{if(e.target===o||e.target.closest('#expx')){o.classList.remove('on');return}const f=e.target.closest('[data-xf]'),g=e.target.closest('[data-xb]');if(f){EX.fmt=f.dataset.xf;EX.z=1;EX.ox=0;EX.oy=0;$('exz').value=1;expDraw()}if(g){EX.bg=g.dataset.xb;expDraw()}});
+ $('exz').addEventListener('input',e=>{EX.z=+e.target.value;expDraw()});$('exmk').addEventListener('change',e=>{EX.mk=e.target.checked;expDraw()});
+ const cv=$('expc'),pts=new Map();let d0=0,z0=1;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const [a,b]=[...pts.values()];d0=Math.hypot(a.x-b.x,a.y-b.y);z0=EX.z}});
+ cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),k=cv.width/cv.getBoundingClientRect().width;
+  if(pts.size===1){EX.ox+=(e.clientX-p.x)*k;EX.oy+=(e.clientY-p.y)*k}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d0)EX.z=Math.max(.6,Math.min(2.4,z0*d/d0));$('exz').value=EX.z}expDraw()});
+ const up=e=>{pts.delete(e.pointerId);d0=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ $('exgo').onclick=expSave;return o}
+function expDraw(){const [W,H]=EXF[EX.fmt],cv=$('expc'),x=cv.getContext('2d');cv.width=W;cv.height=H;const im=EX.img;if(!im)return;
+ document.querySelectorAll('[data-xf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.xf===EX.fmt));document.querySelectorAll('[data-xb]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.xb===EX.bg));
+ $('exbg').style.display=EX.fmt==='pag'?'none':'';
+ const iw=im.width,ih=im.height;const s0=EX.fmt==='pag'?W/iw:Math.min(W*.86/iw,H*(EX.fmt==='story'?.72:.9)/ih);const s=s0*EX.z,dw=iw*s,dh=ih*s,px=(W-dw)/2+EX.ox,py=(H-dh)/2+EX.oy;
+ if(EX.fmt!=='pag'){if(EX.bg==='branco'){x.fillStyle='#ffffff';x.fillRect(0,0,W,H)}else if(EX.bg==='blur'){if(!EX.blur){const t=document.createElement('canvas');t.width=24;t.height=32;t.getContext('2d').drawImage(im,0,0,24,32);EX.blur=t}x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';const r=Math.max(W/24,H/32);x.drawImage(EX.blur,(W-24*r)/2,(H-32*r)/2,24*r,32*r);x.fillStyle='rgba(255,255,255,.28)';x.fillRect(0,0,W,H)}else{const cs=getComputedStyle(document.body);x.fillStyle=(cs.getPropertyValue('--c2')||'#fdeef1').trim();x.fillRect(0,0,W,H);x.fillStyle=(cs.getPropertyValue('--c1')||'#f8d9e0').trim();x.globalAlpha=.55;for(let i=0;i<W;i+=36)for(let j=(i/36%2)*18;j<H;j+=36){x.beginPath();x.arc(i+9,j+9,3.2,0,7);x.fill()}x.globalAlpha=1}
+  x.save();x.shadowColor='rgba(40,25,30,.28)';x.shadowBlur=46;x.shadowOffsetY=20;x.fillStyle='#fff';const rr=18;x.beginPath();if(x.roundRect)x.roundRect(px,py,dw,dh,rr);else x.rect(px,py,dw,dh);x.fill();x.restore();
+  x.save();x.beginPath();if(x.roundRect)x.roundRect(px,py,dw,dh,rr);else x.rect(px,py,dw,dh);x.clip();x.drawImage(im,px,py,dw,dh);x.restore()}
+ else{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,px,py,dw,dh)}
+ if(EX.mk){const cs=getComputedStyle(document.body),ink=(cs.getPropertyValue('--ink')||'#8a4a5a').trim();x.font='500 30px Jost, sans-serif';x.textAlign='center';x.textBaseline='middle';const y=EX.fmt==='story'?H-190:H-38;const t='♡ Livro do Bebê';const tw=x.measureText(t).width+44;x.fillStyle='rgba(255,255,255,.82)';x.beginPath();if(x.roundRect)x.roundRect(W/2-tw/2,y-24,tw,48,24);else x.rect(W/2-tw/2,y-24,tw,48);x.fill();x.fillStyle=ink;x.fillText(t,W/2,y+1)}}
+async function expSave(){const m=$('exmsg'),cv=$('expc');m.textContent='Preparando a imagem…';
+ const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));const fn=(nomes()?tt():'Livro do bebê').replace(/[\\/:*?"<>|]/g,'')+' - '+EXF[EX.fmt][2]+'.jpg';
+ try{const file=new File([blob],fn,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});m.textContent='Pronto! É só escolher o Instagram, o WhatsApp ou Salvar imagem.';return}}catch(e){if(e&&e.name==='AbortError'){m.textContent='';return}}
+ try{await LOCAL.dl.save({filename:fn,data:blob});m.textContent='Imagem salva!'}catch(e){m.textContent='Não consegui salvar agora. Tente de novo.'}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-exp]');if(!b)return;const sec=$('deck').children[+b.dataset.exp];if(!sec)return;const sh=sec.querySelector('.sheet');const o=expUI();o.classList.add('on');$('exmsg').textContent='Montando a página…';EX.img=null;EX.blur=null;EX.z=1;EX.ox=0;EX.oy=0;$('exz').value=1;expDraw();
+ try{EX.img=await sheetCanvas(sh);$('exmsg').textContent='';expDraw()}catch(err){$('exmsg').textContent='Não consegui montar a página. Tente de novo.'}});
+
 render();
 (async()=>{db=LOCAL.db;assets=LOCAL.assets;dl=LOCAL.dl;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  const cor=(()=>{try{return localStorage.getItem('livro-cor-padrinhos')||'rosa'}catch(e){return 'rosa'}})();document.querySelectorAll('[data-cor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cor===cor));
