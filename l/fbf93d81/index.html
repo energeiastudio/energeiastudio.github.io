@@ -386,6 +386,24 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 .cst{position:absolute;z-index:2;box-sizing:border-box;padding:1.6cqw 3cqw;background:#fff;display:flex;align-items:baseline;gap:1.6cqw;box-shadow:.4cqw .6cqw 0 rgba(0,0,0,.04)}
 .cst p{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:3.8cqw;color:var(--ink)}
 .cst .hin{flex:1;text-align:left;font-size:4cqw;border-bottom:.2cqw dashed var(--c3)}
+
+/* ===== títulos de todas as folhas no estilo memórias ===== */
+.pg .lab{display:flex!important;flex-direction:column-reverse!important;align-items:center;max-width:86cqw!important}
+.pg .lab h2,.e-eleg .pg .lab h2,.e-eleg .pg.sc .lab h2{font-family:"Playfair Display",Georgia,serif!important;font-style:normal!important;font-weight:400!important;font-size:6.2cqw!important;line-height:1.12!important;color:var(--ink);opacity:.8;text-align:center}
+.pg .lab small,.e-eleg .pg .lab small{font-family:"Playfair Display",Georgia,serif!important;font-style:normal!important;font-size:2.2cqw!important;letter-spacing:.32em!important;text-transform:uppercase;color:#b08a4e!important;opacity:1!important;margin:0 0 1cqw!important;line-height:1.3!important}
+.pg .lab small::before,.pg .lab small::after{content:"✦";margin:0 1.8cqw;font-size:2.2cqw}
+.pg .lab::after{display:none!important}
+.lay .lt h2,.grid3 .gt h2,.e-eleg .lay .lt h2{font-family:"Playfair Display",Georgia,serif!important;font-weight:400!important;font-size:6.2cqw!important;color:var(--ink);opacity:.8}
+.lay .lt small,.lay .lt .up,.lay .lt .pre{font-family:"Playfair Display",Georgia,serif!important;font-size:2.2cqw!important;letter-spacing:.32em!important;text-transform:uppercase;color:#b08a4e!important;opacity:1!important}
+.scrap2 .s2t{font-family:"Playfair Display",Georgia,serif!important}
+.mini .mq{text-align:center!important;left:12cqw!important;right:6cqw!important}
+.mini .mq,.jornal .jt{font-family:"Playfair Display",Georgia,serif!important;font-size:5.6cqw!important;color:var(--ink);opacity:.8}
+/* molduras redondas nas páginas memórias */
+.cvp.rd{border-radius:50%;padding:2cqw}
+.cvp.rd .ph{border-radius:50%!important}
+.cvp.rd::before{content:"";position:absolute;z-index:4;top:-1cqw;left:50%;width:3.6cqw;height:3.6cqw;margin-left:-1.8cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--c3) 30%);transform:none;opacity:1;box-shadow:0 .4cqw .6cqw rgba(0,0,0,.25)}
+.cvp.rd .cvd{bottom:-6cqw}
+.cvp.sq{padding:1.8cqw}
 </style>
 <div class="tools"><button class="btn" id="pdf">Baixar o livro em PDF</button><button class="btn l" id="idx2">Sumário</button><button class="btn l" id="pedir">Pedir recados</button><div class="sty" role="group" aria-label="Cor do livro"><span>Cor:</span><button data-cor="rosa" aria-label="Rosa" title="Rosa" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f2c6cf"></button><button data-cor="verde" aria-label="Verde" title="Verde" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#bfe3d2"></button><button data-cor="azul" aria-label="Azul" title="Azul" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#c9dcee"></button><button data-cor="lilas" aria-label="Lilás" title="Lilás" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#dccfec"></button><button data-cor="amarelo" aria-label="Amarelo" title="Amarelo" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f3e3b0"></button><button data-cor="pessego" aria-label="Pêssego" title="Pêssego" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f6d4c1"></button><button data-cor="areia" aria-label="Areia" title="Areia" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#e6dccf"></button></div>
 <div class="sty" role="group" aria-label="Bebê"><span>Bebê:</span><button data-bebe="menina">Menina</button><button data-bebe="menino">Menino</button></div>
@@ -699,10 +717,10 @@ const NOME1=()=>(info.nome||'').trim().split(/\s+/)[0]||'';
 function cvDias(p,i){return CVW(p,i,CVH('memórias',p.t)+
  `<div class="cvp t1" style="left:10cqw;top:22cqw;width:42cqw;height:52cqw;transform:rotate(-3.5deg)">${CVB(p,1)}</div>`+
  `<div class="cvp t2" style="left:51cqw;top:33cqw;width:37cqw;height:45cqw;transform:rotate(4deg)">${CVB(p,2)}</div>`+
- `<div class="cvp t3" style="left:13cqw;top:82cqw;width:34cqw;height:42cqw;transform:rotate(2deg)">${CVB(p,3)}</div>`+
+ `<div class="cvp rd" style="left:12cqw;top:85cqw;width:36cqw;height:36cqw">${CVB(p,3)}</div>`+
  `<div class="cvc" style="left:51cqw;top:84cqw;width:38cqw;transform:rotate(-2deg)"><label>data:${INP(p,'Data','')}</label><label>peso:${INP(p,'Peso','')}</label><label>local:${INP(p,'Local','')}</label></div>`+
  `<div class="cvn" style="left:54cqw;top:111cqw;width:33cqw;height:17cqw;padding:2.4cqw 3cqw;transform:rotate(1.5deg)"><p>um pedacinho<br>da nossa história</p>${TXA(p,'n1','','','height:8cqw')}</div>`)}
-function cvMom(p,i){let h='';const R=[-2,2.5,1.5,-2.5,-1,2];for(let n=0;n<6;n++){const c=n%2,r=Math.floor(n/2);h+=`<div class="cvp ${['t1','t2','t2','t3','t3','t1'][n]}" style="left:${c?52:11}cqw;top:${22+r*37}cqw;width:37cqw;height:33cqw;transform:rotate(${R[n]}deg)">${CVB(p,n+1)}<div class="cvd">${INP(p,'d'+(n+1),'__/__/__')}</div></div>`}
+function cvMom(p,i){let h='';const R=[-2,2.5,1.5,-2.5,-1,2];for(let n=0;n<6;n++){const c=n%2,r=Math.floor(n/2);const rd=n===1||n===4;h+=`<div class="cvp ${rd?'rd':['t1','t2','t2','t3','t3','t1'][n]}" style="left:${c?(rd?56:52):11}cqw;top:${22+r*37}cqw;width:${rd?28:37}cqw;height:${rd?28:33}cqw;transform:rotate(${rd?0:R[n]}deg)">${CVB(p,n+1)}<div class="cvd">${INP(p,'d'+(n+1),'__/__/__')}</div></div>`}
  return CVW(p,i,CVH('álbum',p.t)+h)}
 function cvMes(p,i){const nm=NOME1();return CVW(p,i,CVH(nm||'meu mês',p.t)+
  `<div class="cvp t1" style="left:11cqw;top:22cqw;width:79cqw;height:58cqw;padding-bottom:9cqw">${CVB(p,1,'a foto do mês')}<p class="cvcap">${esc(nm?nm+', 1 mês':'1 mês')}</p></div>`+
@@ -719,7 +737,7 @@ function cvGuard(p,i){const nm=NOME1();return CVW(p,i,CVH('lembranças',p.t)+
 function cvPrim(p,i){const it=['primeira risada','primeira papinha','primeiro dentinho'];return CVW(p,i,CVH('memórias',p.t)+
  `<div class="cvp t1" style="left:10cqw;top:22cqw;width:39cqw;height:42cqw;transform:rotate(-4deg)">${CVB(p,1,'primeiro sorriso')}<div class="cvd">${INP(p,'d1','__/__/__')}</div></div>`+
  `<div class="cvp t2" style="left:52cqw;top:25cqw;width:38cqw;height:42cqw;transform:rotate(4deg)">${CVB(p,2,'primeiro banho')}<div class="cvd">${INP(p,'d2','__/__/__')}</div></div>`+
- `<div class="cvp t3" style="left:47cqw;top:76cqw;width:35cqw;height:40cqw;transform:rotate(-2deg)">${CVB(p,3,'primeiro passeio')}<div class="cvd">${INP(p,'d3','__/__/__')}</div></div>`+
+ `<div class="cvp rd" style="left:50cqw;top:76cqw;width:37cqw;height:37cqw">${CVB(p,3,'primeiro passeio')}<div class="cvd">${INP(p,'d3','__/__/__')}</div></div>`+
  `<div class="cvi" style="left:11cqw;top:76cqw;width:34cqw">${it.map(t=>`<p>${t}</p>${INP(p,t,'quando e como foi')}`).join('')}</div>`)}
 function cvMarcos(p,i){let h='';for(let n=0;n<12;n++){const c=n%3,r=Math.floor(n/3);h+=`<div class="cmk${[0,2,4,6,8,10].includes(n)?' t1':''}" style="left:${11+c*27}cqw;top:${22+r*27}cqw;width:24cqw;height:24cqw;background:${(n+r)%3===1?ACC[(n%4)*2+1]:'#fff'};transform:rotate(${[-2,1.5,-1,2,-1.5,1][n%6]}deg)"><b>${n+1}</b><span>${n?'meses':'mês'}</span>${TXA(p,'m'+(n+1),'peso · altura · novidades','')}</div>`}
  return CVW(p,i,CVH('mês a mês',p.t)+h)}
@@ -733,7 +751,7 @@ function cvCha(p,i){const box=(k,t,l,tp)=>`<div class="cvl box cvp ${tp}" style=
 function page(p,i){if(p.ty==="cvprim")return cvPrim(p,i);if(p.ty==="cvmarcos")return cvMarcos(p,i);if(p.ty==="cvrot")return cvRotina(p,i);if(p.ty==="cvcha")return cvCha(p,i);if(p.ty==="cvdias")return cvDias(p,i);if(p.ty==="cvmom")return cvMom(p,i);if(p.ty==="cvmes")return cvMes(p,i);if(p.ty==="cvguard")return cvGuard(p,i);if(p.ty==='fotos6')return fotos6Page(p,i);if(p.ty==='jornal')return jornalPage(p,i);if(p.ty==='texto')return textoPage(p,i);if(p.ty==='grid12')return grid12Page(p,i);if(p.ty==='ficha')return fichaPage(p,i);if(p.ty==='story3')return story3Page(p,i);if(p.ty==='scan')return scanPage(p,i);if(p.ty==='diario')return diarioPage(p,i);if(p.ty==='grid3')return gridPage(p,i);if(p.ty==='mini')return miniPage(p,i);if(p.ty==='memo')return memoPage(p,i);if(p.ty==='scrap')return scrapPage(p,i);if(p.ty==='scrap2')return scrapPage2(p,i);const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
  if(p.ty==='cover')return `<section class="pg cover${info.gemeos?' gem':''}"><div class="sheet p1" style="--a:${ACC[0]}">${WIRE}<div class="in"><p class="kk">o livro ${esc(art())}</p><div class="nm"><input id="nome" value="${esc(info.nome)}" placeholder="Nome" aria-label="Nome do bebê"></div>${info.gemeos?`<p class="kk" style="margin:-1cqw 0">e</p><div class="nm"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê"></div>`:''}${QV?`<p class="kk" style="margin:1.2cqw 0 .5cqw">contado ${QV.a==='a'?'pela':'pelo'} ${QV.n}</p>`:''}${photo(p)}<p class="sb">${info.gemeos?'nascemos em':'nasci em'}</p><div class="nb"><input id="nasc" value="${esc(info.nasc)}" placeholder="dia, mês e ano" aria-label="Data de nascimento"></div></div><span class="ill" style="left:10cqw;top:4cqw;right:auto;bottom:auto">${ILL[IL[3]]}</span><span class="ill" style="top:4cqw;bottom:auto">${ILL[IL[4]]}</span><span class="ill" style="right:50%;margin-right:-8cqw;width:16cqw;height:16cqw">${ILL[IL[0]]}</span></div></section>`;
  const sub=[p.bb?((p.bb===1?info.nome:info.nome2)||('bebê '+p.bb)):'',p.s||''].filter(Boolean).join(' · ');
- const ED=p.id.startsWith('livre');const head=`<div class="lab"><h2${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_h"`:''}>${esc(ED&&f._h||p.t)}</h2>${sub?`<small${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_s"`:''}>${esc(ED&&f._s||sub)}</small>`:''}</div>`;
+ const ED=p.id.startsWith('livre');const head=`<div class="lab"><h2${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_h"`:''}>${esc(ED&&f._h||p.t)}</h2>${sub?`<small${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_s"`:''}>${esc(ED&&f._s||sub)}</small>`:`<small class="kg">${esc(p.g)}</small>`}</div>`;
  const dt=p.f.includes('Data'),rest=p.f.filter(k=>k!=='Data');
  const stk=dt?`<label class="stk"><span>no dia<input id="${p.id}-data" data-pg="${p.id}" data-k="Data" value="${esc(f.Data||'')}" placeholder="__/__/__" aria-label="Data"></span></label>`:'';
  const ill=`<span class="ill">${ILL[IL[i%IL.length]]}</span>`;
