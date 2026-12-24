@@ -115,6 +115,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .story blockquote{font-family:var(--cv);font-size:clamp(2rem,5vw,2.8rem);line-height:1.25;margin:16px 0 14px;color:var(--ink)}
 .story .sig{color:var(--mute)}
 .kcs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.kcs figure{margin:0}.kcs img{width:100%;height:auto;border-radius:10px;box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+.pk{position:fixed;inset:0;z-index:60;background:rgba(40,28,32,.45);display:none;align-items:flex-end;justify-content:center}.pk.on{display:flex}
+.pk-box{position:relative;background:#fff;width:100%;max-width:620px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px 26px}
+@media(min-width:700px){.pk{align-items:center}.pk-box{border-radius:24px}}
+.pk-box h3{margin:0 0 6px;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--ink)}
+.pk-x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1rem}
+.pk-l{margin:16px 0 8px;font-weight:500;color:var(--ink)}.pk-s{margin:-4px 0 10px;font-size:.85rem;color:var(--mute)}
+.pk-vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pk-v{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.pk-v small{color:var(--mute);font-size:.78rem}.pk-v.on,.pk-c.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pk-cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.pk-c{display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:12px;border:1.5px solid transparent;background:#fff;color:var(--ink);font-size:.74rem}
+.pk-c img,.pk-il{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block}
+.pk-il{display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,var(--rose),var(--mint),var(--blue));font-size:.78rem}
+.pk-go{width:100%;margin-top:18px}
+.vers{list-style:none;padding:0;margin:22px auto 10px;max-width:760px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;text-align:left}.vers li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}.vers b{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;font-size:1.15rem;color:var(--ink)}.vers span{font-size:.9rem;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -130,7 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <h1>O livro do bebê mais fácil do mundo.</h1>
   <p class="note" style="margin:-4px 0 14px;font-size:1.3rem;color:var(--ink)">Deixe essa lembrança para o seu filho.</p>
   <p class="lede">Sabe aquele álbum do bebê que ficou pela metade na gaveta? Com ele, isso não acontece. Você preenche pelo celular em <b>1 minutinho</b>, a foto sai direto da galeria e, quando quiser, <b>imprime o livro inteiro</b>, prontinho.</p>
-  <ul class="chk"><li>13 capas e 7 cores, para menina, menino ou gêmeos</li><li>imprima antes ou depois de preencher</li><li>acesso na hora, direto no celular</li></ul>
+  <ul class="chk"><li>13 capas e 7 cores, para menina, menino ou gêmeos</li><li>versões da mamãe e do papai, da vovó, do vovô, da dinda e do dindo</li><li>imprima antes ou depois de preencher</li><li>acesso na hora, direto no celular</li></ul>
   <div class="ctas"><a class="btn pri" data-buy="livro" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Comprar agora · R$ 29,90</a><a class="btn gh" href="#por-dentro">Ver por dentro</a></div>
   <p style="margin-top:12px;font-size:.88rem;color:var(--mute)">Pagamento seguro pela InfinitePay, no Pix ou no cartão. Logo depois, você já abre o seu livro.</p>
   <div class="swatch"><i style="background:#f2c6cf"></i><i style="background:#bfe3d2"></i><i style="background:#c9dcee"></i><i style="background:#dccfec"></i><i style="background:#f3e3b0"></i><i style="background:#f6d4c1"></i><i style="background:#e6dccf"></i><span>7 cores em tons pastel</span></div>
@@ -156,6 +171,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  </div>
 </div></section>
 
+<section style="padding-top:10px"><div class="wrap center">
+ <span class="k">para presentear</span>
+ <h2>Uma versão para cada pessoa que ama o bebê</h2>
+ <p class="lede">Além do livro completo da mamãe e do papai, tem versões contadas por quem também quer guardar essa história. Cada versão tem as suas próprias páginas, escritas na voz de quem conta.</p>
+ <ul class="vers">
+  <li><b>Da mamãe e do papai</b><span>o livro completo, da gestação aos 5 anos</span></li>
+  <li><b>Da vovó</b><span>quando soube que ia ser avó, o primeiro colo, receitas e tradições da família</span></li>
+  <li><b>Do vovô</b><span>as histórias do vovô, os passeios juntos e conselhos para a vida</span></li>
+  <li><b>Da dinda</b><span>o convite para ser madrinha, o batizado e as promessas da dinda</span></li>
+  <li><b>Do dindo</b><span>o convite para ser padrinho, o batizado e as promessas do dindo</span></li>
+ </ul>
+ <p class="lede" style="font-size:.95rem">Você escolhe a versão e a capa na hora de comprar.</p>
+</div></section>
 <section style="padding-top:10px"><div class="wrap center">
  <span class="k">do seu jeito</span>
  <h2>Escolha a capa do seu bebê</h2>
@@ -242,6 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  <span class="k">dúvidas</span>
  <h2>Perguntas frequentes</h2>
  <div class="faq" style="text-align:left">
+  <details><summary>Tem versão para avós e padrinhos?</summary><p>Tem! Além do livro da mamãe e do papai, há as versões da vovó, do vovô, da dinda e do dindo, cada uma com páginas próprias, contadas por quem dá o presente. Você escolhe a versão na hora de comprar.</p></details>
   <details><summary>Como eu recebo o livro?</summary><p>Assim que o pagamento é aprovado, você volta para uma página com o botão "Abrir meu livro". Salve esse link nos favoritos ou adicione à tela inicial do celular. Se precisar, é só chamar a gente no Direct que reenviamos.</p></details>
   <details><summary>Onde ficam salvas as fotos e o que eu escrevo?</summary><p>No seu próprio celular, com privacidade. Para não perder nada, o livro tem o botão "Salvar cópia de segurança": guarde a cópia no Google Drive, no iCloud ou no WhatsApp e, se trocar de aparelho, é só restaurar.</p></details>
   <details><summary>Precisa saber mexer em programa de edição?</summary><p>Não. É só tocar na página e escrever, como num caderno.</p></details>
@@ -269,6 +298,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 const fab=document.querySelector('.fab');addEventListener('scroll',()=>fab.classList.toggle('on',scrollY>700),{passive:true});
 document.querySelectorAll('[data-ig]').forEach(a=>{a.href='https://ig.me/m/energeiastudio';a.target='_blank';a.rel='noopener'});</script>
+<div class="pk" id="pk" role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="pk-box">
+ <button type="button" class="pk-x" id="pkx" aria-label="Fechar">✕</button>
+ <h3 id="pkt">Antes de pagar, escolha</h3>
+ <p class="pk-l">1. Qual versão?</p><div class="pk-vs"><button type="button" class="pk-v on" data-ver="pais"><b>Da mamãe e do papai</b><small>o livro completo, contado pelos pais</small></button><button type="button" class="pk-v" data-ver="avo-f"><b>Da vovó</b><small>contado pela vovó</small></button><button type="button" class="pk-v" data-ver="avo-m"><b>Do vovô</b><small>contado pelo vovô</small></button><button type="button" class="pk-v" data-ver="dinda"><b>Da dinda</b><small>contado pela madrinha</small></button><button type="button" class="pk-v" data-ver="dindo"><b>Do dindo</b><small>contado pelo padrinho</small></button></div>
+ <p class="pk-l">2. Qual capa?</p><p class="pk-s">O nome e a data entram sozinhos. Dá para trocar depois, dentro do livro.</p><div class="pk-cs"><button type="button" class="pk-c on" data-capa=""><span class="pk-il">ilustrada<br>7 cores</span><small>Capa ilustrada</small></button><button type="button" class="pk-c" data-capa="xadrez-bege"><img src="../img/capas/mini/xadrez-bege.webp" alt="" loading="lazy"><small>Xadrez bege</small></button><button type="button" class="pk-c" data-capa="listras-rosa"><img src="../img/capas/mini/listras-rosa.webp" alt="" loading="lazy"><small>Listras rosa</small></button><button type="button" class="pk-c" data-capa="listras-azul"><img src="../img/capas/mini/listras-azul.webp" alt="" loading="lazy"><small>Listras azul</small></button><button type="button" class="pk-c" data-capa="coroa-rosa"><img src="../img/capas/mini/coroa-rosa.webp" alt="" loading="lazy"><small>Coroa rosa</small></button><button type="button" class="pk-c" data-capa="coroa-azul"><img src="../img/capas/mini/coroa-azul.webp" alt="" loading="lazy"><small>Coroa azul</small></button><button type="button" class="pk-c" data-capa="fazendinha-rosa"><img src="../img/capas/mini/fazendinha-rosa.webp" alt="" loading="lazy"><small>Fazendinha rosa</small></button><button type="button" class="pk-c" data-capa="fazendinha-azul"><img src="../img/capas/mini/fazendinha-azul.webp" alt="" loading="lazy"><small>Fazendinha azul</small></button><button type="button" class="pk-c" data-capa="ursinho-rosa"><img src="../img/capas/mini/ursinho-rosa.webp" alt="" loading="lazy"><small>Ursinho rosa</small></button><button type="button" class="pk-c" data-capa="ursinho-azul"><img src="../img/capas/mini/ursinho-azul.webp" alt="" loading="lazy"><small>Ursinho azul</small></button><button type="button" class="pk-c" data-capa="safari-rosa"><img src="../img/capas/mini/safari-rosa.webp" alt="" loading="lazy"><small>Safári rosa</small></button><button type="button" class="pk-c" data-capa="safari-azul"><img src="../img/capas/mini/safari-azul.webp" alt="" loading="lazy"><small>Safári azul</small></button><button type="button" class="pk-c" data-capa="sereia-verde"><img src="../img/capas/mini/sereia-verde.webp" alt="" loading="lazy"><small>Sereia verde</small></button><button type="button" class="pk-c" data-capa="sereia-azul"><img src="../img/capas/mini/sereia-azul.webp" alt="" loading="lazy"><small>Sereia azul</small></button></div>
+ <a class="btn pri pk-go" data-buy="livro" href="#">Ir para o pagamento · R$ 29,90</a>
+</div></div>
+<script>
+(function(){const pk=document.getElementById('pk');let ver='pais',capa='';
+try{ver=localStorage.getItem('compra-versao')||'pais';capa=localStorage.getItem('compra-capa')||''}catch(e){}
+const mark=()=>{pk.querySelectorAll('[data-ver]').forEach(b=>b.classList.toggle('on',b.dataset.ver===ver));pk.querySelectorAll('[data-capa]').forEach(b=>b.classList.toggle('on',b.dataset.capa===capa))};
+document.querySelectorAll('[data-buy="livro"]').forEach(a=>{if(a.closest('#pk'))return;a.removeAttribute('data-buy');a.href='#comprar';a.addEventListener('click',e=>{e.preventDefault();mark();pk.classList.add('on')})});
+pk.addEventListener('click',e=>{if(e.target===pk||e.target.closest('#pkx')){pk.classList.remove('on');return}
+ const v=e.target.closest('[data-ver]'),c=e.target.closest('[data-capa]');
+ if(v){ver=v.dataset.ver}if(c){capa=c.dataset.capa}
+ try{localStorage.setItem('compra-versao',ver);localStorage.setItem('compra-capa',capa)}catch(_){}mark()});
+})();
+</script>
 <script src="../js/checkout.js"></script>
 </body>
 </html>
