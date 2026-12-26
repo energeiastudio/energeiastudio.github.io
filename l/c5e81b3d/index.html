@@ -101,6 +101,32 @@ try{var c=localStorage.getItem("livro-cor-dinda")||"rosa";document.body.classNam
 .leaf label{display:block;font-family:"Baloo 2",sans-serif;font-weight:600;font-size:2.5cqw;color:var(--mute)}
 .leaf input{text-align:center;font-family:"Caveat",cursive;font-size:4cqw;color:var(--pen);height:5cqw}
 
+
+/* ===== diário scrapbook, lista e trevo ===== */
+.lay.jrn .sheet{background:#f5efe4!important}
+.jrn .jv{position:absolute;left:54.5cqw;top:7cqw;width:11cqw;height:36cqw;writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Great Vibes",cursive;font-size:4.6cqw;line-height:1.15;color:var(--ink);text-align:center;z-index:3;overflow:hidden}
+.jrn .jt1{position:absolute;left:65cqw;top:7cqw;width:29cqw;height:36cqw}
+.jrn .jr{position:absolute;left:10cqw;right:6cqw;height:1.2cqw;border-top:.25cqw solid #3f3a44;border-bottom:.25cqw solid #3f3a44;opacity:.55}
+.jrn .jtx{box-sizing:border-box;border:0;resize:none;outline:none;background:transparent;padding:0;font-family:"Caveat",cursive;font-size:3.9cqw;line-height:5cqw;color:#2f2a33;z-index:3;position:absolute}
+.jrn .jtx::placeholder{color:rgba(47,42,51,.38)}
+.jrn .jk{position:absolute;left:10cqw;top:104cqw;width:84cqw;height:25cqw;background:#d9c3a0;background-image:radial-gradient(rgba(120,90,50,.18) .3cqw,transparent .4cqw);background-size:2.2cqw 2.2cqw;border-radius:.4cqw;box-shadow:0 .8cqw 1.6cqw -1cqw rgba(0,0,0,.35)}
+.jrn .jsig{position:absolute;right:9cqw;top:122cqw;z-index:4;font-family:"Great Vibes",cursive}
+.jrn .jsig .hin{font-family:"Great Vibes",cursive;font-size:5cqw;width:26cqw;text-align:right;background:transparent}
+.jrn .gp.jp{padding:0;box-shadow:0 .6cqw 1.2cqw -.8cqw rgba(0,0,0,.35)}
+.lay.lst .sheet{background:#fbf7f0!important}
+.lst .lrows{position:absolute;left:12cqw;right:7cqw;top:30cqw;bottom:6cqw;display:flex;flex-direction:column;justify-content:space-between}
+.lst .lrow{display:flex;align-items:center;gap:2cqw;border-bottom:.25cqw dashed rgba(176,138,78,.35);padding:.6cqw 0;min-height:6cqw}
+.lst .lrow i{font-style:normal;font-size:3.6cqw;color:var(--a);filter:saturate(1.6) brightness(.85);flex:none}
+.lst .lrow span{flex:1;font-family:"Playfair Display",Georgia,serif;font-size:3.2cqw;line-height:1.25;color:var(--ink)}
+.lst .lrow .hin{flex:1;min-width:0;text-align:left;font-family:"Caveat",cursive;font-size:4.2cqw;color:#3f3a44;background:transparent}
+.lst .lrow .hin.n{flex:0 0 24cqw;text-align:right;font-size:3.8cqw}
+.lay.trv .sheet{background:#f7f1e6!important;background-image:radial-gradient(circle at 86% 92%,rgba(230,160,140,.4) 0 7cqw,transparent 7.2cqw)!important}
+.trv .lf{position:absolute;width:38cqw;height:34cqw;background:#b9c79c;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.25),0 1cqw 2cqw -1.4cqw rgba(60,80,40,.5);display:flex;align-items:center;justify-content:center;padding:4cqw;box-sizing:border-box;z-index:2}
+.trv .lf textarea{width:100%;height:100%;border:0;resize:none;outline:none;background:transparent;text-align:center;font-family:"Caveat",cursive;font-size:3.8cqw;line-height:4.8cqw;color:#33402a}
+.trv .lf textarea::placeholder{color:rgba(51,64,42,.5)}
+.trv .stem{position:absolute;left:53cqw;top:84cqw;width:1.4cqw;height:40cqw;background:#8fa071;border-radius:2cqw;transform:rotate(14deg);transform-origin:top;z-index:1}
+.trv .para{position:absolute;left:12cqw;top:124cqw;font-family:"Caveat",cursive;font-size:4cqw;color:var(--ink);z-index:3}
+.trv .para .hin{font-family:"Caveat",cursive;font-size:4.2cqw;width:40cqw;border-bottom:.2cqw solid rgba(0,0,0,.2);background:transparent}
 /* ===== cardápio da festa ===== */
 .lay.menu .sheet{background:#efe6d8!important;background-image:repeating-linear-gradient(90deg,rgba(120,90,60,.05) 0 .5cqw,transparent .5cqw 2.4cqw)!important}
 .menu .mpap{position:absolute;left:10cqw;top:7cqw;width:60cqw;height:118cqw;background:#fbf5ea;border-radius:.6cqw;box-shadow:0 1.2cqw 3cqw -1.6cqw rgba(60,40,20,.45);transform:rotate(-.8deg);background-image:linear-gradient(rgba(176,138,78,.08),transparent 30%,rgba(176,138,78,.06))}
@@ -716,6 +742,7 @@ if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length
   L('contei',G0,'Como eu contei a novidade','','a surpresa',['Para quem contei primeiro','Como contei'],'A reação de cada um');
   A('contamos',G0,'A novidade!','como contamos para a família','',[],'','story3');
   L('primsaber',G0,'Os primeiros a saber','','quem soube primeiro',['Quem','Quando'],'O que disseram');
+  const LS=(id,g,t,s,o)=>{A(id,g,t,s,'',[],'','lst');Object.assign(P[P.length-1],o||{})};
   const CX={4:'Escreva a primeira frase que você diria para o seu bebê',5:'Coloque a mão na barriga e conte como foi o seu dia',6:'Escolha uma música para ser a música de vocês dois',7:'Apresente-se: conte quem você é e do que gosta',8:'Respire fundo cinco vezes com a mão na barriga e diga: estou aqui',9:'Conte para o bebê uma coisa que sempre te faz rir, e um sonho que você teve com ele',10:'Leia em voz alta um trecho de um livro de que você gosta',11:'Antes de dormir, faça um carinho em círculos na barriga',12:'Conte como é a casa onde o bebê vai morar',13:'Peça para alguém da família conversar com a barriga',
    14:'Escreva três coisas que você quer ensinar ao seu bebê',15:'Cante uma cantiga de ninar da sua infância',16:'Num banho tranquilo, converse com o bebê sem pressa',17:'Conte a história de como os pais se conheceram',18:'Coloque uma música animada e dance devagar com a barriga',19:'Invente um apelido carinhoso para o bebê',20:'Metade do caminho: conte o que já mudou em você',21:'Se você já sente o bebê mexer, conte como é; se ainda não, conte como imagina',22:'Coloque uma música calma, deite e deixe a mão na barriga',23:'Leia uma história infantil em voz alta',24:'Mostre ao bebê os sons da casa: risadas, música, as vozes da família',25:'Escreva sobre a mãe que você quer ser',26:'Monte uma playlist para o bebê',27:'Conte ao bebê quem são os avós e o que eles têm de especial',
    28:'Começa o último trimestre: escreva o que você está sentindo',29:'Ao acordar, dê bom-dia para a barriga',30:'Peça para quem vive essa espera com você cantar para o bebê',31:'Brinque de tocar a barriga e esperar uma resposta (agora ele já pode chutar de volta)',32:'Descreva o quartinho para o bebê',33:'Faça uma lista de lugares que vocês vão conhecer juntos',34:'Fale do medo e da coragem que você está sentindo',35:'Escolha a roupinha da saída da maternidade e mostre para a barriga',36:'Escreva como você imagina o primeiro abraço',37:'Separe um momento do dia só para vocês dois',38:'Conte para o bebê que está tudo pronto para a chegada dele',39:'Agradeça ao seu corpo por tudo o que ele fez nesses meses',40:'Escreva a última mensagem antes de conhecer você'};
@@ -730,10 +757,11 @@ if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length
    26:()=>big('glicose',GE,'A curva glicêmica','o famoso exame da glicose',null,['Quando foi','Com semanas'],'Como foi (a gente sabe que não é fácil!) e o que me ajudou a aguentar'),
    27:()=>A('tr2',G2,'O que eu quero lembrar do segundo trimestre','','',[],'Uma frase para guardar…','texto'),
    30:()=>A('ensaio',G3,'Ensaio de gestante','','',[],'','fotos6'),
-   32:()=>{L('cha',G3,'O chá de bebê','','o chá de bebê',['Data','Onde','Tema'],'Quem estava e os presentes que ganhamos');A('chacv',G3,'O chá de bebê','','',[],'','cvcha');A('cha2',G3,'O chá de bebê','mais lembranças','Tanto carinho ♡',[],'Os momentos mais especiais…','scrap2');A('menucha',G3,'Cardápio','do chá de bebê','',[],'','menu')},
+   32:()=>{L('cha',G3,'O chá de bebê','','o chá de bebê',['Data','Onde','Tema'],'Quem estava e os presentes que ganhamos');A('chacv',G3,'O chá de bebê','','',[],'','cvcha');A('cha2',G3,'O chá de bebê','mais lembranças','Tanto carinho ♡',[],'Os momentos mais especiais…','scrap2');A('menucha',G3,'Cardápio','do chá de bebê','',[],'','menu');LS('palpites',G3,'Palpites da família','no chá de bebê',{ph1:'quem',ph2:'o palpite',rows:11});LS('brincas',G3,'As brincadeiras do chá','e quem ganhou',{ph1:'a brincadeira',ph2:'quem ganhou',rows:9})},
    33:()=>{L('quarto',G3,'Preparando o seu quartinho','','o quartinho',[],'Como ficou o seu cantinho');L('enxoval',G3,'O enxoval','','',[],'O que preparamos para você e o que ganhamos com carinho')},
    34:()=>{L('apoio',G3,'Minha rede de apoio','','',['Obstetra','Doula','Pediatra','Maternidade'],'Quem cuidou de mim nessa fase');big('plano',G3,'Meu plano de parto','',null,null,'Como eu imagino a sua chegada')},
    36:()=>{big('cotonete',GE,'O exame do cotonete','estreptococo B',null,['Quando foi','Com semanas'],'Como foi (sim, ele é desconfortável!) e quem estava comigo');big('exames3',GE,'Outros exames importantes','',null,['Exame','Quando foi','Outro exame','Quando foi '],'Como foram e o que eu senti');L('mala',G3,'A mala da maternidade','','a mala pronta',['Data'],'O que eu levei')},
+   35:()=>LS('cantinho',G3,'Meu cantinho dos primeiros dias','tudo à mão, perto da cama',{lb:['Fraldas e lenços umedecidos','Pomada para assaduras','Paninhos de boca','Roupinhas e mantinhas extras','Lençol extra do berço','Garrafa de água para mim','Lanchinhos para as madrugadas','Absorventes pós-parto','Almofada de amamentação','Carregador do celular','Prendedor de cabelo','Uma luz fraquinha para a noite'],ph:'✓'}),
    37:()=>A('barriga',G3,'Minha barriga crescendo','semana a semana','',[],'','fotos6'),
    40:()=>A('tr3',G3,'O que eu quero lembrar do terceiro trimestre','','',[],'Uma frase para guardar…','texto')};
   for(let w=4;w<=40;w++){const g=w<=13?G1:w<=27?G2:G3;
@@ -742,6 +770,9 @@ if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length
   big('medos','Sentimentos','Meus medos e as minhas forças','',null,null,'O que me preocupava e o que me deixava forte');
   big('mudou','Sentimentos','O que mudou em mim','',null,null,'Como essa espera me transformou');
   A('diag','Sentimentos','Um dia especial da gravidez','','',[],'','diario');
+  A('diaj','Sentimentos','Um dia da gravidez','','uma frase para esse dia…',[],'Escreva aqui como foi esse dia…','jrn');
+  LS('lembretes','Sentimentos','Lembretes gentis','para os dias difíceis',{lb:['Você não precisa amar cada minuto para ser uma boa mãe','Pedir ajuda também é cuidar do bebê','Seu corpo está fazendo algo enorme, mesmo quando você só descansa','Um dia difícil não apaga uma gestação bonita','Está tudo bem não ter todas as respostas agora','Comparar a sua gravidez com a de outra pessoa não é justo com você','Descansar também é parte do caminho','O bebê sente o seu carinho, mesmo nos dias cansados'],ph:'♡'});
+  A('trevo','Cartas para você','Quatro desejos para você','de quem já te ama','',[],'','trv');
   big('carta1','Cartas para você','Uma carta no primeiro trimestre','',null,null,'Escreva aqui');
   big('carta2','Cartas para você','Uma carta no segundo trimestre','',null,null,'Escreva aqui');
   big('carta3','Cartas para você','Uma carta no terceiro trimestre','',null,null,'Escreva aqui');
@@ -758,6 +789,7 @@ if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length
  }
  if(PROD==='hist'){
   const R='Minhas raízes',I='Minha infância',J='Minha juventude',M='Amor e família',C='Na cozinha',V='O que a vida me ensinou',N='Para os meus netos';
+  const LS=(id,g,t,s,o)=>{A(id,g,t,s,'',[],'','lst');Object.assign(P[P.length-1],o||{})};
   big('dedic','Início','Dedicatória','','',null,'Para os meus netos, com todo o meu amor');
   L('quemsou',R,'Quem sou eu','','eu',['Nome completo','Nasci em','Cidade','Apelido'],'Um pouco sobre mim');
   L('pais',R,'Os meus pais','','os meus pais',['Minha mãe','Meu pai','Profissão da mãe','Profissão do pai'],'Como eles eram e o que me ensinaram');
@@ -785,9 +817,12 @@ if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length
   L('netos',M,'Quando eu soube que ia ter um neto','','',['Data','Quem me contou'],'O que eu senti');
   L('meusnetos',M,'Os meus netos','','nós juntos',['Nomes','Datas de nascimento'],'O que cada um tem de especial');
   A('netosf',M,'Nós juntos','','',[],'','fotos6');
+  LS('comnetos',M,'O que eu amo fazer com os meus netos','',{ph1:'',ph2:'quem gosta mais',rows:10});
   big('receita1',C,'Uma receita de família','',null,['Receita','Quem me ensinou'],'Ingredientes e modo de fazer');
   big('receita2',C,'Outra receita de família','',null,['Receita','Quem me ensinou'],'Ingredientes e modo de fazer');
   big('receita3',C,'A receita das festas','',null,['Receita','Quando se faz'],'Ingredientes e modo de fazer');
+  LS('combinados',C,'Os combinados da nossa casa','o que eu sempre ensinei',{rows:10});
+  LS('tradfam',C,'Tradições da nossa família','para vocês continuarem',{rows:9});
   L('mesa',C,'A mesa da nossa família','','todos à mesa',[],'Os almoços de domingo, as datas especiais, quem cozinha o quê');
   L('lugares',V,'Lugares que conheci','','em viagem',['O lugar mais bonito'],'As viagens que eu nunca esqueci');
   big('marcos',V,'Momentos que mudaram a minha vida','',null,null,'Escreva aqui');
@@ -796,8 +831,10 @@ if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length
   big('fe',V,'O que me dá força','',null,null,'Minha fé, minhas crenças, o que me sustenta nos dias difíceis');
   A('licoes',V,'O que a vida me ensinou','','',[],'Uma frase para guardar…','texto');
   A('diah',V,'Um dia que eu nunca esqueci','','',[],'','diario');
+  A('diahj',V,'Uma história para contar','','uma frase que resume essa história…',[],'Escreva aqui a história…','jrn');
   big('conselhos',N,'Conselhos para os meus netos','',null,null,'Para vocês guardarem no coração');
   big('desejo',N,'O que eu desejo para a nossa família','',null,null,'Escreva aqui');
+  A('trevo',N,'Quatro desejos para os meus netos','','',[],'','trv');
   big('carta1',N,'Uma carta para os meus netos','',null,null,'Escreva aqui');
   big('carta2',N,'Uma carta para os meus netos','',null,null,'Escreva aqui');
   for(let n=1;n<=4;n++)L('recado'+n,N,'Recados dos netos','para guardar com carinho','foto de quem escreveu',['De','Data'],'O recado');
@@ -957,6 +994,22 @@ function fotos6Page(p,i){const g=PHX;return `<section class="pg lay fotos6"><div
  ${g(p,1,'left:14cqw;top:13cqw;width:42cqw;height:52cqw','gp')}${g(p,2,'left:14cqw;top:69cqw;width:42cqw;height:52cqw','gp')}
  ${g(p,3,'left:62cqw;top:9cqw;width:28cqw;height:26cqw','gp')}${g(p,4,'left:62cqw;top:38cqw;width:28cqw;height:26cqw','gp')}${g(p,5,'left:62cqw;top:67cqw;width:28cqw;height:26cqw','gp')}${g(p,6,'left:62cqw;top:96cqw;width:28cqw;height:26cqw','gp')}
  </div></section>`}
+function jrnPage(p,i){const X=(k,ph,st)=>TXA(p,k,ph,'jtx',st);
+ return `<section class="pg lay jrn"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}
+ ${PHX(p,1,'left:10cqw;top:7cqw;width:43cqw;height:36cqw','gp jp')}<div class="jv">${esc(p.t)}</div>
+ ${X('n1',p.cap||'uma frase, um pensamento…','left:67cqw;top:7cqw;width:27cqw;height:36cqw;font-size:3.4cqw;line-height:4.3cqw')}
+ <div class="jr" style="top:46cqw"></div>${X('n2',p.tx||'Escreva aqui como foi…','left:10cqw;top:49.5cqw;width:84cqw;height:20cqw')}<div class="jr" style="top:71cqw"></div>
+ ${PHX(p,2,'left:10cqw;top:75cqw;width:30cqw;height:26cqw','gp jp')}${X('n3','o que eu quero lembrar…','left:44cqw;top:75cqw;width:50cqw;height:26cqw')}
+ <div class="jk"></div>${X('n4','um recado para quem ler isto um dia…','left:13cqw;top:106cqw;width:78cqw;height:15cqw;color:#3a2e22')}
+ <span class="jsig">${INP(p,'ass','assinatura')}</span></div></section>`}
+function lstPage(p,i){const L=p.lb||[],n=L.length||p.rows||10;let r='';
+ for(let k=0;k<n;k++){r+=`<div class="lrow"><i>♥</i>${L.length?`<span>${esc(L[k])}</span>${INP(p,'n'+k,p.ph||'✓','')}`:`${INP(p,'i'+k,p.ph1||'')}${p.ph2?INP(p,'n'+k,p.ph2,''):''}`}</div>`}
+ r=r.replace(/class="hin" style="" data-pg="([^"]+)" data-k="n/g,'class="hin n" style="" data-pg="$1" data-k="n');
+ return `<section class="pg lay lst"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="lt"><small class="up">${esc(p.s||'')}</small><h2>${esc(p.t)}</h2></div><div class="lrows">${r}</div></div></section>`}
+function trvPage(p,i){const lf=(k,st)=>`<div class="lf" style="${st}">${TXA(p,k,'Que você…','')}</div>`;
+ return `<section class="pg lay trv"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="lt"><small class="up">${esc(p.s||'')}</small><h2>${esc(p.t)}</h2></div>
+ ${lf('n1','left:33cqw;top:26cqw;transform:rotate(-2deg)')}${lf('n2','left:11cqw;top:56cqw;transform:rotate(-8deg)')}${lf('n3','left:54cqw;top:56cqw;transform:rotate(8deg)')}${lf('n4','left:33cqw;top:86cqw;transform:rotate(3deg)')}<span class="stem"></span>
+ <span class="para">com amor, ${INP(p,'de','')}</span></div></section>`}
 function menuPage(p,i){const sec=(k,l,ph,top,h)=>`<div class="msec" style="top:${top}cqw"><b>${l}</b>${TXA(p,k,ph,'mtx','height:'+h+'cqw')}</div>`;
  return `<section class="pg lay menu"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="mpap"></div><span class="mclip"></span>
  <div class="mtt"><h2>${esc(p.t)}</h2>${INP(p,'Evento',p.s||'a festa e a data')}</div>
@@ -1095,7 +1148,7 @@ function fitKc(){const c=KC;if(!c)return;const sh=document.querySelector('.kc .s
 document.addEventListener('input',e=>{if((e.target.id==='nome'||e.target.id==='nome2'||e.target.id==='nasc'||e.target.id==='nasc2')&&KC)fitKc()});addEventListener('resize',()=>fitKc());if(document.fonts)document.fonts.ready.then(()=>fitKc());
 function kcPick(){const box=$('kcl');box.innerHTML=(window.PROD==='hist'?'':`<button class="kcb${KC?'':' on'}" data-kc=""><span class="kci kc0">ilustrada<br>(original)</span><b>Capa ilustrada</b></button>`)+Object.entries(KCS).filter(([k])=>window.PROD!=='hist'||['xadrez-bege','listras-rosa','listras-azul','ancora-flores','ancora-verde','ancora-rosa','ancora-azul'].includes(k)).map(([k,v])=>`<button class="kcb${k===KCID?' on':''}" data-kc="${k}"><img src="/img/capas/mini/${k}.webp?v=2" alt="" loading="lazy"><b>${esc(v.n)}</b></button>`).join('');$('kcov').classList.add('on')}
 document.addEventListener('click',e=>{if(e.target.closest('#kcbtn')){kcPick();return}if(e.target.closest('#kcx')||e.target.id==='kcov'){$('kcov').classList.remove('on');return}const b=e.target.closest('[data-kc]');if(!b)return;const k=b.dataset.kc;try{localStorage.setItem('livro-capa-dinda',k);if(KCS[k])localStorage.setItem('livro-cor-dinda',KCS[k].cor)}catch(_){}location.reload()});
-function page(p,i){if(p.ty==="cover"&&KC)return kcCover(p);if(p.ty==="mesv")return mesvPage(p,i);if(p.ty==="cvprim")return cvPrim(p,i);if(p.ty==="cvmarcos")return cvMarcos(p,i);if(p.ty==="cvrot")return cvRotina(p,i);if(p.ty==="cvcha")return cvCha(p,i);if(p.ty==="cvdias")return cvDias(p,i);if(p.ty==="cvmom")return cvMom(p,i);if(p.ty==="cvmes")return cvMes(p,i);if(p.ty==="cvguard")return cvGuard(p,i);if(p.ty==='fotos6')return fotos6Page(p,i);if(p.ty==='jornal')return jornalPage(p,i);if(p.ty==='menu')return menuPage(p,i);if(p.ty==='texto')return textoPage(p,i);if(p.ty==='grid12')return grid12Page(p,i);if(p.ty==='ficha')return fichaPage(p,i);if(p.ty==='story3')return story3Page(p,i);if(p.ty==='scan')return scanPage(p,i);if(p.ty==='diario')return diarioPage(p,i);if(p.ty==='grid3')return gridPage(p,i);if(p.ty==='mini')return miniPage(p,i);if(p.ty==='memo')return memoPage(p,i);if(p.ty==='scrap')return scrapPage(p,i);if(p.ty==='scrap2')return scrapPage2(p,i);const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
+function page(p,i){if(p.ty==="cover"&&KC)return kcCover(p);if(p.ty==="mesv")return mesvPage(p,i);if(p.ty==="cvprim")return cvPrim(p,i);if(p.ty==="cvmarcos")return cvMarcos(p,i);if(p.ty==="cvrot")return cvRotina(p,i);if(p.ty==="cvcha")return cvCha(p,i);if(p.ty==="cvdias")return cvDias(p,i);if(p.ty==="cvmom")return cvMom(p,i);if(p.ty==="cvmes")return cvMes(p,i);if(p.ty==="cvguard")return cvGuard(p,i);if(p.ty==='fotos6')return fotos6Page(p,i);if(p.ty==='jornal')return jornalPage(p,i);if(p.ty==='menu')return menuPage(p,i);if(p.ty==='jrn')return jrnPage(p,i);if(p.ty==='lst')return lstPage(p,i);if(p.ty==='trv')return trvPage(p,i);if(p.ty==='texto')return textoPage(p,i);if(p.ty==='grid12')return grid12Page(p,i);if(p.ty==='ficha')return fichaPage(p,i);if(p.ty==='story3')return story3Page(p,i);if(p.ty==='scan')return scanPage(p,i);if(p.ty==='diario')return diarioPage(p,i);if(p.ty==='grid3')return gridPage(p,i);if(p.ty==='mini')return miniPage(p,i);if(p.ty==='memo')return memoPage(p,i);if(p.ty==='scrap')return scrapPage(p,i);if(p.ty==='scrap2')return scrapPage2(p,i);const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
  if(p.ty==='cover')return `<section class="pg cover${info.gemeos?' gem':''}"><div class="sheet p1" style="--a:${ACC[0]}">${WIRE}<div class="in"><p class="kk">${PROD==='gest'?'diário da gestação de':PROD==='hist'?'as memórias de':'o livro '+esc(art())}</p><div class="nm"><input id="nome" value="${esc(info.nome)}" placeholder="Nome" aria-label="Nome do bebê"></div>${info.gemeos?`<p class="kk" style="margin:-1cqw 0">e</p><div class="nm"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê"></div>`:''}${QV?`<p class="kk" style="margin:1.2cqw 0 .5cqw">contado ${QV.pela||(QV.a==='a'?'pela':'pelo')} ${QV.n}</p>`:''}${photo(p)}<p class="sb">${PROD?PL(1):info.gemeos?'nascemos em':'nasci em'}</p><div class="nb"><input id="nasc" value="${esc(info.nasc)}" placeholder="dia, mês e ano" aria-label="Data de nascimento"></div></div><span class="ill" style="left:10cqw;top:4cqw;right:auto;bottom:auto">${ILL[IL[3]]}</span><span class="ill" style="top:4cqw;bottom:auto">${ILL[IL[4]]}</span><span class="ill" style="right:50%;margin-right:-8cqw;width:16cqw;height:16cqw">${ILL[IL[0]]}</span></div></section>`;
  const sub=[p.bb?((p.bb===1?info.nome:info.nome2)||('bebê '+p.bb)):'',p.s||''].filter(Boolean).join(' · ');
  const ED=p.id.startsWith('livre');const head=`<div class="lab"><h2${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_h"`:''}>${esc(ED&&f._h||p.t)}</h2>${sub?`<small${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_s"`:''}>${esc(ED&&f._s||sub)}</small>`:`<small class="kg">${esc(p.g)}</small>`}</div>`;
