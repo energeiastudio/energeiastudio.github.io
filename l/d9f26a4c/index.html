@@ -455,6 +455,19 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 .pg.s-scrap.mesv .mvtx{background:#fffdf8!important;box-shadow:0 1cqw 2cqw -.6cqw rgba(60,40,30,.28)}
 .pg.s-scrap.mesv .mvp2::before,.pg.s-scrap.mesv .mvp1::before{content:"";position:absolute;left:50%;top:-2.2cqw;width:16cqw;height:4.4cqw;margin-left:-8cqw;background:var(--b);opacity:.8;transform:rotate(-4deg);z-index:3}
 
+#cloudov .box{max-width:460px}
+#cloudov h3{margin:16px 0 6px;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:1.15rem;color:var(--ink)}
+#cloudov input[type=email],#cloudov input[type=password],#cloudov input[type=text]{width:100%;box-sizing:border-box;min-height:46px;border-radius:12px;border:1.5px solid var(--c3);padding:0 14px;font:inherit;font-size:16px;margin:4px 0 8px;background:#fff;color:var(--ink)}
+#cloudov .cb{display:block;width:100%;min-height:46px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:.98rem;margin-top:6px;cursor:pointer}
+#cloudov .cb.l{background:#fff;color:var(--ink);border:1.5px solid var(--c3)}
+#cloudov .cm{font-size:.86rem;color:var(--mute);line-height:1.5;margin:6px 0}
+#cloudov .cm.er{color:#b3261e}
+#cloudov .code{font-family:"Jost",sans-serif;font-size:1.7rem;letter-spacing:.25em;text-align:center;color:var(--ink);background:var(--c2);border-radius:14px;padding:10px;margin:6px 0}
+#cloudov .bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:6px}
+#cloudov .bks button{border:1.5px solid var(--c3);background:#fff;border-radius:14px;padding:6px;font:inherit;font-size:.82rem;color:var(--ink);cursor:pointer;text-align:center}
+#cloudov .bks button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#cloudov .bks img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px;background:var(--c2)}
+
 </style>
 <div class="tools"><button class="btn" id="pdf">Baixar o livro em PDF</button><button class="btn l" id="idx2">Sumário</button><button class="btn l" id="kcbtn">Escolher capa</button><button class="btn l" id="pedir">Pedir recados</button><div class="sty" role="group" aria-label="Cor do livro"><span>Cor:</span><button data-cor="rosa" aria-label="Rosa" title="Rosa" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f2c6cf"></button><button data-cor="verde" aria-label="Verde" title="Verde" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#bfe3d2"></button><button data-cor="azul" aria-label="Azul" title="Azul" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#c9dcee"></button><button data-cor="lilas" aria-label="Lilás" title="Lilás" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#dccfec"></button><button data-cor="amarelo" aria-label="Amarelo" title="Amarelo" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f3e3b0"></button><button data-cor="pessego" aria-label="Pêssego" title="Pêssego" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#f6d4c1"></button><button data-cor="areia" aria-label="Areia" title="Areia" style="width:40px;min-height:40px;padding:0;border-radius:50%;background:#e6dccf"></button></div>
 <div class="sty" role="group" aria-label="Bebê"><span>Bebê:</span><button data-bebe="menina">Menina</button><button data-bebe="menino">Menino</button></div>
@@ -463,7 +476,7 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 <div class="sty" id="irmrow" role="group" aria-label="Irmãos"><span>Datas:</span><button data-irm="0">Mesmo dia (gêmeos)</button><button data-irm="1">Irmãos, datas diferentes</button></div>
 <div class="sty" role="group" aria-label="Letra dos títulos"><span>Letra:</span><button data-fonte="dancing" style="font-family:'Dancing Script';font-size:1.1rem">Manuscrita</button><button data-fonte="alex" style="font-family:'Alex Brush';font-size:1.25rem">Caligrafia</button><button data-fonte="sacramento" style="font-family:'Sacramento';font-size:1.3rem">Delicada</button><button data-fonte="fraunces" style="font-family:'Fraunces';font-style:italic">Clássica</button></div>
 <div class="sty" role="group" aria-label="Estilo do livro"><span>Estilo do livro:</span><button data-sty="eleg" aria-pressed="true">Elegante</button><button data-sty="fun" aria-pressed="false">Divertido</button><button data-sty="scrap" aria-pressed="false">Scrapbook</button></div><p class="msg" id="msg">Todas as páginas têm o mesmo tamanho (15 × 20 cm) para imprimir e encadernar.</p>
-<div class="sty"><button id="bk">Salvar cópia no Drive, iCloud ou WhatsApp</button><button id="rs">Restaurar cópia</button><button id="inst">Pôr na Tela de Início</button></div>
+<div class="sty"><button id="cloud" style="font-weight:600">☁︎ Nuvem e família</button><button id="bk">Salvar cópia no Drive, iCloud ou WhatsApp</button><button id="rs">Restaurar cópia</button><button id="inst">Pôr na Tela de Início</button></div>
 <p class="msg">Seu livro fica salvo neste aparelho, sozinho, mesmo fechando o navegador. Uma vez por mês, salve uma cópia no Drive, no iCloud ou no WhatsApp: se perder ou trocar de celular, é só abrir o link no aparelho novo e tocar em Restaurar cópia.</p><input type="file" id="rsf" accept="application/json,.json" hidden></div>
 <div class="bkb mvb" id="mvb" role="status"><p id="mvt"></p><p class="mvi" id="mvi"></p><div><button class="btn" id="mvgo">Abrir a página</button><button class="btn l" id="mvno">Ok, entendi</button></div><p class="mva">Avisar com <select id="mvant" aria-label="Quantos dias antes avisar"><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="0">nenhum</option></select> dias de antecedência</p></div>
 <div class="bkb" id="bkb" role="status"><p><b>Que tal salvar uma cópia do livro?</b> Se o celular for perdido, a cópia é o que guarda as suas fotos e lembranças.</p><div><button class="btn" id="bkgo">Salvar cópia</button><button class="btn l" id="bkno">Depois</button></div></div>
@@ -737,7 +750,7 @@ const URLS={};const PU=id=>URLS[id]||'';
 const LOCAL={
  db:{doc:p=>({get:async()=>{const v=await tx('kv','readonly',o=>o.get(p));return{exists:v!==undefined,data:()=>v}},set:v=>tx('kv','readwrite',o=>o.put(v,p))}),
   collection:c=>({get:async()=>{const keys=await tx('kv','readonly',o=>o.getAllKeys());const docs=[];for(const k of keys){if(String(k).startsWith(c+'/')){const v=await tx('kv','readonly',o=>o.get(k));docs.push({id:k.slice(c.length+1),data:()=>v})}}return{docs}}})},
- assets:{upload:async b=>{const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await tx('fotos','readwrite',o=>o.put(b,id));URLS[id]=URL.createObjectURL(b);return{id}}},
+ assets:{upload:async b=>{const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await tx('fotos','readwrite',o=>o.put(b,id));URLS[id]=URL.createObjectURL(b);try{cloudFoto(id,b)}catch(_){}return{id}}},
  dl:{save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}};
 async function loadFotos(){const keys=await tx('fotos','readonly',o=>o.getAllKeys());for(const k of keys){if(URLS[k])continue;const b=await tx('fotos','readonly',o=>o.get(k));if(b)URLS[k]=URL.createObjectURL(b)}}
 let db=null,assets=null,dl=null,D={},info={nome:'',nasc:'',ocultas:[],art:'da'},timers={},dirty={},loaded=false;
@@ -979,7 +992,7 @@ $('pv').onclick=()=>goTo(cur()-1);$('nx').onclick=()=>goTo(cur()+1);
 document.addEventListener('keydown',e=>{if(e.target.isContentEditable&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.matches('input,textarea')||e.target.isContentEditable)return;if(e.key==='ArrowLeft')goTo(cur()-1);if(e.key==='ArrowRight')goTo(cur()+1)});
 function queue(id){dirty[id]=1;st('…');clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(id),700)}
 async function save(id){if(!dirty[id])return;if(!loaded){timers[id]=setTimeout(()=>save(id),1500);return}delete dirty[id];
- try{if(id==='_info')await db.doc('album/info').set({...info});else await db.doc('paginas/'+id).set(JSON.parse(JSON.stringify(D[id])));st('salvo')}catch(e){dirty[id]=1;st('não salvou')}}
+ try{if(id==='_info')await db.doc('album/info').set({...info});else await db.doc('paginas/'+id).set(JSON.parse(JSON.stringify(D[id])));st('salvo');cloudQ(id)}catch(e){dirty[id]=1;st('não salvou')}}
 addEventListener('pagehide',()=>Object.keys(dirty).forEach(save));
 document.addEventListener('input',e=>{const t=e.target;
  if(t.isContentEditable){const id=t.dataset.pg;if(!id)return;D[id]=D[id]||{};D[id].f=D[id].f||{};D[id].f[t.dataset.k]=t.textContent.trim();queue(id);return}
@@ -1136,6 +1149,86 @@ async function expSave(){const m=$('exmsg'),cv=$('expc');m.textContent='Preparan
  try{await LOCAL.dl.save({filename:fn,data:blob});m.textContent='Imagem salva!'}catch(e){m.textContent='Não consegui salvar agora. Tente de novo.'}}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-exp]');if(!b)return;const sec=$('deck').children[+b.dataset.exp];if(!sec)return;const sh=sec.querySelector('.sheet');const o=expUI();o.classList.add('on');$('exmsg').textContent='Montando a página…';EX.img=null;EX.blur=null;EX.z=1;EX.ox=0;EX.oy=0;$('exz').value=1;expDraw();
  try{EX.img=await sheetCanvas(sh);$('exmsg').textContent='';expDraw()}catch(err){$('exmsg').textContent='Não consegui montar a página. Tente de novo.'}});
+
+/* ===== nuvem e família (Supabase) ===== */
+const SB_URL='https://egitoqzzqxjbuiibgvgq.supabase.co',SB_KEY='sb_publishable_FctfToXUu3g6wZy_XIRT4w_gKjQvjoT';
+let SB=null,CB=null,CQ=new Set(),cT=null,cBusy=false,cPend=false;
+try{CB=localStorage.getItem('livro-bk-dindo-cloud')||null}catch(_){}
+async function sbc(){if(SB)return SB;if(!window.supabase)await load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js');SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});return SB}
+async function cUser(){const sb=await sbc();const {data}=await sb.auth.getSession();return data&&data.session?data.session.user:null}
+function cInfo(){let c='',k='';try{c=localStorage.getItem('livro-capa-dindo')||'';k=localStorage.getItem('livro-cor-dindo')||''}catch(_){}return {...info,_capa:c,_cor:k,_link:location.pathname}}
+function cStrip(o){const x={...(o||{})};delete x._capa;delete x._cor;delete x._link;return x}
+function cloudQ(id){if(!CB)return;CQ.add(id);clearTimeout(cT);cT=setTimeout(cloudPush,2500)}
+async function cloudPush(){if(!CB||!navigator.onLine||!CQ.size)return;if(cBusy){cT=setTimeout(cloudPush,3000);return}cBusy=true;const ids=[...CQ];CQ.clear();
+ try{if(!await cUser()){cBusy=false;return}const sb=await sbc(),now=new Date().toISOString();
+  const rows=ids.filter(i=>i!=='_info'&&D[i]).map(i=>({book_id:CB,page_id:i,data:JSON.parse(JSON.stringify(D[i])),updated_at:now}));
+  for(let k=0;k<rows.length;k+=100){const {error}=await sb.from('pages').upsert(rows.slice(k,k+100));if(error)throw error}
+  if(ids.includes('_info')){const {error}=await sb.from('books').update({info:cInfo(),title:tt(),updated_at:now}).eq('id',CB);if(error)throw error}
+  st('salvo na nuvem')}catch(e){ids.forEach(i=>CQ.add(i));st('nuvem: tento de novo');cT=setTimeout(cloudPush,20000)}cBusy=false}
+async function cloudFoto(id,b){if(!CB||!await cUser())return;const sb=await sbc();await sb.storage.from('fotos').upload(CB+'/'+id,b,{upsert:true,contentType:b.type||'image/jpeg'})}
+async function cloudPhotos(msg){const sb=await sbc();let remote=[],off=0;for(;;){const {data,error}=await sb.storage.from('fotos').list(CB,{limit:1000,offset:off});if(error)throw error;remote.push(...data.filter(x=>x.name&&!x.name.startsWith('.')).map(x=>x.name));if(data.length<1000)break;off+=1000}
+ const rs=new Set(remote),local=(await tx('fotos','readonly',o=>o.getAllKeys())).map(String),ls=new Set(local);let n=0,i=0;
+ const down=remote.filter(k=>!ls.has(k)),up=local.filter(k=>!rs.has(k));
+ for(const k of down){i++;if(msg)msg(`Baixando fotos ${i} de ${down.length}…`);const {data,error}=await sb.storage.from('fotos').download(CB+'/'+k);if(!error&&data){await tx('fotos','readwrite',o=>o.put(data,k));URLS[k]=URL.createObjectURL(data);n++}}
+ i=0;for(const k of up){i++;if(msg)msg(`Enviando fotos ${i} de ${up.length}…`);const b=await tx('fotos','readonly',o=>o.get(k));if(b){const {error}=await sb.storage.from('fotos').upload(CB+'/'+k,b,{upsert:true,contentType:b.type||'image/jpeg'});if(error)throw error}}
+ return n}
+function cRender(){const a=document.activeElement;if(a&&a.closest&&a.closest('#deck')&&/INPUT|TEXTAREA/.test(a.tagName)){cPend=true;return}cPend=false;const i=cur();render();$('deck').scrollLeft=i*$('deck').clientWidth}
+document.addEventListener('focusout',()=>{if(cPend)setTimeout(()=>{if(cPend)cRender()},400)});
+async function cloudPull(full,msg){if(!CB||!navigator.onLine||!loaded)return 0;if(!await cUser())return 0;const sb=await sbc();let since=null;try{since=full?null:localStorage.getItem('livro-bk-dindo-cloudpull')}catch(_){}
+ let q=sb.from('pages').select('page_id,data,updated_at').eq('book_id',CB);if(since)q=q.gt('updated_at',new Date(new Date(since).getTime()-5*60000).toISOString());
+ let ch=0,max=since;for(let off=0;;off+=1000){const {data,error}=await q.order('updated_at').range(off,off+999);if(error)throw error;
+  for(const r of data){if(!max||r.updated_at>max)max=r.updated_at;if(dirty[r.page_id]||CQ.has(r.page_id))continue;if(JSON.stringify(D[r.page_id]||null)!==JSON.stringify(r.data)){D[r.page_id]=r.data;await db.doc('paginas/'+r.page_id).set(r.data);ch++}}
+  if(data.length<1000)break}
+ const b=await sb.from('books').select('info').eq('id',CB).single();if(b.error)throw b.error;
+ if(b.data&&!dirty._info&&!CQ.has('_info')){const ri=cStrip(b.data.info);if(Object.keys(ri).length&&JSON.stringify(cStrip(info))!==JSON.stringify({...cStrip(info),...ri})){info={...info,...ri};await db.doc('album/info').set({...info});ch++}}
+ try{if(max)localStorage.setItem('livro-bk-dindo-cloudpull',max)}catch(_){}
+ ch+=await cloudPhotos(msg);if(ch&&!full)cRender();return ch}
+async function cloudSync(){try{await cloudPush();await cloudPull(false)}catch(e){}}
+async function cloudLink(msg){const sb=await sbc();msg('Criando o livro na nuvem…');const {data,error}=await sb.from('books').insert({title:tt(),version:window.QUEM||'pais',cover:cInfo()._capa,info:cInfo()}).select('id').single();if(error)throw error;
+ CB=data.id;try{localStorage.setItem('livro-bk-dindo-cloud',CB)}catch(_){}
+ const rows=Object.keys(D).map(i=>({book_id:CB,page_id:i,data:JSON.parse(JSON.stringify(D[i]))}));for(let k=0;k<rows.length;k+=100){msg(`Enviando páginas ${Math.min(k+100,rows.length)} de ${rows.length}…`);const r=await sb.from('pages').upsert(rows.slice(k,k+100));if(r.error)throw r.error}
+ await cloudPhotos(msg);try{localStorage.setItem('livro-bk-dindo-cloudpull',new Date().toISOString())}catch(_){}}
+async function cloudUse(id,msg){const sb=await sbc();msg('Abrindo o livro da nuvem…');const b=await sb.from('books').select('id,cover,info').eq('id',id).single();if(b.error)throw b.error;
+ const keys=await tx('kv','readonly',o=>o.getAllKeys());for(const k of keys)if(String(k).startsWith('paginas/')||k==='album/info')await tx('kv','readwrite',o=>o.delete(k));
+ await tx('fotos','readwrite',o=>o.clear());D={};CB=id;try{localStorage.setItem('livro-bk-dindo-cloud',id);localStorage.removeItem('livro-bk-dindo-cloudpull')}catch(_){}
+ const ri=cStrip(b.data.info);info={nome:'',nasc:'',ocultas:[],art:'da',...ri};await db.doc('album/info').set({...info});
+ await cloudPull(true,msg);try{const c=b.data.info&&b.data.info._capa||b.data.cover;if(c){localStorage.setItem('livro-capa-dindo',c);localStorage.setItem('livro-capa-dindo-ok','1')}if(b.data.info&&b.data.info._cor)localStorage.setItem('livro-cor-dindo',b.data.info._cor)}catch(_){}
+ msg('Pronto! Abrindo…');setTimeout(()=>location.href=location.pathname,700)}
+function cEmpty(){return !nomes()&&Object.keys(D).length<3}
+function cloudUI(){let o=$('cloudov');if(!o){o=document.createElement('div');o.className='ov';o.id='cloudov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Nuvem e família');document.body.appendChild(o);
+ o.addEventListener('click',e=>{if(e.target===o||e.target.closest('#cclose'))o.classList.remove('on')})}o.classList.add('on');cDraw();return o}
+async function cDraw(note){const o=$('cloudov');const head=`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Nuvem e família</h2><button class="ib" id="cclose" aria-label="Fechar">✕</button></div>`;
+ o.innerHTML=head+'<p class="cm">Carregando…</p></div>';let u=null;try{u=await cUser()}catch(e){o.innerHTML=head+'<p class="cm er">Sem conexão com a nuvem agora. Seu livro continua salvo neste celular.</p></div>';return}
+ if(!u){o.innerHTML=head+`<p class="cm">Guarde o livro na nuvem para não perder nada se trocar de celular e para editar junto com o pai, os avós ou os dindos, cada um no seu celular.</p>
+  <input type="email" id="cem" placeholder="seu e-mail" autocomplete="email"><input type="password" id="cpw" placeholder="sua senha (mínimo 6 letras ou números)" autocomplete="current-password">
+  <button class="cb" id="cin">Entrar</button><button class="cb l" id="cup">Criar minha conta</button><p class="cm" id="cmsg">${note||''}</p></div>`;
+  const go=async up=>{const m=$('cmsg'),em=$('cem').value.trim(),pw=$('cpw').value;m.className='cm';if(!em||pw.length<6){m.className='cm er';m.textContent='Preencha o e-mail e uma senha com pelo menos 6 caracteres.';return}m.textContent=up?'Criando a conta…':'Entrando…';const sb=await sbc();
+   const r=up?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});
+   if(r.error){m.className='cm er';m.textContent=/invalid login/i.test(r.error.message)?'E-mail ou senha não conferem.':/already registered/i.test(r.error.message)?'Esse e-mail já tem conta. Toque em Entrar.':'Não deu certo: '+r.error.message;return}
+   if(up&&!r.data.session){m.textContent='Conta criada! Confirme pelo link que chegou no seu e-mail e depois toque em Entrar.';return}cDraw()};
+  $('cin').onclick=()=>go(false);$('cup').onclick=()=>go(true);return}
+ const sb=await sbc();const {data:bks}=await sb.from('books').select('id,title,cover,info,invite_code,owner').order('created_at');const me=(bks||[]).find(b=>b.id===CB);
+ const nuv=new URLSearchParams(location.search).get('nuvem');
+ let h=head+`<p class="cm">Conectada como <b>${esc(u.email)}</b></p>`;
+ if(nuv&&nuv!==CB&&(bks||[]).some(b=>b.id===nuv)){const nb=bks.find(b=>b.id===nuv);h+=`<h3>Abrir “${esc(nb.title||'livro')}” aqui?</h3><p class="cm">${cEmpty()?'Este link ainda está vazio neste celular.':'<b>Atenção:</b> o que está neste link neste celular será trocado pelo livro da nuvem.'}</p><button class="cb" data-use="${nb.id}">Abrir este livro aqui</button>`}
+ if(CB&&me){h+=`<h3>✓ Este livro está na nuvem</h3><p class="cm">Tudo o que for escrito aqui aparece nos outros celulares em poucos segundos (e vice-versa).</p>
+  <p class="cm">Código para convidar alguém para este livro:</p><div class="code">${esc(me.invite_code||'')}</div><button class="cb" id="cinv">Enviar convite</button><button class="cb l" id="csync">Sincronizar agora</button>`}
+ else{if(CB&&!me)h+=`<p class="cm er">Este livro estava ligado a outra conta. Entre com ela ou guarde de novo nesta.</p>`;
+  h+=`<h3>Este livro</h3><button class="cb" id="clink">Guardar este livro na nuvem</button><p class="cm">Envia as páginas e as fotos deste celular para a sua conta.</p>
+  <h3>Recebeu um convite?</h3><input type="text" id="ccode" placeholder="código de 8 letras" autocapitalize="off" autocomplete="off"><button class="cb l" id="cjoin">Entrar no livro com o código</button><p class="cm">${cEmpty()?'O livro convidado vai aparecer aqui.':'<b>Atenção:</b> o que está neste link neste celular será trocado pelo livro convidado.'}</p>`}
+ if((bks||[]).length){h+=`<h3>Meus livros</h3><div class="bks">${bks.map(b=>`<button data-bk="${b.id}" class="${b.id===CB?'on':''}"><img src="/img/capas/mini/${esc((b.info&&b.info._capa)||b.cover||'xadrez-bege')}.webp?v=2" alt="">${esc(((b.info&&(b.info.gemeos?[b.info.nome,b.info.nome2].filter(Boolean).join(' e '):b.info.nome))||'')||b.title||'Livro')}${b.id===CB?'<br><small>(aberto)</small>':''}</button>`).join('')}</div>`}
+ h+=`<p class="cm" id="cmsg">${note||''}</p><button class="cb l" id="cout" style="margin-top:14px">Sair da conta</button></div>`;o.innerHTML=h;
+ const M=t=>{const m=$('cmsg');if(m){m.className='cm';m.textContent=t}},E=e=>{const m=$('cmsg');if(m){m.className='cm er';m.textContent='Não deu certo: '+(e&&e.message||e)}};
+ $('cout').onclick=async()=>{await sb.auth.signOut();cDraw()};
+ o.querySelectorAll('[data-use]').forEach(b=>b.onclick=async()=>{if(!cEmpty()&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tocar de novo para confirmar';return}try{await cloudUse(b.dataset.use,M)}catch(e){E(e)}});
+ if($('clink'))$('clink').onclick=async()=>{const b=$('clink');b.disabled=true;try{await cloudLink(M);M('Pronto! Este livro está guardado na nuvem.');setTimeout(()=>cDraw(),900)}catch(e){E(e);b.disabled=false}};
+ if($('cjoin'))$('cjoin').onclick=async()=>{const b=$('cjoin'),c=$('ccode').value.trim();if(!c){E('digite o código');return}if(!cEmpty()&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tocar de novo para confirmar';return}b.disabled=true;try{const r=await sb.rpc('join_book',{code:c});if(r.error)throw r.error;await cloudUse(r.data,M)}catch(e){E(/não encontrado/.test(e.message||'')?'código não encontrado. Confira as letras.':e);b.disabled=false}};
+ if($('csync'))$('csync').onclick=async()=>{M('Sincronizando…');try{await cloudPush();const n=await cloudPull(false,M);M(n?'Atualizado!':'Tudo em dia ✓')}catch(e){E(e)}};
+ if($('cinv'))$('cinv').onclick=async()=>{const link=location.origin+location.pathname,t=`Vem preencher o ${tt().replace(/^Livro/,'livro')} comigo! 💛\n1. Abra este link: ${link}\n2. Toque em "☁︎ Nuvem e família" (embaixo da capa) e crie a sua conta.\n3. Em "Recebeu um convite?", digite o código: ${me.invite_code}`;try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);M('Convite copiado! Cole no WhatsApp.')}catch(_){M(t)}};
+ o.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const id=b.dataset.bk;if(id===CB){o.classList.remove('on');return}const bk=bks.find(x=>x.id===id),ln=(bk.info&&bk.info._link)||location.pathname;location.href=ln+'?nuvem='+id})}
+$('cloud').onclick=cloudUI;
+(function cloudBoot(){if(!loaded)return setTimeout(cloudBoot,1200);const nuv=new URLSearchParams(location.search).get('nuvem');if(nuv&&nuv!==CB){cloudUI();return}
+ if(!CB)return;cloudSync();setInterval(()=>{if(document.visibilityState==='visible')cloudSync()},30000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cloudSync()});addEventListener('online',cloudSync)})();
 
 render();
 (async()=>{db=LOCAL.db;assets=LOCAL.assets;dl=LOCAL.dl;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
