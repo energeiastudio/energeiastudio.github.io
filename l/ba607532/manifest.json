@@ -1,1 +1,1 @@
-{"name": "Livro do bebê · Mamãe", "short_name": "Livro Mamãe", "start_url": "./", "display": "standalone", "background_color": "#f9eef0", "theme_color": "#f9eef0", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Livro do bebê · Mamãe", "short_name": "Livro Mamãe", "start_url": "./", "display": "standalone", "background_color": "#f9eef0", "theme_color": "#f9eef0", "icons": [{"src": "icon.png?v=2", "sizes": "512x512", "type": "image/png"}]}
