@@ -474,6 +474,7 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 <div class="sty" role="group" aria-label="Gêmeos ou irmãos"><span>Gêmeos ou irmãos:</span><button data-bebe="gem-meninas">Duas meninas</button><button data-bebe="gem-casal">Casal</button><button data-bebe="gem-meninos">Dois meninos</button></div>
 <div class="sty" id="irmrow" role="group" aria-label="Irmãos"><span>Datas:</span><button data-irm="0">Mesmo dia (gêmeos)</button><button data-irm="1">Irmãos, datas diferentes</button></div>
 <div class="sty" role="group" aria-label="Letra dos títulos"><span>Letra:</span><button data-fonte="dancing" style="font-family:'Dancing Script';font-size:1.1rem">Manuscrita</button><button data-fonte="alex" style="font-family:'Alex Brush';font-size:1.25rem">Caligrafia</button><button data-fonte="sacramento" style="font-family:'Sacramento';font-size:1.3rem">Delicada</button><button data-fonte="fraunces" style="font-family:'Fraunces';font-style:italic">Clássica</button></div>
+<div class="sty" role="group" aria-label="Idioma" id="langrow" translate="no"><span>Idioma · Language:</span><button data-lang="pt">🇧🇷 Português</button><button data-lang="pt-PT">🇵🇹 Português (PT)</button><button data-lang="en">🇺🇸 English</button><button data-lang="es">🇪🇸 Español</button></div>
 <div class="sty" role="group" aria-label="Estilo do livro"><span>Estilo do livro:</span><button data-sty="eleg" aria-pressed="true">Elegante</button><button data-sty="fun" aria-pressed="false">Divertido</button><button data-sty="scrap" aria-pressed="false">Scrapbook</button></div><p class="msg" id="msg">Todas as páginas têm o mesmo tamanho (15 × 20 cm) para imprimir e encadernar.</p>
 <div class="sty"><button id="hub" hidden onclick="location.href='/l/meus/'">⌂ Meus livros</button><button id="cloud" style="font-weight:600">☁︎ Nuvem e família</button><button id="bk">Salvar cópia no Drive, iCloud ou WhatsApp</button><button id="rs">Restaurar cópia</button><button id="inst">Pôr na Tela de Início</button></div>
 <p class="msg">Seu livro fica salvo neste aparelho, sozinho, mesmo fechando o navegador. Uma vez por mês, salve uma cópia no Drive, no iCloud ou no WhatsApp: se perder ou trocar de celular, é só abrir o link no aparelho novo e tocar em Restaurar cópia.</p><input type="file" id="rsf" accept="application/json,.json" hidden></div>
@@ -1228,6 +1229,33 @@ async function cDraw(note){const o=$('cloudov');const head=`<div class="box"><di
 $('cloud').onclick=cloudUI;
 (function cloudBoot(){if(!loaded)return setTimeout(cloudBoot,1200);try{if(CB||Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))$('hub').hidden=false}catch(_){}const nuv=new URLSearchParams(location.search).get('nuvem');if(nuv&&nuv!==CB){cloudUI();return}
  if(!CB)return;cloudSync();setInterval(()=>{if(document.visibilityState==='visible')cloudSync()},30000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cloudSync()});addEventListener('online',cloudSync)})();
+
+/* ===== idiomas (pt, pt-PT, en, es) ===== */
+let LANG=(()=>{try{return localStorage.getItem('livro-lang')||'pt'}catch(_){return 'pt'}})(),TD=null,TP=[];
+const TPAT={en:[[/^Livro (?:da|do|das|dos|de) (.+?)( · .+)?$/,(m,n,r)=>n+"'s Book"+(r?' · '+tS(r.slice(3)):'')],[/^Meu livro( · .+)?$/,(m,r)=>'My book'+(r?' · '+tS(r.slice(3)):'')],[/^página (\d+) de (\d+)$/,'page $1 of $2'],[/^(.+) · (\d+) m[eê]s(es)?$/,(m,n,k)=>n+' · '+k+(k==='1'?' month':' months')],
+  [/^Faltam (\d+) dias para (.+?) fazer(?:em)? (.+)!$/,(m,d,n,x)=>d+' days until '+n+(n.includes(' e ')?' turn ':' turns ')+tS(x)+'!'],[/^Hora das fotos! (Amanhã|Daqui a 2 dias) (.+?) fazem? (.+)\.$/,(m,w,n,x)=>'Photo time! '+(w==='Amanhã'?'Tomorrow ':'In 2 days ')+n+(n.includes(' e ')?' turn ':' turns ')+tS(x)+'.'],
+  [/^Hoje (.+?) fazem? (.+)! 🎉$/,(m,n,x)=>'Today '+n+(n.includes(' e ')?' turn ':' turns ')+tS(x)+'! 🎉'],[/^Como foram esses (.+)\?$/,(m,x)=>'How were these '+tS(x)+'?'],[/^Conte na página do mês as conquistas de (.+) e o que você sentiu\.$/,(m,n)=>"Write on this month's page about "+n+"'s milestones and what you felt."],
+  [/^Ideia de tema: (.+)$/,(m,x)=>'Theme idea: '+tS(x)],[/^Conectada como$/,'Signed in as'],[/^Não deu certo: (.+)$/,'Something went wrong: $1'],[/^(Enviando|Baixando) (páginas|fotos) (\d+) de (\d+)…$/,(m,a,b,x,y)=>(a==='Enviando'?'Uploading ':'Downloading ')+(b==='fotos'?'photos ':'pages ')+x+' of '+y+'…']],
+ es:[[/^Livro (?:da|do|das|dos|de) (.+?)( · .+)?$/,(m,n,r)=>'El libro de '+n+(r?' · '+tS(r.slice(3)):'')],[/^Meu livro( · .+)?$/,(m,r)=>'Mi libro'+(r?' · '+tS(r.slice(3)):'')],[/^página (\d+) de (\d+)$/,'página $1 de $2'],[/^(.+) · (\d+) m[eê]s(es)?$/,(m,n,k)=>n+' · '+k+(k==='1'?' mes':' meses')],
+  [/^Faltam (\d+) dias para (.+?) fazer(?:em)? (.+)!$/,(m,d,n,x)=>'¡Faltan '+d+' días para que '+n+(n.includes(' e ')?' cumplan ':' cumpla ')+tS(x)+'!'],[/^Hora das fotos! (Amanhã|Daqui a 2 dias) (.+?) fazem? (.+)\.$/,(m,w,n,x)=>'¡Hora de las fotos! '+(w==='Amanhã'?'Mañana ':'En 2 días ')+n+(n.includes(' e ')?' cumplen ':' cumple ')+tS(x)+'.'],
+  [/^Hoje (.+?) fazem? (.+)! 🎉$/,(m,n,x)=>'¡Hoy '+n+(n.includes(' e ')?' cumplen ':' cumple ')+tS(x)+'! 🎉'],[/^Como foram esses (.+)\?$/,(m,x)=>'¿Cómo fueron estos '+tS(x)+'?'],[/^Conte na página do mês as conquistas de (.+) e o que você sentiu\.$/,(m,n)=>'Cuenta en la página del mes los logros de '+n+' y lo que sentiste.'],
+  [/^Ideia de tema: (.+)$/,(m,x)=>'Idea de temática: '+tS(x)],[/^Não deu certo: (.+)$/,'Algo salió mal: $1'],[/^(Enviando|Baixando) (páginas|fotos) (\d+) de (\d+)…$/,(m,a,b,x,y)=>(a==='Enviando'?'Subiendo ':'Descargando ')+(b==='fotos'?'fotos ':'páginas ')+x+' de '+y+'…']],
+ 'pt-PT':[[/^(Livro (?:da|do|das|dos|de) .+?) · (.+)$/,(m,a,r)=>a+' · '+tS(r)]]};
+let TDL=null;function tS(s){s=String(s);const t=s.trim();if(!t||!TD)return s;let r=TD[t];if(r===undefined){if(!TDL){TDL={};for(const k in TD)TDL[k.toLowerCase()]=TD[k]}const q=TDL[t.toLowerCase()];if(q!==undefined)r=(t===t.toUpperCase()&&/[A-ZÀ-Ú]/.test(t))?q.toUpperCase():q}
+ if(r===undefined){for(const [re,to] of (TPAT[LANG]||[])){if(re.test(t)){r=t.replace(re,to);break}}}
+ if(r===undefined&&t.includes(' · ')){const ps=t.split(' · ');if(ps.every(x=>TD[x]!==undefined||/^\d/.test(x)||!/[a-zà-ú]{3}/i.test(x)))r=ps.map(x=>TD[x]??x).join(' · ')}
+ if(r===undefined)return s;return s.replace(t,r)}
+function trNode(root){if(!TD||!root)return;const skip=el=>el.closest&&el.closest('[translate=no],[contenteditable],textarea,input,script,style');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode())L.push(n);
+ for(const x of L){if(x.parentElement&&skip(x.parentElement))continue;const v=tS(x.data);if(v!==x.data)x.data=v}
+ const els=root.querySelectorAll?[root,...root.querySelectorAll('[placeholder],[aria-label],[title]')]:[];
+ for(const el of els){if(!el.getAttribute||(el.closest&&el.closest('[translate=no]')))continue;for(const a of ['placeholder','aria-label','title']){const v=el.getAttribute(a);if(v){const t=tS(v);if(t!==v)el.setAttribute(a,t)}}}}
+async function langInit(){document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));if(LANG==='pt')return;
+ try{const r=await fetch('/l/i18n/'+LANG+'.json?v=3');TD=await r.json()}catch(e){TD=null;return}
+ document.documentElement.lang=LANG;trNode(document.body);
+ new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===3){if(nd.parentElement&&!nd.parentElement.closest('[translate=no],[contenteditable],textarea,input')){const v=tS(nd.data);if(v!==nd.data)nd.data=v}}else if(nd.nodeType===1)trNode(nd)}}).observe(document.body,{childList:true,subtree:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;try{localStorage.setItem('livro-lang',b.dataset.lang)}catch(_){}location.reload()});
+langInit();
 
 render();
 (async()=>{db=LOCAL.db;assets=LOCAL.assets;dl=LOCAL.dl;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
