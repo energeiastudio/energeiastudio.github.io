@@ -424,7 +424,7 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 .kcb.on{border-color:var(--ink)}.kcb img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block}
 .kcb b{font-weight:500}.kci{width:100%;aspect-ratio:3/4;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--c1);font-size:.8rem}
 .bkb{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:560px;margin:0 auto;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 16px 40px -14px rgba(0,0,0,.35);display:none}
-.bkb.on{display:block}.bkb p{margin:0 0 10px;font-size:.92rem;color:var(--ink);line-height:1.45}.bkb div{display:flex;gap:8px;flex-wrap:wrap}.bkb .btn{min-height:42px}
+.bkb.on{display:block}.mvb{border:2px solid var(--c3)}.mvb .mvi{font-size:.85rem!important;color:var(--mute)!important;margin-top:-4px!important}.mvb .mva{margin:10px 0 0!important;font-size:.78rem!important;color:var(--mute)!important}.mvb select{font:inherit;border:1px solid var(--c3);border-radius:8px;padding:1px 4px;background:#fff;color:var(--ink)}.bkb p{margin:0 0 10px;font-size:.92rem;color:var(--ink);line-height:1.45}.bkb div{display:flex;gap:8px;flex-wrap:wrap}.bkb .btn{min-height:42px}
 .ins{border:1px solid var(--c3);border-radius:16px;padding:10px 14px;margin-top:10px}.ins h3{margin:2px 0 4px;font-family:"Baloo 2",sans-serif;font-size:1.1rem;color:var(--ink)}.ins ol{margin:0;padding-left:20px;line-height:1.6;color:var(--ink);font-size:.93rem}.ins.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 /* ===== estilo scrapbook (livro inteiro ou só uma página) ===== */
 .e-eleg .pg.s-scrap .sheet,.pg.s-scrap .sheet{background-color:#f6efe2!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23a08566' fill-opacity='.3'/%3E%3C/svg%3E")!important;background-size:4.2cqw 4.2cqw!important;background-repeat:repeat!important}
@@ -465,6 +465,7 @@ img.bigbg[src*="f-bolinhas"]{opacity:.24}
 <div class="sty" role="group" aria-label="Estilo do livro"><span>Estilo do livro:</span><button data-sty="eleg" aria-pressed="true">Elegante</button><button data-sty="fun" aria-pressed="false">Divertido</button><button data-sty="scrap" aria-pressed="false">Scrapbook</button></div><p class="msg" id="msg">Todas as páginas têm o mesmo tamanho (15 × 20 cm) para imprimir e encadernar.</p>
 <div class="sty"><button id="bk">Salvar cópia no Drive, iCloud ou WhatsApp</button><button id="rs">Restaurar cópia</button><button id="inst">Pôr na Tela de Início</button></div>
 <p class="msg">Seu livro fica salvo neste aparelho, sozinho, mesmo fechando o navegador. Uma vez por mês, salve uma cópia no Drive, no iCloud ou no WhatsApp: se perder ou trocar de celular, é só abrir o link no aparelho novo e tocar em Restaurar cópia.</p><input type="file" id="rsf" accept="application/json,.json" hidden></div>
+<div class="bkb mvb" id="mvb" role="status"><p id="mvt"></p><p class="mvi" id="mvi"></p><div><button class="btn" id="mvgo">Abrir a página</button><button class="btn l" id="mvno">Ok, entendi</button></div><p class="mva">Avisar com <select id="mvant" aria-label="Quantos dias antes avisar"><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="0">nenhum</option></select> dias de antecedência</p></div>
 <div class="bkb" id="bkb" role="status"><p><b>Que tal salvar uma cópia do livro?</b> Se o celular for perdido, a cópia é o que guarda as suas fotos e lembranças.</p><div><button class="btn" id="bkgo">Salvar cópia</button><button class="btn l" id="bkno">Depois</button></div></div>
 <div class="ov" id="instov" role="dialog" aria-label="Pôr na Tela de Início"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Pôr na Tela de Início</h2><button class="ib" id="instx" aria-label="Fechar">✕</button></div>
 <p style="color:var(--mute);margin:6px 0 12px;font-size:.92rem">O livro vira um ícone no celular, como um aplicativo, e abre sempre no mesmo lugar, com tudo salvo.</p>
@@ -1034,7 +1035,34 @@ $('rsf').addEventListener('change',async()=>{const f=$('rsf').files[0];if(!f)ret
 /* lembrete de cópia e Tela de Início */
 function bkHide(){$('bkb').classList.remove('on')}
 async function bkCheck(){try{if(!loaded)return setTimeout(bkCheck,2000);const n=(await tx('fotos','readonly',o=>o.getAllKeys())).length;const now=Date.now(),at=+localStorage.getItem('livro-bk-mae-at')||0,nf=+localStorage.getItem('livro-bk-mae-fotos')||0,sz=+localStorage.getItem('livro-bk-mae-snooze')||0;
- if(n<3||now<sz)return;if(!at||now-at>30*864e5||n-nf>=15)$('bkb').classList.add('on')}catch(_){}}
+ if(n<3||now<sz)return;if((!at||now-at>30*864e5||n-nf>=15)&&!$('mvb').classList.contains('on'))$('bkb').classList.add('on')}catch(_){}}
+
+/* lembrete do mesversário (aparece ao abrir o livro) */
+const MVIDEIA=['1 mês: uma foto com uma plaquinha ou com a roupinha da maternidade, para comparar depois.','2 meses: um cenário com bichinhos de pelúcia e o primeiro sorriso!','3 meses: de bruços numa mantinha clara, com flores ou folhas em volta.','4 meses: com um brinquedo favorito e a mão na boca.','5 meses: tema de frutinhas, com cestinha e uma frutinha que vai começar a provar.','6 meses: meio aninho! Meio bolinho, meia plaquinha e um balão.','7 meses: sentadinho numa cesta ou caixa, com almofadas em volta.','8 meses: na hora do banho, com espuma e patinho (sempre com um adulto do lado).','9 meses: tema de piquenique, numa toalha xadrez.','10 meses: engatinhando para pegar o número 10.','11 meses: com os primeiros sapatinhos e os passinhos segurando nas mãos.','12 meses: smash the cake ou uma foto com o bolo do primeiro aninho!'];
+function mvParse(t){t=String(t||'').toLowerCase().trim();if(!t)return null;let m=t.match(/(\d{1,2})\s*[\/\.-]\s*(\d{1,2})\s*[\/\.-]\s*(\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}
+ const MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];m=t.match(/(\d{1,2})\s*(?:de\s*)?([a-zç]{3})[a-zç]*\s*(?:de\s*)?(\d{4})/);if(m){const k=MS.indexOf(m[2].slice(0,3));if(k>=0)return new Date(+m[3],k,+m[1])}return null}
+function mvAdd(d,n){const y=d.getFullYear(),mo=d.getMonth()+n,last=new Date(y,mo+1,0).getDate();return new Date(y,mo,Math.min(d.getDate(),last))}
+function mvState(){const ant=+(localStorage.getItem('livro-mv-mae-ant')??5);const today=new Date();today.setHours(0,0,0,0);const out=[];
+ const babies=[[info.nome,info.nasc,'']];if(info.gemeos)babies.push([info.nome2,info.irmaos?info.nasc2:info.nasc,'-b']);
+ babies.forEach(([nm,dt,suf])=>{const b=mvParse(dt);if(!b)return;nm=(String(nm||'').trim().split(/\s+/)[0])||'seu bebê';
+  for(let n=1;n<=12;n++){const d=mvAdd(b,n),dd=Math.round((d-today)/864e5);let st=null;
+   if(dd===0)st='dia';else if(dd>0&&dd<=2&&ant>0)st='fotos';else if(dd>2&&dd<=ant)st='antes';else if(dd<0&&dd>=-3)st='depois';
+   if(st)out.push({n,dd,st,nm,id:'mesv'+n+(info.gemeos?suf:''),key:n+suf+'-'+st})}});
+ return out.sort((a,b)=>Math.abs(a.dd)-Math.abs(b.dd))}
+function mvCheck(){try{if(!loaded)return setTimeout(mvCheck,1500);const sel=$('mvant');sel.value=String(localStorage.getItem('livro-mv-mae-ant')??5);
+ const seen=JSON.parse(localStorage.getItem('livro-mv-mae-seen')||'[]');const L=mvState().filter(x=>!seen.includes(x.key));
+ if(info.gemeos&&L.length>1&&L[0].n===L[1].n&&L[0].st===L[1].st&&L[0].dd===L[1].dd)L[0].nm=L[0].nm+' e '+L[1].nm;
+ const x=L[0];if(!x){$('mvb').classList.remove('on');return}const m=x.n===1?'1 mês':x.n+' meses',fa=x.nm.includes(' e ')?'fazem':'faz';
+ const T={antes:`<b>Faltam ${x.dd} dias para ${x.nm} ${x.nm.includes(' e ')?'fazerem':'fazer'} ${m}!</b> Que tal já separar a roupinha e pensar no cenário das fotos?`,
+  fotos:`<b>Hora das fotos! ${x.dd===1?'Amanhã':'Daqui a 2 dias'} ${x.nm} ${fa} ${m}.</b> A luz da manhã perto da janela fica linda. Já dá para ir colocando as fotos na página do mês.`,
+  dia:`<b>Hoje ${x.nm} ${fa} ${m}! 🎉</b> A página do mês está pronta: ponha as fotos e toque em "Exportar para o Instagram" para postar.`,
+  depois:`<b>Como foram esses ${m}?</b> Conte na página do mês as conquistas de ${x.nm} e o que você sentiu.`};
+ $('mvt').innerHTML=T[x.st];$('mvi').textContent=(x.st==='antes'||x.st==='fotos')?'Ideia de tema: '+MVIDEIA[x.n-1]:'';$('mvb').dataset.key=x.key;$('mvb').dataset.id=x.id;$('mvb').classList.add('on');$('bkb').classList.remove('on')}catch(_){}}
+function mvSeen(){const k=$('mvb').dataset.key;try{const s=JSON.parse(localStorage.getItem('livro-mv-mae-seen')||'[]');if(k&&!s.includes(k))s.push(k);localStorage.setItem('livro-mv-mae-seen',JSON.stringify(s.slice(-80)))}catch(_){}$('mvb').classList.remove('on')}
+$('mvno').onclick=mvSeen;
+$('mvgo').onclick=()=>{const id=$('mvb').dataset.id;mvSeen();const k=VP().findIndex(p=>p.id===id);if(k>=0)$('deck').scrollLeft=k*$('deck').clientWidth};
+$('mvant').onchange=e=>{try{localStorage.setItem('livro-mv-mae-ant',e.target.value)}catch(_){}mvCheck()};
+setTimeout(mvCheck,2500);
 setTimeout(bkCheck,5000);
 $('bkgo').onclick=()=>{bkHide();$('bk').click()};
 $('bkno').onclick=()=>{bkHide();try{localStorage.setItem('livro-bk-mae-snooze',String(Date.now()+7*864e5))}catch(_){}};
