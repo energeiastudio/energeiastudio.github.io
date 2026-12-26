@@ -689,30 +689,41 @@ var PROD=window.PROD||'';if(PROD){document.querySelectorAll('[aria-label="Bebê"
 if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length-1].ty='big'};const L=(...a)=>A(...a);
  L('capa','Início','','','',[],'','cover');
  if(PROD==='gest'){
-  const G0='Antes de você',G1='Primeiro trimestre',G2='Segundo trimestre',G3='Terceiro trimestre',G4='Você chegou',GL='Para sempre';
+  const G0='Antes de você',G1='Primeiro trimestre',G2='Segundo trimestre',G3='Terceiro trimestre',GE='Exames',G4='Você chegou',GL='Para sempre';
   big('dedic','Início','Dedicatória','','',null,'Para você, que eu já amo antes de conhecer');
-  L('eu','Antes de você','Quem eu era antes de você','','eu antes da gravidez',['Meu nome','Minha idade','Cidade'],'Como era a minha vida e o que eu sonhava');
-  L('nos','Antes de você','Nós antes de você','','nós dois',['Juntos desde','Onde nos conhecemos'],'A nossa história até aqui');
-  L('teste','Antes de você','O teste positivo','','o teste',['Data','Com semanas','Onde eu estava'],'O que eu senti quando vi o resultado');
+  L('eu',G0,'Quem eu era antes de você','','eu antes da gravidez',['Meu nome','Minha idade','Cidade'],'Como era a minha vida e o que eu sonhava');
+  L('nos',G0,'Nós antes de você','','nós dois',['Juntos desde','Onde nos conhecemos'],'A nossa história até aqui');
+  L('teste',G0,'O teste positivo','','o teste',['Data','Com semanas','Onde eu estava'],'O que eu senti quando vi o resultado');
   A('teste2',G0,'O dia em que descobri você','','',[],'','scrap');
-  L('contei','Antes de você','Como eu contei a novidade','','a surpresa',['Para quem contei primeiro','Como contei'],'A reação de cada um');
+  L('contei',G0,'Como eu contei a novidade','','a surpresa',['Para quem contei primeiro','Como contei'],'A reação de cada um');
   A('contamos',G0,'A novidade!','como contamos para a família','',[],'','story3');
-  L('primsaber','Antes de você','Os primeiros a saber','','quem soube primeiro',['Quem','Quando'],'O que disseram');
-  for(let m=1;m<=9;m++){const g=m<=3?G1:m<=6?G2:G3;
-   L('gm'+m,g,'Meu '+m+'º mês de gestação','','a barriga com '+m+(m>1?' meses':' mês'),['Data','Semanas','Peso','Medida da barriga'],'Como eu me senti neste mês');
-   if(m===2){L('consulta',G1,'Minha primeira consulta','pré-natal','',['Data','Médico(a)','Com semanas'],'O que eu perguntei e o que ouvi');A('us1',G1,'Meu primeiro ultrassom','a primeira foto','',[],'','scan');P[P.length-1].rl='o que eu senti ao ver você';L('coracao',G1,'Ouvi o seu coração','','o ultrassom',['Data','Batimentos'],'O que eu senti ao ouvir')}
-   if(m===3){L('sintomas',G1,'Desejos e enjoos','','',['Desejos','Enjoos','O que eu não suportava'],'Como o meu corpo foi mudando');A('t1',G1,'O que eu quero lembrar do primeiro trimestre','','',[],'Uma frase para guardar…','texto')}
-   if(m===4){A('us2',G2,'Ultrassom morfológico','olha você aí','',[],'','scan');P[P.length-1].rl='o que eu senti ao ver você';L('chute',G2,'O primeiro chutinho','','',['Data','Com semanas','Onde eu estava'],'Como foi sentir você pela primeira vez')}
-   if(m===5){L('revela',G2,'Menina ou menino?','a revelação','a revelação',['Data','Palpites da família'],'Como descobrimos e o que sentimos');A('revela2',G2,'O chá revelação','mais lembranças','Que surpresa ♡',[],'Quem estava, como foi, as reações…','scrap2')}
-   if(m===6){L('nome',G2,'A escolha do seu nome','','',['Nome escolhido','Outros nomes pensados','Quem escolheu'],'Por que escolhemos esse nome');A('t2',G2,'O que eu quero lembrar do segundo trimestre','','',[],'Uma frase para guardar…','texto')}
-   if(m===7){A('ensaio',G3,'Ensaio de gestante','','',[],'','fotos6');L('cha',G3,'O chá de bebê','','o chá de bebê',['Data','Onde','Tema'],'Quem estava e os presentes que ganhamos');A('chacv',G3,'O chá de bebê','','',[],'','cvcha');A('cha2',G3,'O chá de bebê','mais lembranças','Tanto carinho ♡',[],'Os momentos mais especiais…','scrap2')}
-   if(m===8){L('quarto',G3,'Preparando o seu quartinho','','o quartinho',[],'Como ficou o seu cantinho');L('enxoval',G3,'O enxoval','','',[],'O que preparamos para você e o que ganhamos com carinho');L('apoio',G3,'Minha rede de apoio','','',['Obstetra','Doula','Pediatra','Maternidade'],'Quem cuidou de mim nessa fase')}
-   if(m===9){big('plano',G3,'Meu plano de parto','',null,null,'Como eu imagino a sua chegada');L('mala',G3,'A mala da maternidade','','a mala pronta',['Data'],'O que eu levei');A('t3',G3,'O que eu quero lembrar do terceiro trimestre','','',[],'Uma frase para guardar…','texto')}
-  }
-  A('barriga',G3,'Minha barriga crescendo','do 1º ao 9º mês','',[],'','fotos6');
+  L('primsaber',G0,'Os primeiros a saber','','quem soube primeiro',['Quem','Quando'],'O que disseram');
+  const CX={4:'Escreva a primeira frase que você diria para o seu bebê',5:'Coloque a mão na barriga e conte como foi o seu dia',6:'Escolha uma música para ser a música de vocês dois',7:'Apresente-se: conte quem você é e do que gosta',8:'Respire fundo cinco vezes com a mão na barriga e diga: estou aqui',9:'Conte para o bebê uma coisa que sempre te faz rir',10:'Leia em voz alta um trecho de um livro de que você gosta',11:'Antes de dormir, faça um carinho em círculos na barriga',12:'Conte como é a casa onde o bebê vai morar',13:'Peça para alguém da família conversar com a barriga',
+   14:'Escreva três coisas que você quer ensinar ao seu bebê',15:'Cante uma cantiga de ninar da sua infância',16:'Num banho tranquilo, converse com o bebê sem pressa',17:'Conte a história de como os pais se conheceram',18:'Coloque uma música animada e dance devagar com a barriga',19:'Invente um apelido carinhoso para o bebê',20:'Metade do caminho: conte o que já mudou em você',21:'Perceba a hora em que o bebê mais se mexe e converse com ele nesse momento',22:'Brinque de tocar a barriga e esperar uma resposta',23:'Leia uma história infantil em voz alta',24:'Mostre ao bebê os sons da casa: risadas, música, as vozes da família',25:'Escreva sobre a mãe que você quer ser',26:'Monte uma playlist para o bebê',27:'Conte ao bebê quem são os avós e o que eles têm de especial',
+   28:'Começa o último trimestre: escreva o que você está sentindo',29:'Ao acordar, dê bom-dia para a barriga',30:'Peça para quem vive essa espera com você cantar para o bebê',31:'Conte um sonho que você teve com o bebê',32:'Descreva o quartinho para o bebê',33:'Faça uma lista de lugares que vocês vão conhecer juntos',34:'Fale do medo e da coragem que você está sentindo',35:'Escolha a roupinha da saída da maternidade e mostre para a barriga',36:'Escreva como você imagina o primeiro abraço',37:'Separe um momento do dia só para vocês dois',38:'Conte para o bebê que está tudo pronto para a chegada dele',39:'Agradeça ao seu corpo por tudo o que ele fez nesses meses',40:'Escreva a última mensagem antes de conhecer você'};
+  const EV={6:()=>{L('consulta',G1,'Minha primeira consulta','pré-natal','',['Data','Médico(a)','Com semanas'],'O que eu perguntei e o que ouvi');A('us1',GE,'Meu primeiro ultrassom','a primeira foto','',[],'','scan');P[P.length-1].rl='o que eu senti ao ver você';L('coracao',G1,'Ouvi o seu coração','','o ultrassom',['Data','Batimentos'],'O que eu senti ao ouvir')},
+   8:()=>L('sintomas',G1,'Desejos e enjoos','','',['Desejos','Enjoos','O que eu não suportava'],'Como o meu corpo foi mudando'),
+   12:()=>{A('morfo1',GE,'Morfológico do primeiro trimestre','translucência nucal','',[],'','scan');P[P.length-1].rl='como foi e o que eu senti';big('exames1',GE,'Exames do primeiro trimestre','',null,['Exames de sangue','Outros exames'],'Como foram e o que eu senti esperando os resultados')},
+   13:()=>A('tr1',G1,'O que eu quero lembrar do primeiro trimestre','','',[],'Uma frase para guardar…','texto'),
+   18:()=>L('chute',G2,'O primeiro chutinho','','',['Data','Com semanas','Onde eu estava'],'Como foi sentir você pela primeira vez'),
+   20:()=>{L('revela',G2,'Menina ou menino?','a revelação','a revelação',['Data','Palpites da família'],'Como descobrimos e o que sentimos');A('revela2',G2,'O chá revelação','mais lembranças','Que surpresa ♡',[],'Quem estava, como foi, as reações…','scrap2')},
+   22:()=>{A('morfo2',GE,'A morfológica','olha você aí','',[],'','scan');P[P.length-1].rl='como foi a morfológica';big('morfo2b',GE,'Como foi a morfológica?','o ultrassom mais esperado',null,['Quando foi','Com semanas','Quem foi comigo'],'O que vimos, o que o médico disse, o que eu senti')},
+   24:()=>L('nome',G2,'A escolha do seu nome','','',['Nome escolhido','Outros nomes pensados','Quem escolheu'],'Por que escolhemos esse nome'),
+   26:()=>big('glicose',GE,'A curva glicêmica','o famoso exame da glicose',null,['Quando foi','Com semanas'],'Como foi (a gente sabe que não é fácil!) e o que me ajudou a aguentar'),
+   27:()=>A('tr2',G2,'O que eu quero lembrar do segundo trimestre','','',[],'Uma frase para guardar…','texto'),
+   30:()=>A('ensaio',G3,'Ensaio de gestante','','',[],'','fotos6'),
+   32:()=>{L('cha',G3,'O chá de bebê','','o chá de bebê',['Data','Onde','Tema'],'Quem estava e os presentes que ganhamos');A('chacv',G3,'O chá de bebê','','',[],'','cvcha');A('cha2',G3,'O chá de bebê','mais lembranças','Tanto carinho ♡',[],'Os momentos mais especiais…','scrap2')},
+   33:()=>{L('quarto',G3,'Preparando o seu quartinho','','o quartinho',[],'Como ficou o seu cantinho');L('enxoval',G3,'O enxoval','','',[],'O que preparamos para você e o que ganhamos com carinho')},
+   34:()=>{L('apoio',G3,'Minha rede de apoio','','',['Obstetra','Doula','Pediatra','Maternidade'],'Quem cuidou de mim nessa fase');big('plano',G3,'Meu plano de parto','',null,null,'Como eu imagino a sua chegada')},
+   36:()=>{big('cotonete',GE,'O exame do cotonete','estreptococo B',null,['Quando foi','Com semanas'],'Como foi (sim, ele é desconfortável!) e quem estava comigo');big('exames3',GE,'Outros exames importantes','',null,['Exame','Quando foi','Outro exame','Quando foi '],'Como foram e o que eu senti');L('mala',G3,'A mala da maternidade','','a mala pronta',['Data'],'O que eu levei')},
+   37:()=>A('barriga',G3,'Minha barriga crescendo','semana a semana','',[],'','fotos6'),
+   40:()=>A('tr3',G3,'O que eu quero lembrar do terceiro trimestre','','',[],'Uma frase para guardar…','texto')};
+  for(let w=4;w<=40;w++){const g=w<=13?G1:w<=27?G2:G3;
+   L('gs'+w,g,'Semana '+w,'conexão da semana','a barriga na semana '+w,['Data','Peso','Medida da barriga','Como estou me sentindo'],'♡ '+CX[w]+' — e conte como foi');
+   if(EV[w])EV[w]()}
   big('medos','Sentimentos','Meus medos e as minhas forças','',null,null,'O que me preocupava e o que me deixava forte');
-  big('mudou','Sentimentos','O que mudou em mim','',null,null,'Como esses nove meses me transformaram');
-  A('diag',G3,'Um dia especial da gravidez','','',[],'','diario');
+  big('mudou','Sentimentos','O que mudou em mim','',null,null,'Como essa espera me transformou');
+  A('diag','Sentimentos','Um dia especial da gravidez','','',[],'','diario');
   big('carta1','Cartas para você','Uma carta no primeiro trimestre','',null,null,'Escreva aqui');
   big('carta2','Cartas para você','Uma carta no segundo trimestre','',null,null,'Escreva aqui');
   big('carta3','Cartas para você','Uma carta no terceiro trimestre','',null,null,'Escreva aqui');
@@ -722,7 +733,7 @@ if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length
   L('nasceu',G4,'Você chegou!','','a nossa primeira foto',['Data','Hora','Peso','Altura'],'Como foi o nosso primeiro encontro');
   A('nasceu2',G4,'O nosso primeiro encontro','mais lembranças','Amor à primeira vista ♡',[],'O que eu senti, o que eu disse, quem estava…','scrap2');
   A('jn',G4,'O dia em que você nasceu','','',[],'','jornal');
-  big('mae','Você chegou','Meus primeiros dias como mãe','',null,null,'O que eu senti, o que aprendi, o que ninguém me contou');
+  big('mae',G4,'Meus primeiros dias como mãe','',null,null,'O que eu senti, o que aprendi, o que ninguém me contou');
   for(let n=1;n<=3;n++)L('fav'+n,'Páginas livres','Minhas fotos favoritas da gravidez','','uma foto especial',[],'Por que eu amo essa foto');
   for(let n=1;n<=4;n++)L('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');
   big('amor',GL,'Escrito com amor','',null,null,'Uma carta para você ler quando crescer');
