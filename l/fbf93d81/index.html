@@ -118,7 +118,7 @@ try{var c=localStorage.getItem("livro-cor")||"rosa";document.body.className=({ro
 .lst .lrow i{font-style:normal;font-size:3.6cqw;color:var(--a);filter:saturate(1.6) brightness(.85);flex:none}
 .lst .lrow span{flex:1;font-family:"Playfair Display",Georgia,serif;font-size:3.2cqw;line-height:1.25;color:var(--ink)}
 .lst .lrow .hin{flex:1;min-width:0;text-align:left;font-family:"Caveat",cursive;font-size:4.2cqw;color:#3f3a44;background:transparent}
-.lst .lrow .hin.n{flex:0 0 24cqw;text-align:right;font-size:3.8cqw}
+.lst .lrow .hin.n{flex:0 0 24cqw;text-align:right;font-size:3.8cqw}.lst.wn .lrow span{flex:0 0 30cqw}.lst.wn .lrow .hin.n{flex:1;text-align:left}
 .lay.trv .sheet{background:#f7f1e6!important;background-image:radial-gradient(circle at 86% 92%,rgba(230,160,140,.4) 0 7cqw,transparent 7.2cqw)!important}
 .trv .lf{position:absolute;width:38cqw;height:34cqw;background:#b9c79c;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.25),0 1cqw 2cqw -1.4cqw rgba(60,80,40,.5);display:flex;align-items:center;justify-content:center;padding:4cqw;box-sizing:border-box;z-index:2}
 .trv .lf textarea{width:100%;height:100%;border:0;resize:none;outline:none;background:transparent;text-align:center;font-family:"Caveat",cursive;font-size:3.8cqw;line-height:4.8cqw;color:#33402a}
@@ -808,6 +808,7 @@ if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length
   A('arvore',R,PAIR?'A nossa árvore genealógica':'Árvore genealógica','','',[],'','tree');P[P.length-1].cap=null;
   // infância
   per((g,s)=>{L('crianca'+s,I,'Quando eu era criança','',T(g,'eu pequenina','eu pequenino'),['Brincadeira preferida','Brinquedo preferido','Comida preferida'],'Como era a minha infância')});
+  per((g,s)=>{LS('brincs'+s,I,'As brincadeiras da minha infância','e com quem eu brincava',{ph1:'a brincadeira',ph2:'com quem',rows:10})});
   per((g,s)=>{L('escola'+s,I,'A minha primeira escola','','na escola',['Escola','Professora que marcou','Matéria preferida'],'Como eu ia para a escola e o que eu lembro dela')});
   per((g,s)=>{L('quandocresce'+s,I,'O que eu queria ser quando crescesse','','',['Profissão dos sonhos'],'Por que eu sonhava com isso')});
   per((g,s)=>{L('travessura'+s,I,'Travessuras que eu aprontei','','',[],'A história que até hoje faz a família rir')});
@@ -819,6 +820,7 @@ if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length
   // juventude e sonhos
   per((g,s)=>{L('jovem'+s,J,'A minha juventude','',T(g,'eu jovem','eu jovem'),['Idade','Onde eu morava'],'Como eu era, o que eu vestia e o que eu gostava de fazer')});
   per((g,s)=>{L('epoca'+s,J,'Como era o mundo na minha época','','',['Música','Filme ou novela','Moda','Preço do pão'],'O que mudou de lá para cá')});
+  per((g,s)=>{L('primfesta'+s,J,'A minha primeira festa','','',['Idade','Onde','Com quem eu fui'],'O que eu vesti, o que tocou, com quem eu dancei e o que aconteceu')});
   per((g,s)=>{big('sonhos'+s,J,'Os meus sonhos de jovem','',null,null,'O que eu sonhava para a minha vida quando tinha uns 18 anos')});
   per((g,s)=>{big('realizei'+s,J,'Os sonhos que eu realizei','',null,null,'Quais deram certo, como foi chegar lá e quem me ajudou')});
   per((g,s)=>{big('naorealizei'+s,J,'Os sonhos que ficaram pelo caminho','',null,null,'O que não aconteceu, por que, e o que eu sinto sobre isso hoje')});
@@ -876,8 +878,14 @@ if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length
   // a vida
   per((g,s)=>{big('marcos'+s,V,'Momentos que mudaram a minha vida','',null,null,'Escreva aqui')});
   per((g,s)=>{big('superei'+s,V,'Um momento difícil e como eu superei','',null,null,'O que me ajudou a seguir em frente')});
+  per((g,s)=>{big('arrependo'+s,V,'Eu me arrependo de alguma coisa?','',null,null,'Com sinceridade e sem culpa: o que eu lamento e o que aprendi com isso')});
+  per((g,s)=>{big('vidadif'+s,V,'Se eu pudesse viver de novo, o que faria diferente','',null,null,'E o que eu faria exatamente igual')});
   per((g,s)=>{big('orgulho'+s,V,'Coisas de que me orgulho','',null,null,'Escreva aqui')});
   per((g,s)=>{L('gostos'+s,V,'As coisas de que eu gosto','','',['Música','Livro','Filme','Lugar'],'Por que elas são especiais para mim')});
+  per((g,s)=>{LS('musicas'+s,V,'As músicas de cada fase da minha vida','',{lb:['Na infância','Na adolescência','Na juventude','No namoro','No casamento','Com os filhos pequenos','Hoje'],ph:'a música',wn:1})});
+  per((g,s)=>{L('primlivros'+s,V,'Os primeiros livros que eu li','','',['O primeiro livro','Quem me deu ou me apresentou'],'O que eu lembro dele e como eu me senti lendo')});
+  per((g,s)=>{LS('livros'+s,V,'Os livros da minha vida','',{ph1:'o livro',ph2:'quando eu li',rows:10})});
+  per((g,s)=>{LS('indico'+s,V,'Livros que eu indico','para os meus netos',{ph1:'o livro',ph2:'por quê',rows:10,wn:1})});
   per((g,s)=>{big('fe'+s,V,'O que me dá força','',null,null,'Minha fé, minhas crenças, o que me sustenta nos dias difíceis')});
   per((g,s)=>{big('feliz'+s,V,'O que me faz feliz hoje','',null,null,'As pequenas alegrias de agora')});
   run();
@@ -1072,7 +1080,7 @@ function jrnPage(p,i){const X=(k,ph,st)=>TXA(p,k,ph,'jtx',st);
 function lstPage(p,i){const L=p.lb||[],n=L.length||p.rows||10;let r='';
  for(let k=0;k<n;k++){r+=`<div class="lrow"><i>♥</i>${L.length?`<span>${esc(L[k])}</span>${INP(p,'n'+k,p.ph||'✓','')}`:`${INP(p,'i'+k,p.ph1||'')}${p.ph2?INP(p,'n'+k,p.ph2,''):''}`}</div>`}
  r=r.replace(/class="hin" style="" data-pg="([^"]+)" data-k="n/g,'class="hin n" style="" data-pg="$1" data-k="n');
- return `<section class="pg lay lst"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="lt"><small class="up">${esc(p.s||'')}</small><h2>${esc(p.t)}</h2></div><div class="lrows">${r}</div></div></section>`}
+ return `<section class="pg lay lst${p.wn?' wn':''}"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="lt"><small class="up">${esc(p.s||'')}</small><h2>${esc(p.t)}</h2></div><div class="lrows">${r}</div></div></section>`}
 function trvPage(p,i){const lf=(k,st)=>`<div class="lf" style="${st}">${TXA(p,k,'Que você…','')}</div>`;
  return `<section class="pg lay trv"><div class="sheet" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="lt"><small class="up">${esc(p.s||'')}</small><h2>${esc(p.t)}</h2></div>
  ${lf('n1','left:33cqw;top:26cqw;transform:rotate(-2deg)')}${lf('n2','left:11cqw;top:56cqw;transform:rotate(-8deg)')}${lf('n3','left:54cqw;top:56cqw;transform:rotate(8deg)')}${lf('n4','left:33cqw;top:86cqw;transform:rotate(3deg)')}<span class="stem"></span>
