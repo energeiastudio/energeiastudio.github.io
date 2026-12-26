@@ -685,10 +685,103 @@ if(typeof QV!=='undefined'&&QV){const avo=QUEM.startsWith('avo'),SOU=QV.sou,DA='
  put('qfrase',[['qfrase2','Para sempre','Uma frase sua que eu nunca vou esquecer','Uma frase para guardar…','',[],'','texto']]);
  put('sonho',[['qfrase','Para sempre','Uma frase para você guardar','Uma frase para guardar…','',[],'','texto']]);
 }
+/* ===== outros livros da papelaria: diário da gestação e livro de memórias ===== */
+var PROD=window.PROD||'';if(PROD){document.querySelectorAll('[aria-label="Bebê"],[aria-label="Gêmeos ou irmãos"],#irmrow').forEach(e=>e.hidden=true);const gw=document.getElementById('gotw');if(gw)gw.style.display='none'}
+if(PROD){P.length=0;const big=(...a)=>{A(...a);P[P.length-1].cap=null;P[P.length-1].ty='big'};const L=(...a)=>A(...a);
+ L('capa','Início','','','',[],'','cover');
+ if(PROD==='gest'){
+  const G0='Antes de você',G1='Primeiro trimestre',G2='Segundo trimestre',G3='Terceiro trimestre',G4='Você chegou',GL='Para sempre';
+  big('dedic','Início','Dedicatória','','',null,'Para você, que eu já amo antes de conhecer');
+  L('eu','Antes de você','Quem eu era antes de você','','eu antes da gravidez',['Meu nome','Minha idade','Cidade'],'Como era a minha vida e o que eu sonhava');
+  L('nos','Antes de você','Nós antes de você','','nós dois',['Juntos desde','Onde nos conhecemos'],'A nossa história até aqui');
+  L('teste','Antes de você','O teste positivo','','o teste',['Data','Com semanas','Onde eu estava'],'O que eu senti quando vi o resultado');
+  A('teste2',G0,'O dia em que descobri você','','',[],'','scrap');
+  L('contei','Antes de você','Como eu contei a novidade','','a surpresa',['Para quem contei primeiro','Como contei'],'A reação de cada um');
+  A('contamos',G0,'A novidade!','como contamos para a família','',[],'','story3');
+  L('primsaber','Antes de você','Os primeiros a saber','','quem soube primeiro',['Quem','Quando'],'O que disseram');
+  for(let m=1;m<=9;m++){const g=m<=3?G1:m<=6?G2:G3;
+   L('gm'+m,g,'Meu '+m+'º mês de gestação','','a barriga com '+m+(m>1?' meses':' mês'),['Data','Semanas','Peso','Medida da barriga'],'Como eu me senti neste mês');
+   if(m===2){L('consulta',G1,'Minha primeira consulta','pré-natal','',['Data','Médico(a)','Com semanas'],'O que eu perguntei e o que ouvi');A('us1',G1,'Meu primeiro ultrassom','a primeira foto','',[],'','scan');P[P.length-1].rl='o que eu senti ao ver você';L('coracao',G1,'Ouvi o seu coração','','o ultrassom',['Data','Batimentos'],'O que eu senti ao ouvir')}
+   if(m===3){L('sintomas',G1,'Desejos e enjoos','','',['Desejos','Enjoos','O que eu não suportava'],'Como o meu corpo foi mudando');A('t1',G1,'O que eu quero lembrar do primeiro trimestre','','',[],'Uma frase para guardar…','texto')}
+   if(m===4){A('us2',G2,'Ultrassom morfológico','olha você aí','',[],'','scan');P[P.length-1].rl='o que eu senti ao ver você';L('chute',G2,'O primeiro chutinho','','',['Data','Com semanas','Onde eu estava'],'Como foi sentir você pela primeira vez')}
+   if(m===5){L('revela',G2,'Menina ou menino?','a revelação','a revelação',['Data','Palpites da família'],'Como descobrimos e o que sentimos');A('revela2',G2,'O chá revelação','mais lembranças','Que surpresa ♡',[],'Quem estava, como foi, as reações…','scrap2')}
+   if(m===6){L('nome',G2,'A escolha do seu nome','','',['Nome escolhido','Outros nomes pensados','Quem escolheu'],'Por que escolhemos esse nome');A('t2',G2,'O que eu quero lembrar do segundo trimestre','','',[],'Uma frase para guardar…','texto')}
+   if(m===7){A('ensaio',G3,'Ensaio de gestante','','',[],'','fotos6');L('cha',G3,'O chá de bebê','','o chá de bebê',['Data','Onde','Tema'],'Quem estava e os presentes que ganhamos');A('chacv',G3,'O chá de bebê','','',[],'','cvcha');A('cha2',G3,'O chá de bebê','mais lembranças','Tanto carinho ♡',[],'Os momentos mais especiais…','scrap2')}
+   if(m===8){L('quarto',G3,'Preparando o seu quartinho','','o quartinho',[],'Como ficou o seu cantinho');L('enxoval',G3,'O enxoval','','',[],'O que preparamos para você e o que ganhamos com carinho');L('apoio',G3,'Minha rede de apoio','','',['Obstetra','Doula','Pediatra','Maternidade'],'Quem cuidou de mim nessa fase')}
+   if(m===9){big('plano',G3,'Meu plano de parto','',null,null,'Como eu imagino a sua chegada');L('mala',G3,'A mala da maternidade','','a mala pronta',['Data'],'O que eu levei');A('t3',G3,'O que eu quero lembrar do terceiro trimestre','','',[],'Uma frase para guardar…','texto')}
+  }
+  A('barriga',G3,'Minha barriga crescendo','do 1º ao 9º mês','',[],'','fotos6');
+  big('medos','Sentimentos','Meus medos e as minhas forças','',null,null,'O que me preocupava e o que me deixava forte');
+  big('mudou','Sentimentos','O que mudou em mim','',null,null,'Como esses nove meses me transformaram');
+  A('diag',G3,'Um dia especial da gravidez','','',[],'','diario');
+  big('carta1','Cartas para você','Uma carta no primeiro trimestre','',null,null,'Escreva aqui');
+  big('carta2','Cartas para você','Uma carta no segundo trimestre','',null,null,'Escreva aqui');
+  big('carta3','Cartas para você','Uma carta no terceiro trimestre','',null,null,'Escreva aqui');
+  big('cartap','Cartas para você','Uma carta de quem espera com a gente','',null,null,'Para o pai, a outra mãe ou quem vive essa espera ao meu lado');
+  for(let n=1;n<=4;n++)L('recado'+n,'Cartas para você','Recados da família','para você ler quando crescer','foto de quem escreveu',['De','Data'],'O recado');
+  L('comecou',G4,'Quando tudo começou','o dia do parto','',['Data','Hora','Onde eu estava'],'Como eu soube que você estava chegando');
+  L('nasceu',G4,'Você chegou!','','a nossa primeira foto',['Data','Hora','Peso','Altura'],'Como foi o nosso primeiro encontro');
+  A('nasceu2',G4,'O nosso primeiro encontro','mais lembranças','Amor à primeira vista ♡',[],'O que eu senti, o que eu disse, quem estava…','scrap2');
+  A('jn',G4,'O dia em que você nasceu','','',[],'','jornal');
+  big('mae','Você chegou','Meus primeiros dias como mãe','',null,null,'O que eu senti, o que aprendi, o que ninguém me contou');
+  for(let n=1;n<=3;n++)L('fav'+n,'Páginas livres','Minhas fotos favoritas da gravidez','','uma foto especial',[],'Por que eu amo essa foto');
+  for(let n=1;n<=4;n++)L('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');
+  big('amor',GL,'Escrito com amor','',null,null,'Uma carta para você ler quando crescer');
+ }
+ if(PROD==='hist'){
+  const R='Minhas raízes',I='Minha infância',J='Minha juventude',M='Amor e família',C='Na cozinha',V='O que a vida me ensinou',N='Para os meus netos';
+  big('dedic','Início','Dedicatória','','',null,'Para os meus netos, com todo o meu amor');
+  L('quemsou',R,'Quem sou eu','','eu',['Nome completo','Nasci em','Cidade','Apelido'],'Um pouco sobre mim');
+  L('pais',R,'Os meus pais','','os meus pais',['Minha mãe','Meu pai','Profissão da mãe','Profissão do pai'],'Como eles eram e o que me ensinaram');
+  L('avos',R,'Os meus avós','','os meus avós',['Avós maternos','Avós paternos'],'O que eu lembro deles');
+  L('irmaos',R,'Os meus irmãos','','nós crianças',['Quantos éramos','Eu era o(a)'],'Histórias que vivemos juntos');
+  L('casa',R,'A casa onde eu cresci','','a minha casa',['Cidade','Bairro'],'Como era a casa, a rua e os vizinhos');
+  A('arvore',R,'Árvore genealógica','','',[],'','tree');P[P.length-1].cap=null;
+  L('crianca',I,'Quando eu era criança','','eu pequenino(a)',['Brincadeira preferida','Brinquedo preferido'],'Como era a minha infância');
+  L('escola',I,'A minha escola','','na escola',['Escola','Professor(a) que marcou','Matéria preferida'],'Lembranças da escola');
+  L('travessura',I,'Travessuras que eu aprontei','','',[],'A história que até hoje faz a família rir');
+  L('festas',I,'Festas e tradições da minha infância','','',['Festa preferida','Comida de festa'],'Como a minha família comemorava');
+  A('antigas',I,'Fotos antigas','da minha infância','',[],'','fotos6');
+  A('antigas2',I,'Guardados de família','','Lembranças de outro tempo ♡',[],'De quem é cada foto, onde e quando…','scrap2');
+  L('jovem',J,'A minha juventude','','eu jovem',['Idade','Onde eu morava'],'Como eu era e o que eu gostava de fazer');
+  L('epoca',J,'Como era o mundo na minha época','','',['Música','Filme ou novela','Moda','Preço do pão'],'O que mudou de lá para cá');
+  L('trabalho',J,'O meu primeiro trabalho','','',['Onde','Idade','O que eu fazia'],'O que eu aprendi trabalhando');
+  L('sonhos',J,'Os meus sonhos de jovem','','',[],'O que eu queria ser e o que realizei');
+  L('amigos',J,'Amizades que marcaram a minha vida','','os amigos',['Amigo(a) do peito'],'As nossas histórias');
+  L('amor',M,'Como conheci o amor da minha vida','','nós dois',['Onde','Quando'],'Como tudo começou');
+  L('namoro',M,'O nosso namoro','','',['Primeiro encontro','A nossa música'],'Como era namorar no meu tempo');
+  L('casamento',M,'O nosso casamento','','o grande dia',['Data','Onde'],'Como foi o dia');
+  A('casamento2',M,'O nosso casamento','mais lembranças','Para sempre ♡',[],'O vestido, a festa, quem estava…','scrap2');
+  L('filhos',M,'Quando nasceram os meus filhos','','os meus filhos',['Nomes','Datas'],'O que eu senti em cada nascimento');
+  L('filhospeq',M,'Os meus filhos pequenos','','',[],'Como eles eram e histórias que eu nunca esqueci');
+  L('netos',M,'Quando eu soube que ia ter um neto','','',['Data','Quem me contou'],'O que eu senti');
+  L('meusnetos',M,'Os meus netos','','nós juntos',['Nomes','Datas de nascimento'],'O que cada um tem de especial');
+  A('netosf',M,'Nós juntos','','',[],'','fotos6');
+  big('receita1',C,'Uma receita de família','',null,['Receita','Quem me ensinou'],'Ingredientes e modo de fazer');
+  big('receita2',C,'Outra receita de família','',null,['Receita','Quem me ensinou'],'Ingredientes e modo de fazer');
+  big('receita3',C,'A receita das festas','',null,['Receita','Quando se faz'],'Ingredientes e modo de fazer');
+  L('mesa',C,'A mesa da nossa família','','todos à mesa',[],'Os almoços de domingo, as datas especiais, quem cozinha o quê');
+  L('lugares',V,'Lugares que conheci','','em viagem',['O lugar mais bonito'],'As viagens que eu nunca esqueci');
+  big('marcos',V,'Momentos que mudaram a minha vida','',null,null,'Escreva aqui');
+  big('orgulho',V,'Coisas de que me orgulho','',null,null,'Escreva aqui');
+  L('musicas',V,'As músicas da minha vida','','',['Música preferida','Cantor(a) preferido(a)'],'Por que elas são especiais');
+  big('fe',V,'O que me dá força','',null,null,'Minha fé, minhas crenças, o que me sustenta nos dias difíceis');
+  A('licoes',V,'O que a vida me ensinou','','',[],'Uma frase para guardar…','texto');
+  A('diah',V,'Um dia que eu nunca esqueci','','',[],'','diario');
+  big('conselhos',N,'Conselhos para os meus netos','',null,null,'Para vocês guardarem no coração');
+  big('desejo',N,'O que eu desejo para a nossa família','',null,null,'Escreva aqui');
+  big('carta1',N,'Uma carta para os meus netos','',null,null,'Escreva aqui');
+  big('carta2',N,'Uma carta para os meus netos','',null,null,'Escreva aqui');
+  for(let n=1;n<=4;n++)L('recado'+n,N,'Recados dos netos','para guardar com carinho','foto de quem escreveu',['De','Data'],'O recado');
+  for(let n=1;n<=3;n++)L('fav'+n,'Páginas livres','Minhas fotos favoritas','','uma foto especial',[],'Por que eu amo essa foto');
+  for(let n=1;n<=4;n++)L('livre'+n,'Páginas livres','Página livre','para usar como preferir','',[],'Escreva o que quiser');
+  big('final','Para sempre','Escrito com amor','',null,null,'Uma última carta, para quem ler este livro um dia');
+ }
+}
 /* ===== mesversário scrapbook (1 a 12 meses) ===== */
 {const isQ=typeof QV!=='undefined'&&QV;for(let n=12;n>=1;n--){const after=P.findIndex(p=>p.id===(isQ?'vm'+n:'mes'+n));if(after<0)continue;const st=P.length;A('mesv'+n,'Mesversários',n===1?'Seu primeiro mês':n===12?'Doze meses de você':n+' meses de você','mesversário · scrapbook','',[],'','mesv');const nw=P.splice(st);nw[0].mm=n;P.splice(after+1,0,...nw)}}
 /* ===== páginas estilo Canva ===== */
-if(!(typeof QV!=='undefined'&&QV)){const put=(after,alt,a)=>{let k=P.findIndex(p=>p.id===after);if(k<0)k=P.findIndex(p=>p.id===alt);const st=P.length;A(...a);const nw=P.splice(st);P.splice(k<0?P.length:k+1,0,...nw)};
+if(!(typeof QV!=='undefined'&&QV)&&!window.PROD){const put=(after,alt,a)=>{let k=P.findIndex(p=>p.id===after);if(k<0)k=P.findIndex(p=>p.id===alt);const st=P.length;A(...a);const nw=P.splice(st);P.splice(k<0?P.length:k+1,0,...nw)};
  put('casa2','primnoite',['cvdias','Olá, mundo!','Nossos primeiros dias','','',[],'','cvdias']);
  put('momentos','curios',['cvmom','Primeiros momentos','Pequenos grandes momentos','','',[],'','cvmom']);
  put('diario1','passeio',['cvguard','Primeiros momentos','Guardados com carinho','','',[],'','cvguard']);
@@ -910,14 +1003,18 @@ const KCS={
 'ancora-rosa':{n:'Âncora rosa',cor:'rosa',irB:1,g:{k:114.5,s:121},nm:{tb:34,tt:4,top:12,h:20,l:12,r:20,fs:16,ff:'Dancing Script',fw:600,dff:'Playfair Display',dc:'#b85e70',col:'#c56b7d',ec:'#c56b7d'},k:{t:'Livro do Bebê',top:117,fs:5,ff:'Playfair Display',ls:0,fw:400,col:'#c56b7d'},sd:{ff:'Playfair Display',lower:1,top:124,fs:2.9,col:'#b85e70',l:0,r:0}},
 'ancora-verde':{n:'Âncora verde',cor:'verde',irB:1,tw1:1,irG:5.4,irO:1.4,nm:{tb:30.5,tt:14,top:15,h:14,l:20,r:20,fs:15,dff:'Playfair Display',dc:'#557a52',col:'#5f8a5c',ec:'#5f8a5c'},k:{t:'Livro do Bebê',top:31,fs:4.6,ff:'Playfair Display',ls:.06,fw:400,col:'#5f8a5c'},sd:{ff:'Playfair Display',lower:1,top:37.5,fs:2.8,col:'#557a52',l:0,r:0}},
 'ancora-flores':{n:'Âncora com flores',cor:'verde',irB:1,tw1:1,irG:5.4,irO:1.4,nm:{tb:30.5,tt:13.5,top:14.5,h:14,l:18,r:18,fs:15,dff:'Playfair Display',dc:'#6a8a62',col:'#738f69',ec:'#738f69'},k:{t:'Livro do Bebê',top:31,fs:4.6,ff:'Jost',ls:.06,fw:400,col:'#6a8a62'},sd:{ff:'Playfair Display',lower:1,top:37.5,fs:2.8,col:'#6a8a62',l:0,r:0}}};
-const KCID=(()=>{try{return localStorage.getItem('livro-capa-avo-m')||''}catch(e){return ''}})();const KC=KCS[KCID]||null;
+const KCID=(()=>{try{return localStorage.getItem('livro-capa-avo-m')||(window.PROD?'xadrez-bege':'')}catch(e){return ''}})();const KC=KCS[KCID]||null;
 const INI=n=>(n||'').trim().split(/\s+/).filter(w=>w&&!/^(de|da|do|das|dos|e)$/i.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+const PTT={gest:'Diário da gestação',hist:'Minha história'};
+function PT(t){if(!PROD)return t;const n=PTT[PROD];return t===t.toUpperCase()?n.toUpperCase():n.replace(/(^|\s)(\p{L})/gu,(m,s,c)=>/^(da|de|do)$/.test(m.trim()+'')?m:s+c.toUpperCase()).replace(/ Da /,' da ')}
+function PF(t){if(!PROD)return 1;return Math.min(1,(t.length+1)/(PTT[PROD].length+1))}
+function PL(lower){const s=PROD==='gest'?'chegada prevista':'nasci em';return lower?s:s.toUpperCase()}
 function kcCover(p){const c=(info.gemeos&&KC.g)?{...KC,k:{...KC.k,top:KC.g.k},sd:KC.sd?{...KC.sd,top:KC.g.s}:KC.sd,s:KC.s?{...KC.s,top:KC.g.s}:KC.s,d:KC.d?{...KC.d,top:KC.g.d}:KC.d}:KC,b=(o,x)=>`left:${o.l??0}cqw;right:${o.r??0}cqw;top:${o.top}cqw;${x||''}`;
  const nmS=`font-size:${c.nm.fs}cqw;color:${c.nm.col};${c.nm.pf?'font-family:\'Playfair Display\',Georgia,serif;text-transform:uppercase;letter-spacing:.02em':`font-family:'${c.nm.ff||'Great Vibes'}',cursive;font-weight:${c.nm.fw||400}`}${c.nm.st?`;-webkit-text-stroke:${c.nm.st}em ${c.nm.col}`:''}${c.nm.sh?`;text-shadow:${c.nm.sh}`:''}`;
- const k=`<p class="kc-t" style="${b(c.k,`font-family:${c.k.ff?`'${c.k.ff}'`:`'Cormorant Garamond'`},serif;font-weight:${c.k.fw||600};font-size:${c.k.fs}cqw;letter-spacing:${c.k.ls}em;color:${c.k.col};white-space:pre`)}">${esc(c.k.t)}</p>`+(c.tg?`<p class="kc-t kc-tg" style="${b(c.tg,`font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:${c.tg.fs}cqw;color:${c.tg.col};white-space:nowrap`)}">${esc(c.tg.t)}</p>`:'');
+ const k=`<p class="kc-t" style="${b(c.k,`font-family:${c.k.ff?`'${c.k.ff}'`:`'Cormorant Garamond'`},serif;font-weight:${c.k.fw||600};font-size:${c.k.fs*PF(c.k.t)}cqw;letter-spacing:${c.k.ls}em;color:${c.k.col};white-space:pre`)}">${esc(PT(c.k.t))}</p>`+(c.tg?`<p class="kc-t kc-tg" style="${b(c.tg,`font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:${c.tg.fs}cqw;color:${c.tg.col};white-space:nowrap`)}">${esc(c.tg.t)}</p>`:'');
  const IR=info.gemeos&&info.irmaos,nasc=`<input id="nasc" value="${esc(info.nasc||'')}" placeholder="dia, mês e ano" aria-label="Data de nascimento"`;
- const sd=c.sd?`<div class="kc-sd" style="${b(c.sd,`color:${c.sd.col}${c.sd.sh?`;text-shadow:${c.sd.sh}`:''}`)}"><span style="font-size:${c.sd.ff?c.sd.fs*1.33:c.sd.fs}cqw${c.sd.ff?`;font-family:'${c.sd.ff}',serif;font-weight:400;letter-spacing:0`:''}">${(c.sd.lower?'nasci em':'NASCI EM').replace(/nasci/i,m=>info.gemeos?(m==='nasci'?'nascemos':'NASCEMOS'):m)}</span>${nasc} style="font-size:${c.sd.fs*1.33}cqw;color:${c.sd.col}${c.sd.ff?`;font-family:'${c.sd.ff}',serif;font-style:normal;width:46cqw`:''}"></div>`:
-  `<p class="kc-t" style="${b(c.s,`font-family:'Cormorant Garamond',serif;font-weight:600;font-size:${c.s.fs}cqw;letter-spacing:.28em;color:${c.s.col}`)}">${info.gemeos?'NASCEMOS EM':'NASCI EM'}</p><div class="kc-d" style="${b(c.d)}">${nasc} style="font-size:${c.d.fs}cqw;color:${c.d.col}"></div>`;
+ const sd=c.sd?`<div class="kc-sd" style="${b(c.sd,`color:${c.sd.col}${c.sd.sh?`;text-shadow:${c.sd.sh}`:''}`)}"><span style="font-size:${c.sd.ff?c.sd.fs*1.33:c.sd.fs}cqw${c.sd.ff?`;font-family:'${c.sd.ff}',serif;font-weight:400;letter-spacing:0`:''}">${PROD?PL(c.sd.lower):(c.sd.lower?'nasci em':'NASCI EM').replace(/nasci/i,m=>info.gemeos?(m==='nasci'?'nascemos':'NASCEMOS'):m)}</span>${nasc} style="font-size:${c.sd.fs*1.33}cqw;color:${c.sd.col}${c.sd.ff?`;font-family:'${c.sd.ff}',serif;font-style:normal;width:46cqw`:''}"></div>`:
+  `<p class="kc-t" style="${b(c.s,`font-family:'Cormorant Garamond',serif;font-weight:600;font-size:${c.s.fs}cqw;letter-spacing:.28em;color:${c.s.col}`)}">${PROD?PL(0):info.gemeos?'NASCEMOS EM':'NASCI EM'}</p><div class="kc-d" style="${b(c.d)}">${nasc} style="font-size:${c.d.fs}cqw;color:${c.d.col}"></div>`;
  const G=!!info.gemeos,n2=G?`<div class="kc-n kc-n2" style="${b(c.nm,`top:${c.nm.top+c.nm.h*.47}cqw;height:${c.nm.h*.56}cqw`)}"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê" style="${nmS};font-size:${c.nm.fs*.55}cqw"></div>`+`<p class="kc-t kc-e" style="${b(c.nm,`top:${c.nm.top+c.nm.h*.43-Math.max(3.6,c.nm.fs*.26)*.55}cqw;line-height:1;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:${Math.max(3.6,c.nm.fs*.26)}cqw;color:${c.nm.col}`)}">e</p>`:'';
  const dnS=`color:${c.nm.dc||c.nm.col}${c.sd&&c.sd.sh?`;text-shadow:${c.sd.sh}`:''}`,DN=IR?[1,2].map(i=>`<div class="kc-dn" style="${b(c.nm,`top:${c.nm.top}cqw;height:6cqw;${dnS}`)}"><span${c.nm.dff?` style="font-family:'${c.nm.dff}',serif;font-weight:400;letter-spacing:0;text-transform:none;font-size:4cqw"`:''}>nasceu em</span><input id="${i===1?'nasc':'nasc2'}" value="${esc((i===1?info.nasc:info.nasc2)||'')}" placeholder="dd/mm/aaaa" aria-label="Data de nascimento ${i===1?'do primeiro':'do segundo'}" style="color:${c.nm.dc||c.nm.col}${c.nm.dff?`;font-family:'${c.nm.dff}',serif;font-style:normal;font-size:4cqw`:''}"></div>`).join(''):'';
  const q=QV?`<p class="kc-t" style="${b(c.d||c.sd,`top:${(c.d||c.sd).top+6}cqw;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:3cqw;color:${c.nm.col}`)}">contado ${QV.pela||(QV.a==='a'?'pela':'pelo')} ${QV.n}</p>`:'';
@@ -957,17 +1054,17 @@ function fitKc(){const c=KC;if(!c)return;const sh=document.querySelector('.kc .s
   const icx=ir.left-R.left+ir.width/2;dx+=c.mono.cx*u-icx}
  inp.style.transform=`translate(${dx}px,${dy}px)`}
 document.addEventListener('input',e=>{if((e.target.id==='nome'||e.target.id==='nome2'||e.target.id==='nasc'||e.target.id==='nasc2')&&KC)fitKc()});addEventListener('resize',()=>fitKc());if(document.fonts)document.fonts.ready.then(()=>fitKc());
-function kcPick(){const box=$('kcl');box.innerHTML=`<button class="kcb${KC?'':' on'}" data-kc=""><span class="kci kc0">ilustrada<br>(original)</span><b>Capa ilustrada</b></button>`+Object.entries(KCS).map(([k,v])=>`<button class="kcb${k===KCID?' on':''}" data-kc="${k}"><img src="/img/capas/mini/${k}.webp?v=2" alt="" loading="lazy"><b>${esc(v.n)}</b></button>`).join('');$('kcov').classList.add('on')}
+function kcPick(){const box=$('kcl');box.innerHTML=(window.PROD==='hist'?'':`<button class="kcb${KC?'':' on'}" data-kc=""><span class="kci kc0">ilustrada<br>(original)</span><b>Capa ilustrada</b></button>`)+Object.entries(KCS).filter(([k])=>window.PROD!=='hist'||['xadrez-bege','listras-rosa','listras-azul','ancora-flores','ancora-verde','ancora-rosa','ancora-azul'].includes(k)).map(([k,v])=>`<button class="kcb${k===KCID?' on':''}" data-kc="${k}"><img src="/img/capas/mini/${k}.webp?v=2" alt="" loading="lazy"><b>${esc(v.n)}</b></button>`).join('');$('kcov').classList.add('on')}
 document.addEventListener('click',e=>{if(e.target.closest('#kcbtn')){kcPick();return}if(e.target.closest('#kcx')||e.target.id==='kcov'){$('kcov').classList.remove('on');return}const b=e.target.closest('[data-kc]');if(!b)return;const k=b.dataset.kc;try{localStorage.setItem('livro-capa-avo-m',k);if(KCS[k])localStorage.setItem('livro-cor-avo-m',KCS[k].cor)}catch(_){}location.reload()});
 function page(p,i){if(p.ty==="cover"&&KC)return kcCover(p);if(p.ty==="mesv")return mesvPage(p,i);if(p.ty==="cvprim")return cvPrim(p,i);if(p.ty==="cvmarcos")return cvMarcos(p,i);if(p.ty==="cvrot")return cvRotina(p,i);if(p.ty==="cvcha")return cvCha(p,i);if(p.ty==="cvdias")return cvDias(p,i);if(p.ty==="cvmom")return cvMom(p,i);if(p.ty==="cvmes")return cvMes(p,i);if(p.ty==="cvguard")return cvGuard(p,i);if(p.ty==='fotos6')return fotos6Page(p,i);if(p.ty==='jornal')return jornalPage(p,i);if(p.ty==='texto')return textoPage(p,i);if(p.ty==='grid12')return grid12Page(p,i);if(p.ty==='ficha')return fichaPage(p,i);if(p.ty==='story3')return story3Page(p,i);if(p.ty==='scan')return scanPage(p,i);if(p.ty==='diario')return diarioPage(p,i);if(p.ty==='grid3')return gridPage(p,i);if(p.ty==='mini')return miniPage(p,i);if(p.ty==='memo')return memoPage(p,i);if(p.ty==='scrap')return scrapPage(p,i);if(p.ty==='scrap2')return scrapPage2(p,i);const d=D[p.id]||{},f=d.f||{},pat='p'+(i%3);
- if(p.ty==='cover')return `<section class="pg cover${info.gemeos?' gem':''}"><div class="sheet p1" style="--a:${ACC[0]}">${WIRE}<div class="in"><p class="kk">o livro ${esc(art())}</p><div class="nm"><input id="nome" value="${esc(info.nome)}" placeholder="Nome" aria-label="Nome do bebê"></div>${info.gemeos?`<p class="kk" style="margin:-1cqw 0">e</p><div class="nm"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê"></div>`:''}${QV?`<p class="kk" style="margin:1.2cqw 0 .5cqw">contado ${QV.pela||(QV.a==='a'?'pela':'pelo')} ${QV.n}</p>`:''}${photo(p)}<p class="sb">${info.gemeos?'nascemos em':'nasci em'}</p><div class="nb"><input id="nasc" value="${esc(info.nasc)}" placeholder="dia, mês e ano" aria-label="Data de nascimento"></div></div><span class="ill" style="left:10cqw;top:4cqw;right:auto;bottom:auto">${ILL[IL[3]]}</span><span class="ill" style="top:4cqw;bottom:auto">${ILL[IL[4]]}</span><span class="ill" style="right:50%;margin-right:-8cqw;width:16cqw;height:16cqw">${ILL[IL[0]]}</span></div></section>`;
+ if(p.ty==='cover')return `<section class="pg cover${info.gemeos?' gem':''}"><div class="sheet p1" style="--a:${ACC[0]}">${WIRE}<div class="in"><p class="kk">${PROD==='gest'?'diário da gestação de':PROD==='hist'?'as memórias de':'o livro '+esc(art())}</p><div class="nm"><input id="nome" value="${esc(info.nome)}" placeholder="Nome" aria-label="Nome do bebê"></div>${info.gemeos?`<p class="kk" style="margin:-1cqw 0">e</p><div class="nm"><input id="nome2" value="${esc(info.nome2||'')}" placeholder="Nome" aria-label="Nome do segundo bebê"></div>`:''}${QV?`<p class="kk" style="margin:1.2cqw 0 .5cqw">contado ${QV.pela||(QV.a==='a'?'pela':'pelo')} ${QV.n}</p>`:''}${photo(p)}<p class="sb">${PROD?PL(1):info.gemeos?'nascemos em':'nasci em'}</p><div class="nb"><input id="nasc" value="${esc(info.nasc)}" placeholder="dia, mês e ano" aria-label="Data de nascimento"></div></div><span class="ill" style="left:10cqw;top:4cqw;right:auto;bottom:auto">${ILL[IL[3]]}</span><span class="ill" style="top:4cqw;bottom:auto">${ILL[IL[4]]}</span><span class="ill" style="right:50%;margin-right:-8cqw;width:16cqw;height:16cqw">${ILL[IL[0]]}</span></div></section>`;
  const sub=[p.bb?((p.bb===1?info.nome:info.nome2)||('bebê '+p.bb)):'',p.s||''].filter(Boolean).join(' · ');
  const ED=p.id.startsWith('livre');const head=`<div class="lab"><h2${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_h"`:''}>${esc(ED&&f._h||p.t)}</h2>${sub?`<small${ED?` contenteditable="true" spellcheck="false" class="ed" data-pg="${p.id}" data-k="_s"`:''}>${esc(ED&&f._s||sub)}</small>`:`<small class="kg">${esc(p.g)}</small>`}</div>`;
  const dt=p.f.includes('Data'),rest=p.f.filter(k=>k!=='Data');
  const stk=dt?`<label class="stk"><span>no dia<input id="${p.id}-data" data-pg="${p.id}" data-k="Data" value="${esc(f.Data||'')}" placeholder="__/__/__" aria-label="Data"></span></label>`:'';
  const ill=`<span class="ill">${ILL[IL[i%IL.length]]}</span>`;
  if(p.ty==='tree'){let li=0;const t=(k)=>`<div class="leaf" style="--a:${ACC[(li++)%ACC.length]}"><label for="${p.id}-${ID(k)}">${esc(k)}</label><input id="${p.id}-${ID(k)}" data-pg="${p.id}" data-k="${esc(k)}" value="${esc(f[k]||'')}"></div>`;
-  return `<section class="pg"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}<div class="tree"><div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Bisavó','Bisavô','Bisavó ','Bisavô '].map(t).join('')}</div><div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Avó materna','Avô materno','Avó paterna','Avô paterno'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr 1fr;padding:0 8cqw">${['Mamãe','Papai'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr;padding:0 22cqw">${t('Eu')}</div></div></div>${ill}</div></section>`}
+  return `<section class="pg"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}<div class="tree">${window.PROD==='hist'?`<div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Avó materna','Avô materno','Avó paterna','Avô paterno'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr 1fr;padding:0 8cqw">${['Minha mãe','Meu pai'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr 1fr;padding:0 8cqw">${['Eu','Meu amor'].map(t).join('')}</div><div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Filho(a) 1','Filho(a) 2','Filho(a) 3','Filho(a) 4'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr;padding:0 10cqw">${t('Netos')}</div></div>`:`<div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Bisavó','Bisavô','Bisavó ','Bisavô '].map(t).join('')}</div><div class="tr" style="grid-template-columns:repeat(4,1fr)">${['Avó materna','Avô materno','Avó paterna','Avô paterno'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr 1fr;padding:0 8cqw">${['Mamãe','Papai'].map(t).join('')}</div><div class="tr" style="grid-template-columns:1fr;padding:0 22cqw">${t('Eu')}</div></div>`}</div>${ill}</div></section>`}
  if(p.ty==='big'){const BG=!p.id.startsWith('dedic')&&!p.id.startsWith('livre')?NEU[(NEUI[PK(p.id)]??=Object.keys(NEUI).length)%NEU.length]:null;return `<section class="pg big${BG?' bgp':''}"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}${BG?`<img class="bigbg" src="${BG[0]}" alt="">`:''}<div class="in"${BG?` style="${BG[1]}"`:''}>${head}<div class="nt">${rest.length?`<div class="fg">${rest.map(k=>fd(p,f,k)).join('')}</div>`:''}<span class="tl${ED?' ed':''}"${ED?` contenteditable="true" spellcheck="false" data-pg="${p.id}" data-k="_l"`:''}>${esc(ED&&f._l||p.tx)}</span><textarea class="ta" id="${p.id}-tx" data-pg="${p.id}" data-k="_t" aria-label="${esc(p.tx)}">${esc(f._t||'')}</textarea></div></div>${BG?'':ill}</div></section>`}
  const lines=p.tx?(rest.length>2?2:rest.length?3:5):0;
  const SC=(!rest.length&&!p.tx)?'':` sc sc${i%2}${rest.length>2?' sm':''}`;return `<section class="pg${!rest.length&&!p.tx?' solo':''}${SC}"><div class="sheet ${pat}" style="--a:${ACC[i%ACC.length]}">${WIRE}<div class="in">${head}${photo(p)}
@@ -978,7 +1075,7 @@ const ALL=()=>P.flatMap(p=>info.gemeos&&TW.includes(p.id)?[{...p,bb:1},{...p,id:
 const VP=()=>ALL().filter(p=>!(info.ocultas||[]).includes(p.id));
 function art(){return info.art||'da'}
 function nomes(){return info.gemeos?[info.nome,info.nome2].filter(Boolean).join(' e '):info.nome}
-function tt(){const n=nomes();return (n?'Livro '+art()+' '+n:'Meu livro')+(QV?' · contado '+(QV.pela||(QV.a==='a'?'pela':'pelo'))+' '+QV.n:'')}
+function tt(){const n=nomes();if(PROD==='gest')return 'Diário da gestação'+(n?' · '+n:'');if(PROD==='hist')return n?'Memórias de '+n:'Minhas memórias';return (n?'Livro '+art()+' '+n:'Meu livro')+(QV?' · contado '+(QV.pela||(QV.a==='a'?'pela':'pelo'))+' '+QV.n:'')}
 function fitSc(){document.querySelectorAll('.pg.sc').forEach(pg=>{const sh=pg.querySelector('.sheet'),nt=pg.querySelector('.nt'),pol=pg.querySelector('.pol');if(!sh||!nt||!pol)return;pol.style.removeProperty('width');const W=sh.getBoundingClientRect().width;if(!W)return;let w=pol.getBoundingClientRect().width/W*100;const lim=()=>sh.getBoundingClientRect().bottom-W*0.02;let n=0;while(n++<30&&w>30&&nt.getBoundingClientRect().bottom>lim()){w-=2;pol.style.setProperty('width',w+'cqw','important')}})}
 function fitBg(){document.querySelectorAll('.bgp .lab h2').forEach(h=>{h.style.fontSize='';const lab=h.parentElement;const max=parseFloat(getComputedStyle(lab).minHeight)||0;let fs=parseFloat(getComputedStyle(h).fontSize);const lh=()=>h.getBoundingClientRect().height;let n=0;while(n++<40&&fs>8&&(h.scrollWidth>h.clientWidth+1||(max&&lh()>max*0.62)||lh()>fs*2.4)){fs-=1;h.style.setProperty('font-size',fs+'px','important')}})}
 addEventListener('resize',()=>{fitBg();fitSc()});if(document.fonts)document.fonts.ready.then(()=>{fitBg();fitSc()});if(document.fonts)document.fonts.ready.then(()=>fitBg());
@@ -1063,7 +1160,7 @@ function mvState(){const ant=+(localStorage.getItem('livro-mv-avo-m-ant')??5);co
    if(dd===0)st='dia';else if(dd>0&&dd<=2&&ant>0)st='fotos';else if(dd>2&&dd<=ant)st='antes';else if(dd<0&&dd>=-3)st='depois';
    if(st)out.push({n,dd,st,nm,id:'mesv'+n+(info.gemeos?suf:''),key:n+suf+'-'+st})}});
  return out.sort((a,b)=>Math.abs(a.dd)-Math.abs(b.dd))}
-function mvCheck(){try{if(!loaded)return setTimeout(mvCheck,1500);const sel=$('mvant');sel.value=String(localStorage.getItem('livro-mv-avo-m-ant')??5);
+function mvCheck(){if(PROD)return;try{if(!loaded)return setTimeout(mvCheck,1500);const sel=$('mvant');sel.value=String(localStorage.getItem('livro-mv-avo-m-ant')??5);
  const seen=JSON.parse(localStorage.getItem('livro-mv-avo-m-seen')||'[]');const L=mvState().filter(x=>!seen.includes(x.key));
  if(info.gemeos&&L.length>1&&L[0].n===L[1].n&&L[0].st===L[1].st&&L[0].dd===L[1].dd)L[0].nm=L[0].nm+' e '+L[1].nm;
  const x=L[0];if(!x){$('mvb').classList.remove('on');return}const m=x.n===1?'1 mês':x.n+' meses',fa=x.nm.includes(' e ')?'fazem':'faz';
