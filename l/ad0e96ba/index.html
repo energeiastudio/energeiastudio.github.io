@@ -856,7 +856,18 @@ if(!(typeof QV!=='undefined'&&QV)&&!window.PROD){const put=(after,alt,a)=>{let k
  put('cha3','cha',['cvcha','Antes de você chegar','Meu chá de bebê','','',[],'','cvcha']);
  put('cvcha','cha',['menucha','Antes de você chegar','Cardápio','','',[],'','menu']);P[P.findIndex(x=>x.id==='menucha')].s='do meu chá de bebê';
  put('xf4','ano1',['menu1','Aniversários','Cardápio','','',[],'','menu']);P[P.findIndex(x=>x.id==='menu1')].s='da minha festa de 1 aninho';
- for(const id of ['fav2','fav3']){const k=P.findIndex(x=>x.id===id);if(k>=0)P.splice(k,1)}}
+ for(const id of ['fav2','fav3']){const k=P.findIndex(x=>x.id===id);if(k>=0)P.splice(k,1)}
+ {const LS=(after,alt,id,g,t,s,o)=>{put(after,alt,[id,g,t,s,'',[],'','lst']);Object.assign(P[P.findIndex(x=>x.id===id)],o||{})};
+ LS('menucha','cha','palpites','Antes de você chegar','Palpites da família','no meu chá de bebê',{ph1:'quem',ph2:'o palpite',rows:11});
+ LS('palpites','cha','brincas','Antes de você chegar','As brincadeiras do chá','e quem ganhou',{ph1:'a brincadeira',ph2:'quem ganhou',rows:9});
+ LS('brinq','sono','pote','Primeiros momentos','Nosso pote de ideias','brincadeiras para os dias de tédio',{ph1:'a brincadeira',ph2:'já fizemos?',rows:11});
+ put('diario1','passeio',['jrn1','Primeiros momentos','Um dia que eu quero lembrar','','uma frase para esse dia…',[],'Escreva aqui como foi esse dia…','jrn']);
+ LS('crescer','ano5','tradicoes','Aniversários','As nossas pequenas tradições','o que a nossa família ama repetir',{rows:9});
+ LS('tradicoes','ano5','combinados','Aniversários','Os combinados da nossa família','como a gente cuida uns dos outros',{rows:9});
+ LS('combinados','ano5','momentosj','Aniversários','Pequenos momentos juntos','para fazer e marcar',{lb:['Ler uma história antes de dormir','Fazer um café da manhã especial','Desenhar juntos','Montar uma cabaninha com lençóis','Cozinhar algo simples juntos','Dançar na sala','Fazer um piquenique','Brincar uma hora sem celular','Inventar uma história','Ver fotos antigas da família','Fazer caretas e rir juntos','Escrever um bilhete um para o outro'],ph:'quando fizemos'});
+ LS('momentosj','ano5','gratidao','Aniversários','Coisas pelas quais somos gratos','',{rows:10});
+ {const k=P.findIndex(x=>x.id==='amor');const st=P.length;A('trevo','Para sempre','Quatro desejos para você','de quem te ama','',[],'','trv');const nw=P.splice(st);P.splice(k<0?P.length:k,0,...nw)}}
+}
 
 /* ===== padrinhos juntos (plural) e versões só mamãe / só papai ===== */
 (()=>{const map=(fn)=>P.forEach(p=>{['t','s','cap','tx','g'].forEach(k=>{if(typeof p[k]==='string')p[k]=fn(p[k])});if(Array.isArray(p.f))p.f=p.f.map(fn);if(Array.isArray(p.lb))p.lb=p.lb.map(fn)});
