@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Livro do Bebê · Meus livros</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf6ef">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Livro do Bebê">
+<link rel="stylesheet" href="../../fonts/livro.css">
+<style>
+:root{color-scheme:light;--ink:#6e4a55;--mute:#9a8088;--line:#ead9d3;--bg:#faf6ef;--acc:#e9c9cf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);background-image:radial-gradient(rgba(160,120,100,.13) 1.3px,transparent 1.6px);background-size:22px 22px;color:var(--ink);font-family:"Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 34px) 20px 60px}
+.k{display:block;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:#b08a4e}
+h1{margin:6px 0 4px;text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:2.2rem;line-height:1.1}
+.sub{text-align:center;color:var(--mute);margin:0 0 26px;font-size:.95rem}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 14px 34px -18px rgba(90,60,60,.35)}
+label{display:block;font-size:.85rem;color:var(--mute);margin:10px 0 4px}
+input{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+input:focus{outline:2px solid var(--acc);outline-offset:1px}
+button{font:inherit;cursor:pointer}
+.b{display:block;width:100%;min-height:50px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-size:1rem;margin-top:14px}
+.b.l{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.msg{font-size:.88rem;color:var(--mute);line-height:1.5;margin:12px 0 0;text-align:center}
+.msg.er{color:#b3261e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bk{border:0;background:none;padding:0;text-align:center;color:var(--ink)}
+.bk .cv{display:block;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;box-shadow:0 16px 30px -16px rgba(70,40,40,.5);background:#f1e6e1;transition:transform .15s}
+.bk:active .cv{transform:scale(.97)}
+.bk img{width:100%;height:100%;object-fit:cover;display:block}
+.bk b{display:block;margin-top:10px;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:1.25rem}
+.bk small{color:var(--mute);font-size:.8rem}
+.empty{text-align:center;color:var(--mute);line-height:1.6;font-size:.95rem}
+.foot{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+.foot button{border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:0 16px;color:var(--ink);font-size:.85rem}
+.who{text-align:center;color:var(--mute);font-size:.82rem;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<span class="k">✦ livro do bebê ✦</span>
+<h1>Meus livros</h1>
+<p class="sub" id="sub">Todos os livros da família num lugar só.</p>
+<div id="app"><p class="msg">Carregando…</p></div>
+</main>
+<script>
+const SB_URL='https://egitoqzzqxjbuiibgvgq.supabase.co',SB_KEY='sb_publishable_FctfToXUu3g6wZy_XIRT4w_gKjQvjoT';
+const $=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let SB=null;
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function sbc(){if(SB)return SB;if(!window.supabase)await load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js');SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});return SB}
+function nm(b){const i=b.info||{};return (i.gemeos?[i.nome,i.nome2].filter(Boolean).join(' e '):i.nome)||b.title||'Livro do bebê'}
+function login(note){$('sub').textContent='Entre para ver os livros da família.';
+ app.innerHTML=`<div class="card"><label for="em">E-mail</label><input type="email" id="em" autocomplete="email" placeholder="seu e-mail">
+ <label for="pw">Senha</label><input type="password" id="pw" autocomplete="current-password" placeholder="sua senha">
+ <button class="b" id="in">Entrar</button><button class="b l" id="up">Criar minha conta</button><p class="msg" id="m">${note||''}</p></div>
+ <p class="msg">Primeira vez? Crie a conta aqui ou dentro do livro, em <b>☁︎ Nuvem e família</b>.</p>`;
+ const go=async up=>{const m=$('m'),em=$('em').value.trim(),pw=$('pw').value;m.className='msg';if(!em||pw.length<6){m.className='msg er';m.textContent='Preencha o e-mail e uma senha com pelo menos 6 caracteres.';return}
+  m.textContent=up?'Criando a conta…':'Entrando…';const sb=await sbc();const r=up?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});
+  if(r.error){m.className='msg er';m.textContent=/invalid login/i.test(r.error.message)?'E-mail ou senha não conferem.':/already registered/i.test(r.error.message)?'Esse e-mail já tem conta. Toque em Entrar.':'Não deu certo: '+r.error.message;return}
+  if(up&&!r.data.session){m.textContent='Conta criada! Confirme pelo link do e-mail e depois toque em Entrar.';return}show()};
+ $('in').onclick=()=>go(false);$('up').onclick=()=>go(true);$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')go(false)})}
+async function show(){let sb,u;try{sb=await sbc();const {data}=await sb.auth.getSession();u=data&&data.session&&data.session.user}catch(e){app.innerHTML='<p class="msg er">Sem conexão agora. Abra o livro pelo ícone dele: ele funciona mesmo sem internet.</p>';return}
+ if(!u)return login();
+ const {data:bks,error}=await sb.from('books').select('id,title,cover,info,owner,created_at').order('created_at');
+ if(error){app.innerHTML=`<p class="msg er">Não consegui carregar os livros: ${esc(error.message)}</p>`;return}
+ $('sub').textContent=bks.length?'Toque no livro para abrir.':'Todos os livros da família num lugar só.';
+ let h=bks.length?`<div class="grid">${bks.map(b=>{const c=(b.info&&b.info._capa)||b.cover||'xadrez-bege';return `<button class="bk" data-id="${b.id}"><span class="cv"><img src="/img/capas/${esc(c)}.jpg?v=2" alt="" loading="lazy"></span><b>${esc(nm(b))}</b><small>${b.owner===u.id?'':'compartilhado com você'}</small></button>`}).join('')}</div>`
+  :`<div class="card empty">Nenhum livro na nuvem ainda.<br>Abra o link do livro, toque em <b>☁︎ Nuvem e família</b> e depois em <b>Guardar este livro na nuvem</b>. Ele aparece aqui.</div>`;
+ h+=`<p class="who">Conectada como ${esc(u.email)}</p><div class="foot"><button id="rf">Atualizar</button><button id="out">Sair da conta</button></div>`;
+ app.innerHTML=h;
+ app.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{const b=bks.find(x=>x.id===el.dataset.id),ln=(b.info&&b.info._link)||'/l/fbf93d81/';location.href=ln+'?nuvem='+b.id});
+ $('rf').onclick=show;$('out').onclick=async()=>{await sb.auth.signOut();login('Você saiu da conta.')}}
+show();
+</script>
+</body>
+</html>
