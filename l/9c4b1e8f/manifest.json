@@ -1,1 +1,1 @@
-{"name": "Minhas memórias", "short_name": "Memórias", "start_url": "./", "display": "standalone", "background_color": "#f9eef0", "theme_color": "#f9eef0", "icons": [{"src": "icon.png?v=2", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Nossas memórias", "short_name": "Memórias", "start_url": "./", "display": "standalone", "background_color": "#f9eef0", "theme_color": "#f9eef0", "icons": [{"src": "icon.png?v=2", "sizes": "512x512", "type": "image/png"}]}
