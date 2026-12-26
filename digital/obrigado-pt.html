@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obrigada! · Energeia Digital</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../img/studio/energeia-simbolo.svg">
+<link rel="stylesheet" href="../fonts/livro.css">
+<style>
+*{box-sizing:border-box;margin:0}body{min-height:100vh;display:grid;place-items:center;padding:30px 20px;background:linear-gradient(150deg,#fbe7ec,#fbf6f2 45%,#e8f4ee);font:300 17px/1.6 "Jost",system-ui,sans-serif;color:#5b4048;text-align:center}
+.box{max-width:520px;background:#fff;border-radius:28px;padding:38px 28px;box-shadow:0 30px 60px -40px rgba(91,64,72,.6)}
+h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:3.6rem;line-height:1}
+.k{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.26em;text-transform:uppercase;font-size:.8rem;color:#93777f;margin-bottom:8px}
+p{margin-top:14px;color:#93777f}b{color:#5b4048;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:#5b4048;color:#fff;text-decoration:none;font-size:1.05rem;margin-top:24px}
+.gh{font:inherit;background:#fff;color:#5b4048;border:1px solid #5b4048;min-height:46px;font-size:.95rem;margin-top:12px}
+ol{text-align:left;margin:18px auto 0;max-width:400px;color:#93777f;padding-left:20px}li{margin:6px 0}
+</style>
+</head>
+<body><main class="box" id="box"><p class="k">livro do bebé digital</p><h1>Obrigada!</h1></main>
+<script>
+const VS={pais:'ZmJmOTNkODE=','avo-f':'YTdjM2UxZjA=','avo-m':'YjJkOTRlNmE=',dinda:'YzVlODFiM2Q=',dindo:'ZDlmMjZhNGM=',avos:'N2YxYzlhNGU=',padrinhos:'ZTJjODNmNWI=',mae:'YmE2MDc1MzI=',pai:'MzIzNTAwYjA='},VN={"pais": "da mamã e do papá", "avo-f": "da avó", "avo-m": "do avô", "dinda": "da madrinha", "dindo": "do padrinho", "avos": "dos avós", "padrinhos": "dos padrinhos", "mae": "só da mamã", "pai": "só do papá"};
+let v='pais',cp='';try{v=localStorage.getItem('compra-versao')||'pais';cp=localStorage.getItem('compra-capa')||''}catch(_){}
+if(!VS[v])v='pais';
+const q=new URLSearchParams();if(cp)q.set('capa',cp);q.set('lang','pt-PT');
+const u=new URL('../l/'+atob(VS[v])+'/?'+q.toString(),location.href).href;
+const box=document.getElementById('box');
+box.innerHTML=`<p class="k">pagamento confirmado</p><h1>Obrigada!</h1><p>O seu livro do bebé já está pronto. Versão: <b>${VN[v]}</b>. <b>Guarde este link</b>: é por ele que vai abrir sempre o livro.</p>
+<a class="btn" href="${u}">Abrir o meu livro</a><br><button class="btn gh" id="cp">Copiar o link</button>
+<ol><li><b>iPhone:</b> abra no Safari, toque em <b>Partilhar</b> ⬆︎ e em <b>Adicionar ao ecrã principal</b>.</li><li><b>Android:</b> abra no Chrome, toque nos <b>três pontinhos ⋮</b> e em <b>Adicionar ao ecrã principal</b> (ou <b>Instalar app</b>).</li><li><b>Gémeos ou irmãos?</b> Antes de escrever os nomes, deslize a página para baixo, passando a capa. Em <b>Gémeos ou irmãos</b>, toque em <b>Duas meninas</b>, <b>Casal</b> ou <b>Dois meninos</b>. Se nasceram em dias diferentes, toque também em <b>Irmãos, datas diferentes</b>. Depois volte à capa e escreva os dois nomes.</li><li>Tudo o que escrever fica guardado no seu telemóvel, mesmo fechando o navegador.</li><li>Uma vez por mês, toque em <b>Salvar cópia no Drive, iCloud ou WhatsApp</b>. Se perder ou trocar de telemóvel, é com ela que recupera o livro.</li></ol><p>Dúvidas? <a href="https://ig.me/m/energeiastudio" style="color:#5b4048">Fale connosco no Direct</a>.</p>`;
+document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(u);e.target.textContent='Link copiado!'}catch(_){prompt('Copie o seu link:',u)}};
+</script>
+</body>
+</html>
